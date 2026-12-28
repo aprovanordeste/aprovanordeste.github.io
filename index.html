@@ -65,9 +65,29 @@ body.travado{overflow:hidden}
 #gate .vant li b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--clay2);display:grid;place-items:center}
 </style>
 <div id="gate" role="dialog" aria-label="Entrar no Aprova Nordeste"><div class="topo"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h1>Aprova Nordeste</h1><p>Concursos do Nordeste e federais, num app só</p></div><div class="corpo"><ul class="vant"><li><b>📡</b>Radar de concursos e editais</li><li><b>✅</b>Questões comentadas e simulados</li><li><b>📚</b>Videoaulas, resumos e cronograma</li></ul><div id="gateBox"><p class="sub">Carregando…</p></div></div></div>
+<style>
+.sino{margin-left:auto;position:relative;flex:none;width:46px;height:46px;border-radius:14px;border:0;background:rgba(0,0,0,.18);color:#FFF7ED;display:grid;place-items:center;cursor:pointer}
+.sinoN{position:absolute;top:4px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#FDE68A;color:#1C1917;font:800 12px/20px Inter,sans-serif;text-align:center}
+.folha{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.folha.on{display:flex}
+.folha .caixa{background:var(--bg);width:100%;max-width:560px;max-height:86vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom))}
+.folha .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.folha .cab h2{font-size:22px}
+.folha .x{width:44px;height:44px;border-radius:12px;border:0;background:var(--clay2);color:var(--ink);font-size:20px;cursor:pointer}
+.av{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;color:var(--ink);font:inherit;cursor:pointer}
+.av .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--clay2);display:grid;place-items:center;font-size:19px}
+.av b{display:block;font-size:15px;line-height:1.3}
+.av small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.av.novo{border-color:var(--clay)}
+.av.novo b::after{content:" • novo";color:var(--clay);font-size:12px;font-weight:700}
+.nov li{margin:6px 0}
+.fav{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;float:right;min-width:44px;min-height:36px;color:var(--sun)}
+</style>
+<div class="folha" id="folhaAvisos" role="dialog" aria-label="Avisos"><div class="caixa"><div class="cab"><h2>Avisos</h2><button class="x" data-fechar="folhaAvisos" aria-label="Fechar">✕</button></div><div id="listaAvisos"></div></div></div>
+<div class="folha" id="folhaNov" role="dialog" aria-label="Novidades"><div class="caixa"><div class="cab"><h2>Novidades 🎉</h2><button class="x" data-fechar="folhaNov" aria-label="Fechar">✕</button></div><div id="txtNov"></div><button class="btn" data-fechar="folhaNov" style="width:100%;margin-top:10px">Entendi</button></div></div>
 <header class="top">
   <div class="sol"></div>
-  <div class="row"><img src="icon-192.png" alt=""><div><h1>Aprova Nordeste</h1><p>Concursos do Nordeste e federais, num app só</p></div></div>
+  <div class="row"><img src="icon-192.png" alt=""><div><h1>Aprova Nordeste</h1><p>Concursos do Nordeste e federais, num app só</p></div><button id="sino" class="sino" aria-label="Avisos"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="sinoN" class="sinoN" hidden></span></button></div>
   <div class="plano" id="plano"></div>
 </header>
 
@@ -279,7 +299,7 @@ const CONFIG = {
   pagCartao: "https://mpago.la/1Myadf3",   // assinatura mensal no cartão (renova sozinha)
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
-const VERSAO = "1.7";
+const VERSAO = "1.8";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -385,7 +405,8 @@ function renderConcursos(){
     let prazo = "";
     if (c.status === "aberto" && c.fimInscricao){ const d = diasAte(c.fimInscricao); prazo = d < 0 ? "Inscrições encerradas" : d === 0 ? "Inscrições terminam hoje" : d === 1 ? "Inscrições terminam amanhã" : `Faltam ${d} dias para fechar as inscrições`; }
     const linhas = [["Cargos",c.cargo],["Escolaridade",nivelTxt(c)],["Vagas",c.vagas],["Salário",c.salario],["Banca",c.banca],["Inscrições",c.inscricoes],["Taxa",c.taxa],["Prova",c.prova?fmt(parseData(c.prova)):""]].filter(l => l[1]);
-    return `<article class="card conc"><span class="tag t-${c.status}">${st}</span><span class="tag uf">${esc(nomeUf(c.uf))}</span>
+    const fv = favs().includes(c.id);
+    return `<article class="card conc"><button class="fav" data-fav="${esc(c.id)}" aria-label="${fv ? "Desmarcar concurso" : "Marcar concurso para receber avisos"}" aria-pressed="${fv}">${fv ? "★" : "☆"}</button><span class="tag t-${c.status}">${st}</span><span class="tag uf">${esc(nomeUf(c.uf))}</span>
       <h3>${esc(c.orgao)}</h3>${prazo?`<div class="prazo">${prazo}</div>`:""}
       <dl>${linhas.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       ${c.inscricao && c.status === "aberto" && (!c.fimInscricao || diasAte(c.fimInscricao) >= 0) ? `<a class="btn insc" href="${esc(c.inscricao)}" target="_blank" rel="noopener">Fazer inscrição no site da banca ↗</a>` : ""}
@@ -582,6 +603,85 @@ document.addEventListener("click", e => {
   }
 });
 
+// ===== Avisos e novidades =====
+const NOVIDADES = [
+  {v:"1.8", d:"28/12/2026", itens:["🔔 Novo sininho de avisos: revisões do dia, inscrições terminando, prova chegando e mais.","⭐ Marque concursos com a estrela no Radar para receber avisos sobre eles.","❓ Questão do dia: uma questão nova todo dia nos avisos."]},
+  {v:"1.7", d:"28/12/2026", itens:["▶ As videoaulas agora tocam dentro do app, com 3 professores para escolher em cada assunto."]},
+  {v:"1.6", d:"28/12/2026", itens:["📄 Botão para ver o edital de cada concurso.","📚 Resumos em PDF na aba Estudo, para assinantes."]},
+  {v:"1.5", d:"28/12/2026", itens:["🗓 \"Estudar para este\" monta o cronograma sozinho, com as matérias de cada concurso."]}
+];
+const favs = () => store.get("favs", []);
+function avisos(){
+  const L = [], h = iso(hoje()), a = acesso();
+  const meus = new Set(favs()); const pc = plano().conc; if (pc) meus.add(pc);
+  // Assinatura
+  if (conta){
+    const ateVisto = store.get("ateVisto", null);
+    if (conta.ate && conta.ate > Date.now() && conta.ate !== ateVisto) L.push({k:"lib-"+conta.ate, ic:"✅", t:"Assinatura liberada!", s:`Acesso completo até ${fmt(new Date(conta.ate))}. Bons estudos!`, go:"suporte", fixo:true, onread:() => store.set("ateVisto", conta.ate)});
+    if (a.tipo === "assinante"){ const d = Math.ceil((a.ate - Date.now())/86400000); if (d <= 3) L.push({k:"venc-"+h, ic:"⌛", t:`Sua assinatura vence em ${d} dia${d>1?"s":""}`, s:"Renove para não perder o acesso.", go:"suporte"}); }
+    if (a.tipo === "teste" && a.resta <= 2) L.push({k:"teste-"+h, ic:"⌛", t: a.resta === 1 ? "Último dia do seu teste grátis" : `Seu teste grátis termina em ${a.resta} dias`, s:"Assine por R$ 9,90 e continue com tudo liberado.", go:"suporte"});
+    if (a.tipo === "vencido") L.push({k:"vencido-"+h, ic:"🔒", t: a.ate ? "Sua assinatura venceu" : "Seu teste grátis acabou", s:"Assine por R$ 9,90 para voltar a ter tudo liberado.", go:"suporte"});
+  }
+  // Revisões
+  const rev = store.get("revisoes", []).filter(r => !r.feita && r.data <= h);
+  if (rev.length) L.push({k:"rev-"+h+"-"+rev.length, ic:"🔁", t:`Você tem ${rev.length} revis${rev.length>1?"ões":"ão"} para hoje`, s:[...new Set(rev.map(r => r.materia))].slice(0,3).join(", "), go:"estudo"});
+  // Concursos marcados
+  DADOS.concursos.filter(c => meus.has(c.id)).forEach(c => {
+    if (c.status === "aberto" && c.fimInscricao){ const d = diasAte(c.fimInscricao); if (d >= 0 && d <= 3) L.push({k:`insc-${c.id}-${h}`, ic:"⏰", t: d === 0 ? `Último dia de inscrição: ${c.orgao}` : `Inscrições de ${c.orgao} terminam em ${d} dia${d>1?"s":""}`, s:"Toque para ver o concurso e se inscrever.", go:"concursos"}); }
+    if (c.prova){ const d = diasAte(c.prova); if (d >= 0 && d <= 30) L.push({k:`prova-${c.id}-${d<=1?"1":d<=7?"7":"30"}`, ic:"📅", t: d === 0 ? `Hoje é a prova: ${c.orgao}` : `Faltam ${d} dia${d>1?"s":""} para a prova`, s:c.orgao, go:"estudo"}); }
+  });
+  // Concursos e notícias novos
+  const idsVistos = store.get("concVistos", null), idsAgora = DADOS.concursos.map(c => c.id);
+  if (idsVistos === null) store.set("concVistos", idsAgora);
+  else { const novos = DADOS.concursos.filter(c => !idsVistos.includes(c.id)); if (novos.length) L.push({k:"novos-"+novos.map(c=>c.id).join(","), ic:"📢", t: novos.length === 1 ? "Concurso novo no Radar" : `${novos.length} concursos novos no Radar`, s:novos.slice(0,3).map(c => c.orgao).join(", "), go:"concursos", onread:() => store.set("concVistos", idsAgora)}); }
+  const nVistas = store.get("notVistas", null), nAgora = (DADOS.noticias||[]).length;
+  if (nVistas === null) store.set("notVistas", nAgora);
+  else if (nAgora > nVistas) L.push({k:"not-"+nAgora, ic:"📰", t:`${nAgora - nVistas} notícia${nAgora-nVistas>1?"s":""} nova${nAgora-nVistas>1?"s":""}`, s:(DADOS.noticias[0]||{}).titulo || "Veja na aba Notícias.", go:"noticias", onread:() => store.set("notVistas", nAgora)});
+  // Questão do dia
+  const qd = QS[(Math.floor(Date.now()/86400000)) % QS.length];
+  L.push({k:"qdia-"+h, ic:"❓", t:"Questão do dia", s:`${qd.m}: ${qd.e.slice(0,80)}${qd.e.length>80?"…":""}`, acao:"qdia"});
+  // Novidades
+  L.push({k:"nov-"+VERSAO, ic:"🆕", t:`Novidades da versão ${VERSAO}`, s:NOVIDADES[0].itens[0].replace(/^\S+\s/,""), acao:"nov"});
+  if (!favs().length) L.push({k:"dica-fav", ic:"⭐", t:"Receba avisos dos seus concursos", s:"No Radar, toque na estrela ☆ do concurso que você quer acompanhar.", go:"concursos"});
+  return L;
+}
+let AV = [];
+function renderSino(){
+  if (!conta){ $("sinoN").hidden = true; return; }
+  const lista = avisos(), lidos = store.get("lidos", []);
+  const n = lista.filter(x => !lidos.includes(x.k)).length;
+  $("sinoN").hidden = !n; $("sinoN").textContent = n > 9 ? "9+" : n;
+}
+function abrirAvisos(){
+  AV = avisos(); const lidos = store.get("lidos", []);
+  $("listaAvisos").innerHTML = AV.length ? AV.map((x,i) => `<button class="av${lidos.includes(x.k)?"":" novo"}" data-av="${i}"><span class="ic">${x.ic}</span><span><b>${esc(x.t)}</b><small>${esc(x.s||"")}</small></span></button>`).join("") : `<p class="sub">Nenhum aviso por enquanto.</p>`;
+  $("folhaAvisos").classList.add("on");
+  const todos = [...new Set([...lidos, ...AV.map(x => x.k)])].slice(-300);
+  store.set("lidos", todos); AV.forEach(x => x.onread && x.onread()); renderSino();
+}
+function abrirNovidades(){
+  $("txtNov").innerHTML = NOVIDADES.slice(0,3).map((n,i) => `<div class="card" style="margin:8px 0"><b>Versão ${esc(n.v)}</b> <small class="sub">· ${esc(n.d)}${i===0?" · atual":""}</small><ul class="nov" style="padding-left:18px;margin:6px 0 0">${n.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  $("folhaNov").classList.add("on"); store.set("versaoVista", VERSAO);
+}
+function checarNovidades(){
+  if (!conta) return;
+  const vista = store.get("versaoVista", null);
+  if (vista === null){ store.set("versaoVista", VERSAO); return; } // quem acabou de chegar não precisa da lista
+  if (vista !== VERSAO) abrirNovidades();
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#sino")){ abrirAvisos(); return; }
+  const fc = e.target.closest("[data-fechar]"); if (fc){ $(fc.dataset.fechar).classList.remove("on"); return; }
+  if (e.target.classList && e.target.classList.contains("folha")){ e.target.classList.remove("on"); return; }
+  const f = e.target.closest("button[data-fav]");
+  if (f){ const id = f.dataset.fav; let L = favs(); L = L.includes(id) ? L.filter(x => x !== id) : [...L, id]; store.set("favs", L); renderConcursos(); renderSino(); return; }
+  const b = e.target.closest("button[data-av]"); if (!b) return;
+  const x = AV[Number(b.dataset.av)]; $("folhaAvisos").classList.remove("on");
+  if (x.acao === "nov") abrirNovidades();
+  else if (x.acao === "qdia"){ const qd = QS[(Math.floor(Date.now()/86400000)) % QS.length]; ir("questoes"); sessao = {lista:[qd], i:0, sim:false, marc:{}, resp:false, ini:Date.now()}; clearInterval(window.__tick); mostrar(); }
+  else if (x.go) ir(x.go);
+});
+
 // ===== Navegação e eventos =====
 function ir(tab){
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("on", s.dataset.tab === tab));
@@ -589,7 +689,7 @@ function ir(tab){
   store.set("aba", tab);
   scrollTo(0,0);
 }
-function tudo(){ renderPlano(); renderConcursos(); renderNoticias(); renderEstudo(); renderSuporte(); renderQuestoes(); renderAulas(); renderResumos(); }
+function tudo(){ renderPlano(); renderConcursos(); renderNoticias(); renderEstudo(); renderSuporte(); renderQuestoes(); renderAulas(); renderResumos(); renderSino(); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
@@ -637,7 +737,7 @@ document.addEventListener("submit", e => {
   if (modoForm === "criar") fb.criar($("cNome").value.trim(), em, se); else fb.entrar(em, se);
 });
 window.AN_APP = {
-  setConta(c, estado){ conta = c; estadoConta = estado || (c ? "ok" : "anon"); if (c) store.set("conta", c); else { try{ localStorage.removeItem("an_conta"); }catch(e){} } if (c) contaMsg = ""; tudo(); },
+  setConta(c, estado){ conta = c; estadoConta = estado || (c ? "ok" : "anon"); if (c) store.set("conta", c); else { try{ localStorage.removeItem("an_conta"); }catch(e){} } if (c) contaMsg = ""; tudo(); if (c) checarNovidades(); },
   msg(html){ contaMsg = html; renderConta(); }
 };
 $("sugForm").addEventListener("submit", e => {
