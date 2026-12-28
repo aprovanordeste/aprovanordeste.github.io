@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Aprova Nordeste</title>
+<meta name="theme-color" content="#1C1917">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EF,#120E0B);--card:light-dark(#FFFFFF,#201814);--ink:light-dark(#1C1917,#F5EDE6);--mute:light-dark(#6B5E55,#B8A89B);--line:light-dark(#E7DCD1,#3A2C22);--clay:#C2410C;--clay2:light-dark(#FDE3D3,#4A2312);--ok:light-dark(#15803D,#4ADE80);--warn:light-dark(#B45309,#FBBF24);--bad:light-dark(#B91C1C,#F87171)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--clay);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:var(--clay2);color:var(--ink)}
+.btn.min{min-height:40px;padding:0 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px}
+.stats span{font-size:12px;color:var(--mute)}
+input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);font:16px system-ui,sans-serif}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 14px system-ui,sans-serif;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.u{display:grid;gap:6px}
+.u .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.u b{word-break:break-all}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.tag.teste{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.tag.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}
+.msg{min-height:22px;font-weight:600}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo"><div><h1>Painel do Aprova Nordeste</h1><p class="sub" id="quem">Só o administrador consegue usar esta página.</p></div><button class="btn alt min" id="sair" hidden>Sair</button></div>
+  <div id="app"><div class="card"><p>Carregando…</p></div></div>
+</main>
+<script type="module">
+const ADMIN = "nordesteaprova@gmail.com";
+const cfg = {apiKey:"AIzaSyBPv-Rnyds6iaizMPkFcrwGO-6dbjEeNdI",authDomain:"aprova-nordeste.firebaseapp.com",projectId:"aprova-nordeste",storageBucket:"aprova-nordeste.firebasestorage.app",messagingSenderId:"868418540408",appId:"1:868418540408:web:8f4caee1bf22d2febc6e8d"};
+const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = ms => new Date(ms).toLocaleDateString("pt-BR");
+const DIA = 86400000;
+let A, Au, F, auth, db, lista = [], filtro = "todos", busca = "", aviso = "";
+
+function status(u){
+  const agora = Date.now();
+  if (u.ate && u.ate > agora) return {k:"ok", t:`Assinante até ${fmt(u.ate)}`};
+  if (u.criado + 7*DIA > agora) return {k:"teste", t:`Teste até ${fmt(u.criado + 7*DIA)}`};
+  return {k:"bad", t: u.ate ? `Venceu em ${fmt(u.ate)}` : "Teste acabou"};
+}
+function tela(){
+  const n = {todos:lista.length, ok:0, teste:0, bad:0};
+  lista.forEach(u => n[status(u).k]++);
+  const q = busca.toLowerCase();
+  const vis = lista.filter(u => (filtro === "todos" || status(u).k === filtro) && (!q || u.email.toLowerCase().includes(q) || (u.nome||"").toLowerCase().includes(q)));
+  $("app").innerHTML = `
+    <div class="stats"><div><b>${n.ok}</b><span>Assinantes</span></div><div><b>${n.teste}</b><span>Em teste</span></div><div><b>${n.todos}</b><span>Contas</span></div></div>
+    <div class="card">
+      <input id="busca" type="search" placeholder="Buscar por e-mail ou nome" value="${esc(busca)}">
+      <div class="chips">${[["todos","Todos"],["ok","Assinantes"],["teste","Em teste"],["bad","Vencidos"]].map(([k,t]) => `<button data-f="${k}" class="${filtro===k?"on":""}">${t}</button>`).join("")}</div>
+      <p class="msg" aria-live="polite">${aviso}</p>
+      <button class="btn alt min" id="recarregar">Recarregar lista</button>
+    </div>
+    ${vis.length ? vis.map(u => { const s = status(u); return `<div class="card u">
+      <div class="l1"><b>${esc(u.email)}</b><span class="tag ${s.k}">${s.t}</span></div>
+      <span class="sub" style="margin:0">${esc(u.nome || "Sem nome")} · conta criada em ${fmt(u.criado)}</span>
+      <div class="acoes"><button class="btn min" data-mes="${u.id}">+1 mês</button><button class="btn alt min" data-ano="${u.id}">+12 meses</button>${u.ate ? `<button class="btn alt min" data-tirar="${u.id}">Tirar assinatura</button>` : ""}</div>
+    </div>`; }).join("") : `<div class="card"><p class="sub" style="margin:0">Nenhuma conta encontrada.</p></div>`}`;
+  const b = $("busca"); b.oninput = () => { busca = b.value; const pos = b.selectionStart; tela(); const nb = $("busca"); nb.focus(); nb.setSelectionRange(pos, pos); };
+}
+async function carregar(){
+  const snap = await F.getDocs(F.query(F.collection(db, "usuarios"), F.orderBy("criado", "desc")));
+  lista = snap.docs.map(d => { const x = d.data(); return {id:d.id, email:x.email || "", nome:x.nome || "", criado: x.criado ? x.criado.toMillis() : Date.now(), ate: x.assinanteAte ? x.assinanteAte.toMillis() : null}; });
+  tela();
+}
+async function estender(id, dias){
+  const u = lista.find(x => x.id === id);
+  const base = Math.max(Date.now(), u.ate || 0);
+  const novo = base + dias*DIA;
+  await F.updateDoc(F.doc(db, "usuarios", id), {assinanteAte: F.Timestamp.fromMillis(novo), liberadoEm: F.serverTimestamp()});
+  u.ate = novo; aviso = `✓ ${esc(u.email)} liberado até ${fmt(novo)}.`; tela();
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  try{
+    if (t.dataset.f){ filtro = t.dataset.f; tela(); }
+    else if (t.id === "recarregar"){ aviso = "Atualizando…"; tela(); await carregar(); aviso = ""; tela(); }
+    else if (t.dataset.mes){ t.disabled = true; await estender(t.dataset.mes, 31); }
+    else if (t.dataset.ano){ t.disabled = true; await estender(t.dataset.ano, 366); }
+    else if (t.dataset.tirar){
+      const u = lista.find(x => x.id === t.dataset.tirar);
+      if (!confirm(`Tirar a assinatura de ${u.email}?`)) return;
+      await F.updateDoc(F.doc(db, "usuarios", u.id), {assinanteAte: F.deleteField()});
+      u.ate = null; aviso = `Assinatura de ${esc(u.email)} removida.`; tela();
+    }
+    else if (t.id === "entrar"){ await Au.signInWithPopup(auth, new Au.GoogleAuthProvider()); }
+  }catch(err){ aviso = `<span style="color:var(--bad)">Não deu certo: ${esc(err.code || err.message)}</span>`; tela(); }
+});
+$("sair").onclick = () => Au.signOut(auth);
+try{
+  [A, Au, F] = await Promise.all([import(V+"firebase-app.js"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
+  const app = A.initializeApp(cfg); auth = Au.getAuth(app); db = F.getFirestore(app); auth.languageCode = "pt";
+  Au.onAuthStateChanged(auth, async u => {
+    $("sair").hidden = !u;
+    if (!u){ $("quem").textContent = "Entre com a conta do administrador."; $("app").innerHTML = `<div class="card"><button class="btn" id="entrar">Entrar com Google</button></div>`; return; }
+    $("quem").textContent = "Conectado como " + u.email;
+    if (u.email !== ADMIN){ $("app").innerHTML = `<div class="card"><p>Esta conta não é de administrador.</p></div>`; return; }
+    try{ await carregar(); }catch(err){ $("app").innerHTML = `<div class="card"><p>Não foi possível carregar as contas (${esc(err.code || err.message)}).</p></div>`; }
+  });
+}catch(e){ $("app").innerHTML = `<div class="card"><p>Sem conexão. Tente de novo.</p></div>`; }
+</script>
+</body>
+</html>
