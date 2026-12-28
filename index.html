@@ -248,7 +248,7 @@ const CONFIG = {
   pagCartao: "https://mpago.la/1Myadf3",   // assinatura mensal no cartão (renova sozinha)
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
-const VERSAO = "1.2";
+const VERSAO = "1.3";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -326,6 +326,7 @@ function renderConta(){
       <a href="${CONFIG.pagCartao}" target="_blank" rel="noopener">Assinar no cartão<small>Renova sozinho todo mês. Cancele quando quiser.</small></a>
       <a class="pix" href="${CONFIG.pagPix}" target="_blank" rel="noopener">Pagar 1 mês no Pix<small>Sem renovação automática.</small></a>
     </div>
+    <p class="sub" style="background:var(--clay2);border-radius:12px;padding:10px 12px;color:var(--ink)">🔒 O pagamento é feito pelo <b>Mercado Pago</b>. No Pix e na fatura do cartão aparece o nome <b>Moises Ferreira Ventura</b>, responsável pelo Aprova Nordeste. É normal.</p>
     <p class="sub">Depois de pagar, a liberação é feita em poucas horas no e-mail <b>${esc(conta.email)}</b>. Para agilizar, avise pelo WhatsApp.</p>
     ${zap ? `<a class="btn alt" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${zap}" target="_blank" rel="noopener">Já paguei — avisar no WhatsApp</a>` : ""}
     <p class="sub" style="font-size:13px;margin-bottom:0"><button type="button" class="linkbtn" data-conta="atualizar">Atualizar status</button></p>
@@ -406,6 +407,7 @@ const FAQ = [
   ["Como instalo o app no celular?","No Android, abra o link no Chrome e toque em \"Adicionar à tela inicial\" ou \"Instalar app\". No iPhone, abra no Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\"."],
   ["Funciona sem internet?","Sim. Depois de abrir uma vez com internet, o app guarda tudo no celular. Concursos e notícias novos chegam quando você estiver conectado."],
   ["Como funciona a assinatura?","Crie sua conta grátis e use tudo por 7 dias. Depois, assine por R$ 9,90 por mês no cartão (renova sozinho) ou pague 1 mês no Pix. A liberação é feita no e-mail da sua conta."],
+  ["Por que o pagamento aparece em nome de Moises Ferreira Ventura?","Ele é o responsável pelo Aprova Nordeste e o titular da conta que recebe os pagamentos no Mercado Pago. Por isso, no Pix e na fatura do cartão aparece o nome dele. O pagamento é seguro e processado pelo Mercado Pago."],
   ["O que é liberado sem assinar?","O Radar de concursos (Nordeste e federais) fica sempre liberado, e você pode responder 5 questões por dia. Notícias, cronograma, simulados e questões sem limite são para assinantes depois do teste grátis."],
   ["As questões são de provas antigas?","Não. São questões inéditas, escritas no estilo de cada banca, com comentário. As provas anteriores oficiais ficam nos links da aba Questões."],
   ["De onde vêm as informações?","De editais, diários oficiais e sites de bancas e de notícias. Cada concurso e notícia mostra a fonte. Confira sempre o edital oficial antes de se inscrever."],
