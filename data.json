@@ -14,7 +14,10 @@
    "fimInscricao": "2027-01-13",
    "prova": "2027-04-04",
    "taxa": "R$ 330,00",
-   "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/"
+   "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "extremoz-2026",
@@ -23,13 +26,17 @@
    "cargo": "Educação (vários cargos)",
    "status": "aberto",
    "vagas": "552",
-   "salario": "Ver edital",
+   "salario": "R$ 1.836,78 a R$ 5.130,63",
    "banca": "Instituto Seleção",
    "inscricoes": "10/12/2026 a 08/01/2027",
    "fimInscricao": "2027-01-08",
    "prova": "",
    "taxa": "R$ 172,40",
-   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249"
+   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior (todos os 16 cargos)"
   },
   {
    "id": "sao-raimundo-nonato-2026",
@@ -44,7 +51,12 @@
    "fimInscricao": "2026-12-29",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.acheconcursos.com.br/concursos-regiao-nordeste"
+   "fonte": "https://www.acheconcursos.com.br/concursos-regiao-nordeste",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ]
   },
   {
    "id": "pc-pe-2026",
@@ -59,7 +71,10 @@
    "fimInscricao": "2026-12-16",
    "prova": "",
    "taxa": "",
-   "fonte": "https://folha.qconcursos.com/n/concursos-nordeste"
+   "fonte": "https://folha.qconcursos.com/n/concursos-nordeste",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "pm-pb-cfo-2027",
@@ -67,14 +82,17 @@
    "orgao": "Polícia Militar da Paraíba (PM-PB)",
    "cargo": "Curso de Formação de Oficiais (CFO) 2027",
    "status": "andamento",
-   "vagas": "Ver edital",
+   "vagas": "30",
    "salario": "Ver edital",
    "banca": "Ver edital",
    "inscricoes": "Encerradas em 23/12/2026",
    "fimInscricao": "2026-12-23",
    "prova": "",
    "taxa": "",
-   "fonte": "https://folha.qconcursos.com/n/concursos-nordeste"
+   "fonte": "https://folha.qconcursos.com/n/concursos-nordeste",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "pm-ba-previsto",
@@ -89,22 +107,31 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220"
+   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio (Soldado) e Superior (Oficial)"
   },
   {
    "id": "bnb-previsto",
    "uf": "NE",
    "orgao": "Banco do Nordeste (BNB)",
-   "cargo": "A definir",
+   "cargo": "Analista Bancário, Analista de Sistema e Especialista Técnico",
    "status": "previsto",
-   "vagas": "744",
+   "vagas": "744 (186 imediatas + 558 cadastro reserva)",
    "salario": "A definir",
-   "banca": "A definir",
-   "inscricoes": "Previsto para o 1º semestre de 2027",
+   "banca": "FGV",
+   "inscricoes": "Banca contratada; edital previsto para o 1º semestre de 2027",
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.opovo.com.br/noticias/economia/2026/12/24/banco-do-nordeste-tera-concurso-com-744-vagas-em-2027.html"
+   "fonte": "https://www.opovo.com.br/noticias/economia/2026/12/24/banco-do-nordeste-tera-concurso-com-744-vagas-em-2027.html",
+   "niveis": [
+    "medio",
+    "superior"
+   ]
   },
   {
    "id": "ufc-tae-previsto",
@@ -119,7 +146,12 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-nordeste/"
+   "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-nordeste/",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio/técnico e Superior"
   },
   {
    "id": "sefaz-ce-previsto",
@@ -134,7 +166,10 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/"
+   "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "pp-pe-2026",
@@ -149,7 +184,10 @@
    "fimInscricao": "2027-01-04",
    "prova": "2027-03-21",
    "taxa": "R$ 250,00",
-   "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/"
+   "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "pc-rn-previsto",
@@ -164,7 +202,10 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://tribunadonorte.com.br/?p=288749"
+   "fonte": "https://tribunadonorte.com.br/?p=288749",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "gcm-natal-previsto",
@@ -179,7 +220,11 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://blog.grancursosonline.com.br/concursos-rio-grande-do-norte-rn/amp/"
+   "fonte": "https://blog.grancursosonline.com.br/concursos-rio-grande-do-norte-rn/amp/",
+   "niveis": [
+    "medio"
+   ],
+   "nivelTxt": "Médio (exigência atual do cargo)"
   },
   {
    "id": "sttu-natal-previsto",
@@ -194,7 +239,8 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-rn/amp/"
+   "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-rn/amp/",
+   "niveis": []
   },
   {
    "id": "prf-previsto",
@@ -209,7 +255,10 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos"
+   "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "ppf-previsto",
@@ -224,7 +273,10 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos"
+   "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos",
+   "niveis": [
+    "superior"
+   ]
   },
   {
    "id": "ibge-previsto",
@@ -239,7 +291,11 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.clicportela.com.br/noticia/185467/concursos-federais-2027-veja-vagas-e-editais-previstos"
+   "fonte": "https://www.clicportela.com.br/noticia/185467/concursos-federais-2027-veja-vagas-e-editais-previstos",
+   "niveis": [
+    "medio",
+    "superior"
+   ]
   },
   {
    "id": "cnu3-previsto",
@@ -254,7 +310,11 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/"
+   "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/",
+   "niveis": [
+    "medio",
+    "superior"
+   ]
   }
  ],
  "noticias": [
