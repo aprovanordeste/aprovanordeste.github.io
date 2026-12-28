@@ -17,13 +17,14 @@
    "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/",
    "niveis": [
     "superior"
-   ]
+   ],
+   "nivelTxt": "Superior em Direito"
   },
   {
    "id": "extremoz-2026",
    "uf": "RN",
    "orgao": "Prefeitura de Extremoz",
-   "cargo": "Educação (vários cargos)",
+   "cargo": "16 cargos da Educação (professores, pedagogo, psicólogo e outros)",
    "status": "aberto",
    "vagas": "552",
    "salario": "R$ 1.836,78 a R$ 5.130,63",
@@ -36,13 +37,13 @@
    "niveis": [
     "superior"
    ],
-   "nivelTxt": "Superior (todos os 16 cargos)"
+   "nivelTxt": "Superior"
   },
   {
    "id": "sao-raimundo-nonato-2026",
    "uf": "PI",
    "orgao": "Prefeitura de São Raimundo Nonato",
-   "cargo": "Fundamental, médio e superior",
+   "cargo": "Vários cargos",
    "status": "aberto",
    "vagas": "199",
    "salario": "Até R$ 2.600,00",
@@ -74,7 +75,8 @@
    "fonte": "https://folha.qconcursos.com/n/concursos-nordeste",
    "niveis": [
     "superior"
-   ]
+   ],
+   "nivelTxt": "Superior (Delegado: Direito) + CNH B"
   },
   {
    "id": "pm-pb-cfo-2027",
@@ -137,7 +139,7 @@
    "id": "ufc-tae-previsto",
    "uf": "CE",
    "orgao": "Universidade Federal do Ceará (UFC)",
-   "cargo": "TAE: Técnico e Analista em Educação",
+   "cargo": "Técnico-Administrativo em Educação (vários cargos)",
    "status": "previsto",
    "vagas": "132",
    "salario": "Até R$ 4.967,04 + benefícios",
@@ -175,7 +177,7 @@
    "id": "pp-pe-2026",
    "uf": "PE",
    "orgao": "Polícia Penal de Pernambuco (PP-PE)",
-   "cargo": "Policial Penal (nível superior, CNH B)",
+   "cargo": "Policial Penal",
    "status": "aberto",
    "vagas": "700",
    "salario": "R$ 5.667,92",
@@ -187,7 +189,8 @@
    "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/",
    "niveis": [
     "superior"
-   ]
+   ],
+   "nivelTxt": "Superior + CNH categoria B"
   },
   {
    "id": "pc-rn-previsto",
