@@ -18,7 +18,8 @@
    "niveis": [
     "superior"
    ],
-   "nivelTxt": "Superior em Direito"
+   "nivelTxt": "Superior em Direito",
+   "inscricao": "https://www.cebraspe.org.br/concursos/DPE_RN_26_DEFENSOR"
   },
   {
    "id": "extremoz-2026",
@@ -31,33 +32,35 @@
    "banca": "Instituto Seleção",
    "inscricoes": "10/12/2026 a 08/01/2027",
    "fimInscricao": "2027-01-08",
-   "prova": "",
+   "prova": "2027-02-28",
    "taxa": "R$ 172,40",
    "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
    "niveis": [
     "superior"
    ],
-   "nivelTxt": "Superior"
+   "nivelTxt": "Superior",
+   "inscricao": "https://www.institutoselecao.org.br"
   },
   {
    "id": "sao-raimundo-nonato-2026",
    "uf": "PI",
    "orgao": "Prefeitura de São Raimundo Nonato",
-   "cargo": "Vários cargos",
+   "cargo": "Teste seletivo temporário (vários cargos)",
    "status": "aberto",
    "vagas": "199",
-   "salario": "Até R$ 2.600,00",
-   "banca": "Ver edital",
-   "inscricoes": "Até 29/12/2026",
+   "salario": "R$ 1.621,00 a R$ 2.600,00",
+   "banca": "Instituto Gabriel Excelência",
+   "inscricoes": "21/12/2026 a 29/12/2026",
    "fimInscricao": "2026-12-29",
-   "prova": "",
-   "taxa": "",
+   "prova": "2027-01-17",
+   "taxa": "R$ 50,00 a R$ 80,00",
    "fonte": "https://www.acheconcursos.com.br/concursos-regiao-nordeste",
    "niveis": [
     "fundamental",
     "medio",
     "superior"
-   ]
+   ],
+   "inscricao": "https://www.gabrielexcelencia.net.br"
   },
   {
    "id": "pc-pe-2026",
@@ -190,7 +193,8 @@
    "niveis": [
     "superior"
    ],
-   "nivelTxt": "Superior + CNH categoria B"
+   "nivelTxt": "Superior + CNH categoria B",
+   "inscricao": "https://www.cebraspe.org.br/concursos/SEAP_PE_26"
   },
   {
    "id": "pc-rn-previsto",
