@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprova Nordeste</title>
+<meta name="claude:search" content="Aprova Nordeste é um app de estudo para concursos públicos dos nove estados do Nordeste. A pessoa acompanha concursos abertos e previstos, lê notícias resumidas, monta um cronograma até a prova com revisão espaçada e fala com o suporte. Visual de app de celular em terracota e creme, com barra de abas embaixo.">
+<meta name="theme-color" content="#C2410C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F1,#17110D);--card:light-dark(#FFFFFF,#231A14);--ink:light-dark(#1C1917,#F5EDE6);--mute:light-dark(#6B5E55,#B8A89B);--line:light-dark(#EADBCD,#3A2C22);--clay:#C2410C;--clay2:light-dark(#FDE3D3,#4A2312);--sky:light-dark(#0369A1,#7DD3FC);--sun:#F59E0B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--sky)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--clay);color:#FFF7ED;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;position:relative;overflow:hidden}
+.top .sol{position:absolute;right:-40px;top:-30px;width:170px;height:170px;border-radius:50%;background:#F59E0B;opacity:.35}
+.top .sol::after{content:"";position:absolute;inset:30px;border-radius:50%;background:#FDE68A;opacity:.6}
+.top .row,.plano{max-width:688px;margin-inline:auto}
+.top .row{display:flex;align-items:center;gap:12px;position:relative}
+.top img{width:44px;height:44px;border-radius:12px}
+.top h1{font-size:28px;font-weight:800}
+.top p{margin:4px 0 0;opacity:.9;font-size:14px}
+.plano{position:relative;margin-top:14px;margin-bottom:0;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.plano button{background:#FFF7ED;color:var(--clay);border:0;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;min-height:36px}
+main{max-width:720px;margin:0 auto;padding:16px}
+section[data-tab]{display:none}section[data-tab].on{display:block}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chip.on{background:var(--clay);border-color:var(--clay);color:#FFF7ED}
+.btn{background:var(--clay);color:#FFF7ED;border:0;border-radius:12px;padding:12px 16px;font-weight:600;min-height:44px}
+.btn.alt{background:var(--clay2);color:var(--ink)}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;min-height:44px}
+.aviso{font-size:13px;color:var(--mute);margin:8px 0 16px}
+</style>
+
+<header class="top">
+  <div class="sol"></div>
+  <div class="row"><img src="icon-192.png" alt=""><div><h1>Aprova Nordeste</h1><p>Concursos do Nordeste e federais, num app só</p></div></div>
+  <div class="plano" id="plano"></div>
+</header>
+
+<main>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:var(--clay)}
+.stat small{font-size:13px;color:var(--mute)}
+.conc h3{font-size:18px;margin:6px 0 2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-right:6px}
+.t-aberto{background:#DCFCE7;color:#14532D}.t-previsto{background:#FEF3C7;color:#78350F}.t-andamento{background:#E0F2FE;color:#0C4A6E}
+.uf{background:var(--clay2);color:var(--ink)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.prazo{font-weight:700;color:var(--clay);font-size:14px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acoes a,.acoes button{font-size:14px}
+.acoes a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+</style>
+<section data-tab="concursos" class="on">
+  <h2>Radar de concursos</h2>
+  <p class="sub" id="atual"></p>
+  <div class="stat" id="stat"></div>
+  <div class="chips" id="fUf" aria-label="Filtrar por estado"></div>
+  <div class="chips" id="fSt" aria-label="Filtrar por situação"></div>
+  <div id="lista"></div>
+  <p class="aviso">Versão de teste: lista reunida em 28/12/2026 a partir das fontes indicadas em cada concurso. Confira sempre o edital oficial.</p>
+</section>
+
+<style>
+.noti time{font-size:13px;color:var(--mute)}
+.noti h3{font-size:18px;margin:4px 0 6px}
+.noti p{margin:0 0 8px}
+.trava{text-align:center;padding:28px 16px}
+.trava h3{font-size:20px;margin-bottom:6px}
+</style>
+<section data-tab="noticias">
+  <h2>Notícias</h2>
+  <p class="sub">Resumos curtos, sempre com a fonte oficial.</p>
+  <div id="noticias"></div>
+</section>
+
+<style>
+.dias{display:flex;align-items:baseline;gap:8px}
+.dias b{font:800 44px/1 Archivo,sans-serif;color:var(--clay)}
+.sem{display:grid;gap:8px;margin-top:10px}
+.dia{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.dia b{font-family:Archivo,sans-serif}
+.dia.hoje b{color:var(--clay)}
+.mat{display:inline-block;background:var(--clay2);border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:14px}
+.rev{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rev small{color:var(--mute);display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+</style>
+<section data-tab="estudo">
+  <h2>Meu estudo</h2>
+  <p class="sub">Videoaulas, cronograma até a prova e revisões no dia certo.</p>
+
+<style>
+.aula a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.aula a span:last-child{color:var(--clay);font-weight:600;font-size:14px;flex:none}
+</style>
+  <div class="card aula"><h3>Videoaulas por matéria</h3><p class="sub">Aulas gratuitas de professores no YouTube, separadas por assunto. Toque no tema e escolha a aula.</p><div class="chips" id="auMat"></div><div id="auList"></div></div>
+  <div id="estudoTrava"></div>
+  <div id="estudoApp">
+    <form class="card" id="plForm">
+      <label class="field"><span>Concurso</span><select id="plConc"></select></label>
+      <div class="grid2">
+        <label class="field"><span>Data da prova</span><input type="date" id="plProva"></label>
+        <label class="field"><span>Horas por dia</span><select id="plHoras"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      </div>
+      <label class="field"><span>Matérias (uma por linha)</span><textarea id="plMat" rows="6"></textarea></label>
+      <button class="btn" type="submit">Montar cronograma</button>
+    </form>
+    <div class="card" id="plOut"></div>
+    <div class="card"><h3>Revisões de hoje</h3><p class="sub">Toque em "Estudei hoje" e o app marca revisões depois de 1, 7 e 30 dias.</p><div id="revHoje"></div><div id="matList"></div></div>
+  </div>
+</section>
+
+<style>
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--mute)}
+.contato{display:grid;gap:8px}
+.contato a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-radius:12px;background:var(--clay2);color:var(--ink);text-decoration:none;font-weight:600}
+.ok{color:#15803D;font-weight:600}.erro{color:#B91C1C;font-weight:600}
+</style>
+<section data-tab="suporte">
+  <h2>Suporte</h2>
+  <p class="sub">Dúvidas, assinatura e contato.</p>
+  <div class="card" id="assin">
+    <h3>Minha assinatura</h3>
+    <p id="assinStatus"></p>
+    <form id="codForm">
+      <label class="field"><span>Código de ativação</span><input id="codigo" autocomplete="off" placeholder="AN2701-XXXX-XX"></label>
+      <button class="btn" type="submit">Ativar</button>
+      <p id="codMsg" aria-live="polite"></p>
+    </form>
+    <p class="sub">Assinatura mensal de R$ 9,90. Pague por Pix e receba o código do mês pelo WhatsApp.</p>
+  </div>
+  <div class="card">
+    <h3>Fale com a gente</h3>
+    <p class="sub">Responde em horário comercial.</p>
+    <div class="contato" id="contato"></div>
+  </div>
+  <form class="card" id="sugForm">
+    <h3>Sugerir concurso ou relatar erro</h3>
+    <label class="field"><span>O que você quer nos contar?</span><textarea id="sugTexto" rows="3" placeholder="Ex.: saiu o edital da prefeitura de..."></textarea></label>
+    <button class="btn alt" type="submit">Enviar pelo WhatsApp</button>
+    <p id="sugMsg" class="sub"></p>
+  </form>
+  <div class="card">
+    <h3>Perguntas frequentes</h3>
+    <div id="faq"></div>
+  </div>
+  <p class="aviso" id="versao"></p>
+</section>
+
+<style>
+.qstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.qstat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.qstat b{display:block;font:800 24px/1.1 Archivo,sans-serif;color:var(--clay)}
+.qstat small{font-size:13px;color:var(--mute)}
+.modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.q .meta{font-size:13px;color:var(--mute);margin-bottom:6px}
+.q .enun{font-weight:500;margin:0 0 12px}
+.opc{display:flex;gap:10px;width:100%;text-align:left;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;min-height:48px}
+.opc b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--clay2);font-size:14px}
+.opc.marc{border-color:var(--sky);border-width:2px}
+.opc.cert{border-color:#15803D;background:light-dark(#DCFCE7,#14361F)}
+.opc.err{border-color:#B91C1C;background:light-dark(#FEE2E2,#3B1414)}
+.coment{border-left:4px solid var(--clay);padding:8px 12px;margin:10px 0;background:var(--clay2);border-radius:0 10px 10px 0}
+.qnav{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px}
+.timer{font:700 18px Archivo,sans-serif;color:var(--clay)}
+.barra{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.barra i{display:block;height:12px;border-radius:6px;background:var(--clay)}
+.barra span.trilho{background:var(--line);border-radius:6px}
+.res b.grande{font:800 48px/1 Archivo,sans-serif;color:var(--clay)}
+.links a{display:flex;justify-content:space-between;min-height:48px;align-items:center;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+</style>
+<section data-tab="questoes">
+  <h2>Questões</h2>
+  <p class="sub">Questões inéditas, no estilo das bancas, com comentário em cada uma.</p>
+  <div class="qstat" id="qStat"></div>
+  <div class="chips" id="qMat" aria-label="Filtrar por matéria"></div>
+  <div class="chips" id="qTipo" aria-label="Filtrar por tipo"></div>
+  <div class="modos"><button class="btn" id="btTreino">Treinar</button><button class="btn alt" id="btSim">Simulado de 10</button></div>
+  <div id="qArea"></div>
+  <div class="card"><h3>Meu desempenho por matéria</h3><div id="qDesemp"></div></div>
+  <div class="card links"><h3>Provas anteriores oficiais</h3><p class="sub">Provas e gabaritos ficam nos sites das bancas.</p><div id="qProvas"></div></div>
+</section>
+
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;font-size:12px;font-weight:600;color:var(--mute);border-radius:12px}
+nav button.on{color:var(--clay);background:var(--clay2)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav id="nav">
+  <button data-go="concursos" class="on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Concursos</button>
+  <button data-go="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>Notícias</button>
+  <button data-go="questoes"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8h3M14 14h3"/></svg>Questões</button>
+  <button data-go="estudo"><svg viewBox="0 0 24 24"><path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v5c0 1.5 2.2 3 5 3s5-1.5 5-3V8"/></svg>Estudo</button>
+  <button data-go="suporte"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>Suporte</button>
+</nav>
+
+<script id="dados" type="application/json">{"atualizado": "2026-12-28", "concursos": [{"id": "dpe-rn-2026", "uf": "RN", "orgao": "Defensoria Pública do RN (DPE-RN)", "cargo": "Defensor Público Substituto", "status": "aberto", "vagas": "10 + cadastro reserva", "salario": "R$ 32.379,22", "banca": "Cebraspe", "inscricoes": "15/12/2026 a 13/01/2027", "fimInscricao": "2027-01-13", "prova": "2027-04-04", "taxa": "R$ 330,00", "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/"}, {"id": "extremoz-2026", "uf": "RN", "orgao": "Prefeitura de Extremoz", "cargo": "Educação (vários cargos)", "status": "aberto", "vagas": "552", "salario": "Ver edital", "banca": "Instituto Seleção", "inscricoes": "10/12/2026 a 08/01/2027", "fimInscricao": "2027-01-08", "prova": "", "taxa": "R$ 172,40", "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249"}, {"id": "sao-raimundo-nonato-2026", "uf": "PI", "orgao": "Prefeitura de São Raimundo Nonato", "cargo": "Fundamental, médio e superior", "status": "aberto", "vagas": "199", "salario": "Até R$ 2.600,00", "banca": "Ver edital", "inscricoes": "Até 29/12/2026", "fimInscricao": "2026-12-29", "prova": "", "taxa": "", "fonte": "https://www.acheconcursos.com.br/concursos-regiao-nordeste"}, {"id": "pc-pe-2026", "uf": "PE", "orgao": "Polícia Civil de Pernambuco (PC-PE)", "cargo": "Agente (1.200), Escrivão (70) e Delegado (45)", "status": "andamento", "vagas": "1.315", "salario": "Ver edital", "banca": "Cebraspe", "inscricoes": "Encerradas em 16/12/2026", "fimInscricao": "2026-12-16", "prova": "", "taxa": "", "fonte": "https://folha.qconcursos.com/n/concursos-nordeste"}, {"id": "pm-pb-cfo-2027", "uf": "PB", "orgao": "Polícia Militar da Paraíba (PM-PB)", "cargo": "Curso de Formação de Oficiais (CFO) 2027", "status": "andamento", "vagas": "Ver edital", "salario": "Ver edital", "banca": "Ver edital", "inscricoes": "Encerradas em 23/12/2026", "fimInscricao": "2026-12-23", "prova": "", "taxa": "", "fonte": "https://folha.qconcursos.com/n/concursos-nordeste"}, {"id": "pm-ba-previsto", "uf": "BA", "orgao": "Polícia Militar da Bahia (PM-BA)", "cargo": "Soldado (2.500) e Oficial (200)", "status": "previsto", "vagas": "2.700", "salario": "A definir", "banca": "A definir", "inscricoes": "Concurso autorizado, edital ainda não publicado", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220"}, {"id": "bnb-previsto", "uf": "NE", "orgao": "Banco do Nordeste (BNB)", "cargo": "A definir", "status": "previsto", "vagas": "744", "salario": "A definir", "banca": "A definir", "inscricoes": "Previsto para o 1º semestre de 2027", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://www.opovo.com.br/noticias/economia/2026/12/24/banco-do-nordeste-tera-concurso-com-744-vagas-em-2027.html"}, {"id": "ufc-tae-previsto", "uf": "CE", "orgao": "Universidade Federal do Ceará (UFC)", "cargo": "TAE: Técnico e Analista em Educação", "status": "previsto", "vagas": "132", "salario": "Até R$ 4.967,04 + benefícios", "banca": "A definir", "inscricoes": "Edital previsto para dez/2026 ou jan/2027", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-nordeste/"}, {"id": "sefaz-ce-previsto", "uf": "CE", "orgao": "Secretaria da Fazenda do Ceará (Sefaz-CE)", "cargo": "Auditor Fiscal (Gestão Fazendária e TI)", "status": "previsto", "vagas": "300 (100 imediatas + 200 cadastro reserva)", "salario": "Ver edital", "banca": "FCC", "inscricoes": "Banca definida, edital a publicar", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/"}, {"id": "pp-pe-2026", "uf": "PE", "orgao": "Polícia Penal de Pernambuco (PP-PE)", "cargo": "Policial Penal (nível superior, CNH B)", "status": "aberto", "vagas": "700", "salario": "R$ 5.667,92", "banca": "Cebraspe", "inscricoes": "12/11/2026 a 04/01/2027", "fimInscricao": "2027-01-04", "prova": "2027-03-21", "taxa": "R$ 250,00", "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/"}, {"id": "pc-rn-previsto", "uf": "RN", "orgao": "Polícia Civil do RN (PC-RN)", "cargo": "Agente, Escrivão e Delegado", "status": "previsto", "vagas": "Cerca de 250 (processo em análise)", "salario": "A definir", "banca": "A definir (último: FGV)", "inscricoes": "Processo em análise na Searh, edital ainda não publicado", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://tribunadonorte.com.br/?p=288749"}, {"id": "gcm-natal-previsto", "uf": "RN", "orgao": "Guarda Municipal de Natal", "cargo": "Guarda Municipal", "status": "previsto", "vagas": "A definir", "salario": "A definir", "banca": "A definir", "inscricoes": "Concurso anunciado, edital ainda não publicado", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://blog.grancursosonline.com.br/concursos-rio-grande-do-norte-rn/amp/"}, {"id": "sttu-natal-previsto", "uf": "RN", "orgao": "STTU Natal (Trânsito)", "cargo": "A definir", "status": "previsto", "vagas": "A definir", "salario": "A definir", "banca": "A definir", "inscricoes": "Comissão formada, edital ainda não publicado", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-rn/amp/"}, {"id": "prf-previsto", "uf": "BR", "orgao": "Polícia Rodoviária Federal (PRF)", "cargo": "Policial Rodoviário Federal", "status": "previsto", "vagas": "A definir", "salario": "A definir", "banca": "A definir", "inscricoes": "Novo concurso previsto para 2027 pelo Ministério da Gestão", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos"}, {"id": "ppf-previsto", "uf": "BR", "orgao": "Polícia Penal Federal (Senappen)", "cargo": "Policial Penal Federal", "status": "previsto", "vagas": "A definir (pedido em análise)", "salario": "A definir", "banca": "A definir", "inscricoes": "Perspectiva de concurso em 2027", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos"}, {"id": "ibge-previsto", "uf": "BR", "orgao": "IBGE", "cargo": "Temporários (autorizados) e efetivos (pedido de 900 vagas)", "status": "previsto", "vagas": "27 mil temporárias autorizadas + 900 efetivas solicitadas", "salario": "A definir", "banca": "A definir", "inscricoes": "Temporário autorizado; efetivo aguardando autorização", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://www.clicportela.com.br/noticia/185467/concursos-federais-2027-veja-vagas-e-editais-previstos"}, {"id": "cnu3-previsto", "uf": "BR", "orgao": "Concurso Nacional Unificado (CNU 3)", "cargo": "Vários órgãos federais", "status": "previsto", "vagas": "2 mil a 3 mil (estimativa)", "salario": "A definir", "banca": "A definir", "inscricoes": "Em estudo para o 2º semestre de 2027, se o Orçamento for aprovado", "fimInscricao": "", "prova": "", "taxa": "", "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/"}], "noticias": [{"data": "2026-12-24", "uf": "NE", "titulo": "Banco do Nordeste prevê concurso com 744 vagas", "texto": "O presidente do BNB disse que o novo concurso deve acontecer no primeiro semestre de 2027. Cargos, salários e banca ainda não foram divulgados.", "fonte": "https://www.opovo.com.br/noticias/economia/2026/12/24/banco-do-nordeste-tera-concurso-com-744-vagas-em-2027.html", "fonteNome": "O Povo"}, {"data": "2026-12", "uf": "RN", "titulo": "Extremoz abre 552 vagas na educação", "texto": "A Prefeitura de Extremoz publicou edital para a Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.", "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249", "fonteNome": "Ache Concursos"}, {"data": "2026-12-02", "uf": "RN", "titulo": "DPE-RN publica edital para Defensor com salário de R$ 32 mil", "texto": "São 10 vagas mais cadastro reserva, com o Cebraspe como banca. Inscrições de 15 de dezembro a 13 de janeiro e prova objetiva em 4 de abril de 2027, em Natal.", "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/", "fonteNome": "Estratégia Carreira Jurídica"}, {"data": "2026-12", "uf": "BA", "titulo": "PM da Bahia está autorizada com 2.700 vagas", "texto": "O concurso da PM-BA aparece entre os mais esperados de 2027: são 2.500 vagas para Soldado e 200 para Oficial. O edital ainda não saiu.", "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220", "fonteNome": "Diário do Nordeste"}, {"data": "2026-12", "uf": "CE", "titulo": "Sefaz-CE confirma FCC como banca do concurso de Auditor", "texto": "O concurso terá 300 vagas para Auditor Fiscal, sendo 100 imediatas e 200 de cadastro reserva, nas áreas de Gestão Fazendária e Tecnologia da Informação.", "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/", "fonteNome": "Gran Cursos"}, {"data": "2026-11-04", "uf": "PE", "titulo": "Polícia Penal de PE abre 700 vagas com salário de R$ 5,6 mil", "texto": "Edital do Cebraspe para nível superior em qualquer área, com CNH B. Inscrições até 4 de janeiro de 2027, taxa de R$ 250 e provas em 21 de março.", "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/", "fonteNome": "Decorando a Lei Seca"}, {"data": "2026-11-12", "uf": "BR", "titulo": "Governo prevê PRF, Polícia Penal Federal e CNU 3 em 2027", "texto": "A ministra da Gestão citou novos concursos para PRF, Polícia Penal Federal e INSS, e estuda um CNU 3 no 2º semestre com 2 mil a 3 mil vagas, se o Orçamento for aprovado.", "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/", "fonteNome": "Nova Concursos"}]}</script>
+<script id="questoes" type="application/json">[{"id": "pt1", "m": "Língua Portuguesa", "t": "me", "e": "Assinale a alternativa que completa corretamente a frase: \"Refiro-me ___ funcionárias da secretaria.\"", "o": ["a", "à", "as", "às", "há"], "r": 3, "c": "Quem se refere, refere-se A alguém (regência). Somando a preposição \"a\" ao artigo \"as\" de \"funcionárias\", temos a crase: \"às\"."}, {"id": "pt2", "m": "Língua Portuguesa", "t": "ce", "e": "Na frase \"Haviam muitos candidatos na sala\", a concordância verbal está correta.", "r": 1, "c": "Errado. O verbo haver no sentido de existir é impessoal e fica no singular: \"Havia muitos candidatos na sala\"."}, {"id": "pt3", "m": "Língua Portuguesa", "t": "me", "e": "A palavra \"público\" é acentuada pela mesma regra que:", "o": ["também", "café", "fácil", "lâmpada", "herói"], "r": 3, "c": "\"Público\" e \"lâmpada\" são proparoxítonas, e todas as proparoxítonas levam acento."}, {"id": "pt4", "m": "Língua Portuguesa", "t": "ce", "e": "Em \"Os candidatos, aprovados no concurso, tomaram posse\", as vírgulas indicam que todos os candidatos mencionados foram aprovados.", "r": 0, "c": "Certo. Entre vírgulas, o termo é explicativo: vale para todos os candidatos. Sem as vírgulas, seria restritivo (só os aprovados tomaram posse)."}, {"id": "pt5", "m": "Língua Portuguesa", "t": "me", "e": "Assinale a frase com a colocação do pronome de acordo com a norma-padrão.", "o": ["Não disseram-me nada.", "Não me disseram nada.", "Me não disseram nada.", "Não disseram nada-me.", "Não disseram me nada."], "r": 1, "c": "Palavras negativas, como \"não\", atraem o pronome para antes do verbo (próclise): \"Não me disseram nada\"."}, {"id": "pt6", "m": "Língua Portuguesa", "t": "ce", "e": "Na frase \"Fazem dois anos que estudo para concursos\", o verbo fazer está corretamente flexionado.", "r": 1, "c": "Errado. O verbo fazer indicando tempo decorrido é impessoal e fica no singular: \"Faz dois anos\"."}, {"id": "pt7", "m": "Língua Portuguesa", "t": "me", "e": "Em \"O diretor ratificou a decisão\", o verbo destacado tem sentido de:", "o": ["corrigiu", "confirmou", "anulou", "adiou", "questionou"], "r": 1, "c": "Ratificar é confirmar. Não confunda com retificar, que é corrigir."}, {"id": "pt8", "m": "Língua Portuguesa", "t": "ce", "e": "Em \"Estudou muito, mas não passou\", a conjunção \"mas\" expressa ideia de oposição.", "r": 0, "c": "Certo. \"Mas\" é conjunção adversativa: liga ideias que se opõem."}, {"id": "rl1", "m": "Raciocínio Lógico", "t": "me", "e": "A negação da proposição \"Todos os candidatos estudaram\" é:", "o": ["Nenhum candidato estudou.", "Todos os candidatos não estudaram.", "Algum candidato não estudou.", "Algum candidato estudou.", "Nenhum candidato deixou de estudar."], "r": 2, "c": "Para negar \"todos\", basta um contraexemplo: \"Algum candidato não estudou\"."}, {"id": "rl2", "m": "Raciocínio Lógico", "t": "ce", "e": "A proposição \"Se chove, então a rua fica molhada\" é equivalente a \"Se a rua não fica molhada, então não chove\".", "r": 0, "c": "Certo. É a contrapositiva: \"Se p, então q\" equivale a \"Se não q, então não p\"."}, {"id": "rl3", "m": "Raciocínio Lógico", "t": "me", "e": "Um produto de R$ 200,00 teve aumento de 10% e, depois, desconto de 10% sobre o novo preço. O preço final é:", "o": ["R$ 200,00", "R$ 198,00", "R$ 202,00", "R$ 180,00", "R$ 220,00"], "r": 1, "c": "200 × 1,10 = 220. Depois, 220 × 0,90 = 198. Aumento e desconto de mesma porcentagem não se anulam."}, {"id": "rl4", "m": "Raciocínio Lógico", "t": "me", "e": "Qual é o próximo termo da sequência 2, 6, 18, 54, ...?", "o": ["108", "72", "162", "148", "216"], "r": 2, "c": "Cada termo é o anterior multiplicado por 3: 54 × 3 = 162."}, {"id": "rl5", "m": "Raciocínio Lógico", "t": "ce", "e": "A negação de \"João é policial e Maria é professora\" é \"João não é policial e Maria não é professora\".", "r": 1, "c": "Errado. Pela lei de De Morgan, nega-se cada parte e troca-se \"e\" por \"ou\": \"João não é policial ou Maria não é professora\"."}, {"id": "rl6", "m": "Raciocínio Lógico", "t": "me", "e": "Um candidato tirou 6, 8 e 10 em três simulados. Sua média aritmética é:", "o": ["7", "8", "9", "7,5", "8,5"], "r": 1, "c": "(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8."}, {"id": "rl7", "m": "Raciocínio Lógico", "t": "me", "e": "Quantos anagramas tem a palavra PROVA?", "o": ["25", "60", "100", "120", "240"], "r": 3, "c": "São 5 letras diferentes: 5! = 5 × 4 × 3 × 2 × 1 = 120."}, {"id": "rl8", "m": "Raciocínio Lógico", "t": "ce", "e": "Se a proposição p é verdadeira e a proposição q é falsa, então \"p → q\" (se p, então q) é falsa.", "r": 0, "c": "Certo. A condicional só é falsa quando o antecedente é verdadeiro e o consequente é falso."}, {"id": "in1", "m": "Informática", "t": "me", "e": "No Windows e no Word, o atalho Ctrl + Z serve para:", "o": ["salvar", "copiar", "desfazer a última ação", "colar", "fechar o programa"], "r": 2, "c": "Ctrl + Z desfaz a última ação. Ctrl + S salva (no Word em português, Ctrl + B), Ctrl + C copia e Ctrl + V cola."}, {"id": "in2", "m": "Informática", "t": "ce", "e": "Phishing é uma técnica que tenta obter dados pessoais do usuário por meio de enganação, como e-mails e páginas falsas.", "r": 0, "c": "Certo. O golpista se passa por uma instituição confiável para roubar senhas e dados."}, {"id": "in3", "m": "Informática", "t": "me", "e": "A extensão padrão de uma planilha salva no Microsoft Excel atual é:", "o": [".docx", ".pptx", ".xlsx", ".pdf", ".txt"], "r": 2, "c": ".xlsx é a planilha do Excel. .docx é do Word e .pptx, do PowerPoint."}, {"id": "in4", "m": "Informática", "t": "ce", "e": "No Excel, a fórmula =SOMA(A1:A3) soma apenas as células A1 e A3.", "r": 1, "c": "Errado. Os dois-pontos indicam intervalo: soma A1, A2 e A3. Para somar só A1 e A3, usa-se ponto e vírgula: =SOMA(A1;A3)."}, {"id": "in5", "m": "Informática", "t": "me", "e": "O protocolo usado para o envio de e-mails é o:", "o": ["POP3", "IMAP", "SMTP", "FTP", "DNS"], "r": 2, "c": "SMTP envia as mensagens. POP3 e IMAP são usados para receber e ler."}, {"id": "in6", "m": "Informática", "t": "ce", "e": "Um firewall pode bloquear conexões de rede não autorizadas.", "r": 0, "c": "Certo. O firewall filtra o tráfego da rede de acordo com regras de segurança."}, {"id": "in7", "m": "Informática", "t": "me", "e": "O ransomware é um tipo de código malicioso que:", "o": ["mostra propagandas sem permissão", "torna os dados inacessíveis, geralmente por criptografia, e exige resgate", "acelera o computador", "faz cópias de segurança automáticas", "apenas monitora o que o usuário digita"], "r": 1, "c": "O ransomware sequestra os dados e cobra resgate para devolver o acesso. Quem só registra o que é digitado é o keylogger."}, {"id": "in8", "m": "Informática", "t": "ce", "e": "No Windows, a Lixeira guarda arquivos excluídos do disco do computador e permite restaurá-los, salvo se forem apagados definitivamente.", "r": 0, "c": "Certo. Arquivos apagados com Shift + Delete, por exemplo, não passam pela Lixeira."}, {"id": "dc1", "m": "Direito Constitucional", "t": "me", "e": "Segundo o art. 1º da Constituição, NÃO é fundamento da República Federativa do Brasil:", "o": ["a soberania", "a cidadania", "a dignidade da pessoa humana", "garantir o desenvolvimento nacional", "o pluralismo político"], "r": 3, "c": "Garantir o desenvolvimento nacional é OBJETIVO fundamental (art. 3º). Os fundamentos do art. 1º são soberania, cidadania, dignidade, valores sociais do trabalho e da livre iniciativa e pluralismo político."}, {"id": "dc2", "m": "Direito Constitucional", "t": "ce", "e": "Sem consentimento do morador, é possível entrar na casa durante o dia por determinação judicial.", "r": 0, "c": "Certo (art. 5º, XI). Sem consentimento, só em flagrante delito, desastre, para prestar socorro ou, durante o dia, por ordem judicial."}, {"id": "dc3", "m": "Direito Constitucional", "t": "ce", "e": "A Constituição Federal admite a pena de morte em caso de guerra declarada.", "r": 0, "c": "Certo (art. 5º, XLVII, a). É a única exceção à proibição da pena de morte."}, {"id": "dc4", "m": "Direito Constitucional", "t": "me", "e": "O remédio constitucional que protege a liberdade de locomoção é o:", "o": ["mandado de segurança", "habeas data", "habeas corpus", "mandado de injunção", "ação popular"], "r": 2, "c": "O habeas corpus protege o direito de ir, vir e permanecer (art. 5º, LXVIII)."}, {"id": "dc5", "m": "Direito Constitucional", "t": "ce", "e": "São Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.", "r": 0, "c": "Certo. É o texto do art. 2º da Constituição."}, {"id": "dc6", "m": "Direito Constitucional", "t": "me", "e": "A idade mínima para se candidatar a Presidente da República é:", "o": ["18 anos", "21 anos", "30 anos", "35 anos", "40 anos"], "r": 3, "c": "35 anos para Presidente, Vice-Presidente e Senador (art. 14, § 3º, VI, a)."}, {"id": "dc7", "m": "Direito Constitucional", "t": "ce", "e": "O voto é obrigatório para os maiores de 70 anos.", "r": 1, "c": "Errado. Para os maiores de 70 anos, o voto é facultativo, assim como para analfabetos e jovens de 16 e 17 anos."}, {"id": "dc8", "m": "Direito Constitucional", "t": "me", "e": "O habeas data serve para:", "o": ["proteger a liberdade de locomoção", "garantir o acesso e a retificação de informações sobre a própria pessoa em bancos de dados públicos ou de caráter público", "anular ato lesivo ao patrimônio público", "suprir a falta de norma regulamentadora", "proteger direito líquido e certo não amparado por habeas corpus"], "r": 1, "c": "O habeas data assegura conhecer e corrigir dados pessoais em registros governamentais ou de caráter público (art. 5º, LXXII)."}, {"id": "da1", "m": "Direito Administrativo", "t": "me", "e": "NÃO está entre os princípios expressos no caput do art. 37 da Constituição:", "o": ["legalidade", "impessoalidade", "moralidade", "razoabilidade", "eficiência"], "r": 3, "c": "Os expressos são LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência. A razoabilidade é um princípio implícito."}, {"id": "da2", "m": "Direito Administrativo", "t": "ce", "e": "A Administração pode anular seus próprios atos quando tiverem vícios que os tornem ilegais.", "r": 0, "c": "Certo. É a autotutela, prevista na Súmula 473 do STF."}, {"id": "da3", "m": "Direito Administrativo", "t": "me", "e": "O atributo que permite à Administração executar suas decisões sem precisar recorrer ao Judiciário é a:", "o": ["tipicidade", "presunção de legitimidade", "imperatividade", "autoexecutoriedade", "discricionariedade"], "r": 3, "c": "Autoexecutoriedade: a Administração põe em prática seus atos por conta própria, como na apreensão de mercadoria estragada."}, {"id": "da4", "m": "Direito Administrativo", "t": "ce", "e": "Autarquias são pessoas jurídicas de direito privado.", "r": 1, "c": "Errado. Autarquias são pessoas jurídicas de direito público, criadas por lei."}, {"id": "da5", "m": "Direito Administrativo", "t": "me", "e": "NÃO é modalidade de licitação prevista na Lei 14.133/2021:", "o": ["pregão", "concorrência", "concurso", "leilão", "tomada de preços"], "r": 4, "c": "A nova lei extinguiu a tomada de preços e o convite. As modalidades são pregão, concorrência, concurso, leilão e diálogo competitivo."}, {"id": "da6", "m": "Direito Administrativo", "t": "ce", "e": "O prazo de validade do concurso público é de até dois anos, prorrogável uma vez, por igual período.", "r": 0, "c": "Certo. É o art. 37, III, da Constituição."}, {"id": "da7", "m": "Direito Administrativo", "t": "me", "e": "A Lei 8.112/1990 dispõe sobre o regime jurídico dos servidores públicos civis:", "o": ["dos estados", "dos municípios", "da União, das autarquias e das fundações públicas federais", "das empresas públicas", "das sociedades de economia mista"], "r": 2, "c": "A Lei 8.112 é o estatuto dos servidores civis da União, das autarquias e das fundações públicas federais."}, {"id": "da8", "m": "Direito Administrativo", "t": "ce", "e": "A responsabilidade civil do Estado pelos danos que seus agentes causarem a terceiros é, em regra, objetiva.", "r": 0, "c": "Certo (art. 37, § 6º). Não é preciso provar culpa do agente, só o dano e a ligação com a ação do Estado."}, {"id": "dp1", "m": "Direito Penal", "t": "ce", "e": "Não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal.", "r": 0, "c": "Certo. É o princípio da legalidade (art. 1º do Código Penal)."}, {"id": "dp2", "m": "Direito Penal", "t": "me", "e": "NÃO é causa de exclusão da ilicitude prevista no art. 23 do Código Penal:", "o": ["estado de necessidade", "legítima defesa", "estrito cumprimento de dever legal", "exercício regular de direito", "coação moral irresistível"], "r": 4, "c": "A coação moral irresistível exclui a culpabilidade (art. 22), não a ilicitude."}, {"id": "dp3", "m": "Direito Penal", "t": "ce", "e": "Furto é subtrair coisa alheia móvel mediante violência ou grave ameaça.", "r": 1, "c": "Errado. Com violência ou grave ameaça, o crime é roubo (art. 157). O furto (art. 155) não tem violência."}, {"id": "dp4", "m": "Direito Penal", "t": "me", "e": "São penalmente inimputáveis, ficando sujeitos à legislação especial, os menores de:", "o": ["14 anos", "16 anos", "18 anos", "21 anos", "12 anos"], "r": 2, "c": "Menores de 18 anos são inimputáveis (art. 27 do CP e art. 228 da Constituição) e respondem pelo ECA."}, {"id": "dp5", "m": "Direito Penal", "t": "ce", "e": "Considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado.", "r": 0, "c": "Certo. É a teoria da atividade (art. 4º do Código Penal)."}, {"id": "dp6", "m": "Direito Penal", "t": "me", "e": "O crime de peculato (art. 312 do Código Penal) é praticado por:", "o": ["qualquer pessoa", "funcionário público", "menor de idade", "pessoa jurídica", "estrangeiro"], "r": 1, "c": "Peculato é crime próprio de funcionário público que se apropria de bem de que tem a posse em razão do cargo."}, {"id": "dp7", "m": "Direito Penal", "t": "ce", "e": "Há tentativa quando, iniciada a execução, o crime não se consuma por circunstâncias alheias à vontade do agente.", "r": 0, "c": "Certo. É o art. 14, II, do Código Penal."}, {"id": "dp8", "m": "Direito Penal", "t": "me", "e": "\"A lei posterior que de qualquer modo favorecer o agente aplica-se aos fatos anteriores.\" O texto trata da:", "o": ["irretroatividade absoluta da lei penal", "retroatividade da lei mais benéfica", "analogia em prejuízo do réu", "lei temporária", "territorialidade"], "r": 1, "c": "A lei mais benéfica retroage (art. 2º, parágrafo único, do CP, e art. 5º, XL, da Constituição)."}, {"id": "pt9", "m": "Língua Portuguesa", "t": "ce", "e": "Em \"Assisti ao jogo da seleção\", o verbo assistir, no sentido de ver, exige a preposição \"a\".", "r": 0, "c": "Certo. No sentido de ver ou presenciar, assistir é transitivo indireto: assistir a algo."}, {"id": "pt10", "m": "Língua Portuguesa", "t": "me", "e": "Assinale o plural correto de \"cidadão\".", "o": ["cidadões", "cidadães", "cidadãos", "cidadãns", "cidadõens"], "r": 2, "c": "O plural de cidadão é cidadãos, como irmão e irmãos."}, {"id": "pt11", "m": "Língua Portuguesa", "t": "ce", "e": "\"Mal\" é o antônimo de \"bem\", e \"mau\" é o antônimo de \"bom\".", "r": 0, "c": "Certo. Dica: se der para trocar por \"bom\", use mau; se der para trocar por \"bem\", use mal."}, {"id": "pt12", "m": "Língua Portuguesa", "t": "me", "e": "Complete: \"Não sei ___ ele faltou à prova.\"", "o": ["porque", "por que", "porquê", "por quê", "por qual"], "r": 1, "c": "Em pergunta indireta, usa-se \"por que\", separado e sem acento: equivale a \"por qual motivo\"."}, {"id": "pt13", "m": "Língua Portuguesa", "t": "ce", "e": "Na frase \"Vende-se casas na praia\", a concordância está de acordo com a norma-padrão.", "r": 1, "c": "Errado. Com \"se\" apassivador, o verbo concorda com o sujeito: \"Vendem-se casas\" (casas são vendidas)."}, {"id": "pt14", "m": "Língua Portuguesa", "t": "me", "e": "Em \"Ele é um leão no trabalho\", há a figura de linguagem chamada:", "o": ["metonímia", "hipérbole", "metáfora", "eufemismo", "ironia"], "r": 2, "c": "Metáfora é a comparação sem o \"como\": a pessoa é chamada de leão por ser forte ou corajosa."}, {"id": "rl9", "m": "Raciocínio Lógico", "t": "me", "e": "Uma pessoa tem 3 camisas e 2 calças diferentes. De quantas formas pode se vestir com uma camisa e uma calça?", "o": ["5", "6", "8", "9", "12"], "r": 1, "c": "Princípio multiplicativo: 3 × 2 = 6 combinações."}, {"id": "rl10", "m": "Raciocínio Lógico", "t": "ce", "e": "A proposição \"Se p, então q\" é equivalente a \"não p ou q\".", "r": 0, "c": "Certo. É a equivalência da condicional com a disjunção: p → q ≡ ~p ∨ q."}, {"id": "rl11", "m": "Raciocínio Lógico", "t": "me", "e": "Ao lançar um dado comum de seis faces, a probabilidade de sair um número par é:", "o": ["1/6", "1/3", "1/2", "2/3", "5/6"], "r": 2, "c": "Os pares são 2, 4 e 6: 3 casos em 6, ou seja, 1/2."}, {"id": "rl12", "m": "Raciocínio Lógico", "t": "me", "e": "Quanto é 25% de 80?", "o": ["15", "20", "25", "32", "40"], "r": 1, "c": "25% é um quarto: 80 ÷ 4 = 20."}, {"id": "rl13", "m": "Raciocínio Lógico", "t": "ce", "e": "Se todo policial é servidor público e Pedro é policial, então Pedro é servidor público.", "r": 0, "c": "Certo. É um argumento válido: Pedro está dentro do conjunto dos policiais, que está dentro do conjunto dos servidores."}, {"id": "rl14", "m": "Raciocínio Lógico", "t": "me", "e": "Quatro pessoas fazem um trabalho em 6 dias. Mantido o mesmo ritmo, quantos dias 8 pessoas levariam?", "o": ["2", "3", "4", "8", "12"], "r": 1, "c": "Grandezas inversamente proporcionais: dobrando as pessoas, o tempo cai pela metade. 6 ÷ 2 = 3 dias."}, {"id": "in9", "m": "Informática", "t": "me", "e": "No Windows, o atalho Ctrl + C serve para:", "o": ["colar", "recortar", "copiar", "desfazer", "selecionar tudo"], "r": 2, "c": "Ctrl + C copia, Ctrl + X recorta, Ctrl + V cola e Ctrl + A seleciona tudo."}, {"id": "in10", "m": "Informática", "t": "ce", "e": "O HTTPS indica que a comunicação entre o navegador e o site é criptografada.", "r": 0, "c": "Certo. O S vem de seguro: os dados trafegam protegidos por criptografia."}, {"id": "in11", "m": "Informática", "t": "me", "e": "O código malicioso que se propaga inserindo cópias de si mesmo em outros arquivos e programas, dependendo da execução deles, é o:", "o": ["worm", "vírus", "spyware", "adware", "cookie"], "r": 1, "c": "O vírus precisa de um arquivo hospedeiro executado. O worm se espalha sozinho pela rede."}, {"id": "in12", "m": "Informática", "t": "ce", "e": "Na computação em nuvem, os arquivos ficam guardados em servidores acessados pela internet.", "r": 0, "c": "Certo. Exemplos: Google Drive, OneDrive e Dropbox."}, {"id": "in13", "m": "Informática", "t": "me", "e": "No Excel em português, a função que calcula a média aritmética de um intervalo é:", "o": ["=SOMA()", "=MÉDIA()", "=MÁXIMO()", "=CONT.NÚM()", "=SE()"], "r": 1, "c": "=MÉDIA(A1:A10), por exemplo, calcula a média dos valores de A1 a A10."}, {"id": "in14", "m": "Informática", "t": "ce", "e": "A navegação anônima impede que o provedor de internet saiba quais sites o usuário visitou.", "r": 1, "c": "Errado. A navegação anônima só não guarda histórico e cookies no próprio computador. O provedor e os sites continuam vendo o acesso."}, {"id": "dc9", "m": "Direito Constitucional", "t": "ce", "e": "É livre a manifestação do pensamento, sendo vedado o anonimato.", "r": 0, "c": "Certo. É o art. 5º, IV, da Constituição."}, {"id": "dc10", "m": "Direito Constitucional", "t": "me", "e": "O mandado de segurança protege:", "o": ["a liberdade de locomoção", "direito líquido e certo não amparado por habeas corpus ou habeas data", "o acesso a dados pessoais", "o patrimônio público, por iniciativa de qualquer cidadão", "direitos sem norma regulamentadora"], "r": 1, "c": "É o art. 5º, LXIX. Liberdade de locomoção é com o habeas corpus; dados pessoais, com o habeas data."}, {"id": "dc11", "m": "Direito Constitucional", "t": "ce", "e": "O brasileiro nato pode ser extraditado por crime comum praticado antes da naturalização.", "r": 1, "c": "Errado. O brasileiro nato nunca é extraditado. O naturalizado pode ser, por crime comum praticado antes da naturalização ou por tráfico de drogas (art. 5º, LI)."}, {"id": "dc12", "m": "Direito Constitucional", "t": "me", "e": "É cargo privativo de brasileiro nato:", "o": ["Senador", "Deputado Federal", "Ministro do Supremo Tribunal Federal", "Governador de Estado", "Prefeito"], "r": 2, "c": "O art. 12, § 3º, reserva a brasileiro nato, entre outros, o cargo de Ministro do STF."}, {"id": "dc13", "m": "Direito Constitucional", "t": "ce", "e": "A prática do racismo constitui crime inafiançável e imprescritível.", "r": 0, "c": "Certo. É o art. 5º, XLII, da Constituição."}, {"id": "dc14", "m": "Direito Constitucional", "t": "me", "e": "A forma de governo adotada pelo Brasil é a:", "o": ["monarquia", "república", "federação", "presidencialismo", "democracia direta"], "r": 1, "c": "Forma de governo: república. Forma de Estado: federação. Sistema de governo: presidencialismo."}, {"id": "da9", "m": "Direito Administrativo", "t": "ce", "e": "Na Lei 8.112/1990, posse é a assinatura do termo de posse, e exercício é o efetivo desempenho das atribuições do cargo.", "r": 0, "c": "Certo. Posse (art. 13) e exercício (art. 15) são momentos diferentes."}, {"id": "da10", "m": "Direito Administrativo", "t": "me", "e": "Pela Lei 8.112/1990, a posse deve ocorrer no prazo de:", "o": ["10 dias", "15 dias", "30 dias", "45 dias", "60 dias"], "r": 2, "c": "São 30 dias contados da publicação do ato de provimento (art. 13, § 1º)."}, {"id": "da11", "m": "Direito Administrativo", "t": "ce", "e": "Demissão é penalidade disciplinar, enquanto exoneração não é penalidade.", "r": 0, "c": "Certo. A demissão pune falta grave. A exoneração ocorre a pedido do servidor ou de ofício, sem caráter de punição."}, {"id": "da12", "m": "Direito Administrativo", "t": "me", "e": "NÃO é forma de provimento de cargo público prevista na Lei 8.112/1990:", "o": ["nomeação", "promoção", "readaptação", "reversão", "demissão"], "r": 4, "c": "Demissão é penalidade e causa de vacância. As formas de provimento incluem nomeação, promoção, readaptação, reversão, aproveitamento, reintegração e recondução."}, {"id": "da13", "m": "Direito Administrativo", "t": "ce", "e": "O poder de polícia permite à Administração limitar o uso de bens e direitos individuais em benefício do interesse público.", "r": 0, "c": "Certo. Exemplos: fiscalização sanitária, alvará de funcionamento e multas de trânsito."}, {"id": "da14", "m": "Direito Administrativo", "t": "me", "e": "A empresa pública tem personalidade jurídica de:", "o": ["direito público", "direito privado", "direito internacional", "natureza mista", "natureza autárquica"], "r": 1, "c": "Empresas públicas e sociedades de economia mista são pessoas jurídicas de direito privado."}, {"id": "dp9", "m": "Direito Penal", "t": "me", "e": "Exigir, para si ou para outrem, vantagem indevida, em razão da função, caracteriza o crime de:", "o": ["corrupção passiva", "concussão", "peculato", "prevaricação", "corrupção ativa"], "r": 1, "c": "Exigir é concussão (art. 316). Solicitar ou receber é corrupção passiva (art. 317)."}, {"id": "dp10", "m": "Direito Penal", "t": "ce", "e": "Prevaricação é retardar ou deixar de praticar ato de ofício para satisfazer interesse ou sentimento pessoal.", "r": 0, "c": "Certo. É o art. 319 do Código Penal."}, {"id": "dp11", "m": "Direito Penal", "t": "ce", "e": "Age em legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem.", "r": 0, "c": "Certo. É o texto do art. 25 do Código Penal."}, {"id": "dp12", "m": "Direito Penal", "t": "me", "e": "No arrependimento posterior (art. 16 do Código Penal), a pena é reduzida de:", "o": ["um sexto a metade", "um terço à metade", "um a dois terços", "metade a dois terços", "um quinto a um terço"], "r": 2, "c": "Reparado o dano ou restituída a coisa até o recebimento da denúncia, nos crimes sem violência ou grave ameaça, a pena cai de um a dois terços."}, {"id": "dp13", "m": "Direito Penal", "t": "ce", "e": "O crime é culposo quando o agente quis o resultado ou assumiu o risco de produzi-lo.", "r": 1, "c": "Errado. Essa é a definição de crime doloso (art. 18, I). Culposo é quando o resultado vem de imprudência, negligência ou imperícia."}, {"id": "dp14", "m": "Direito Penal", "t": "me", "e": "A pena do homicídio simples (art. 121 do Código Penal) é:", "o": ["detenção, de 1 a 3 anos", "reclusão, de 2 a 8 anos", "reclusão, de 6 a 20 anos", "reclusão, de 12 a 30 anos", "reclusão, de 4 a 10 anos"], "r": 2, "c": "Homicídio simples: reclusão de 6 a 20 anos. O qualificado vai de 12 a 30 anos."}, {"id": "pp1", "m": "Direito Processual Penal", "t": "ce", "e": "O inquérito policial é procedimento administrativo, inquisitivo e dispensável para o oferecimento da denúncia.", "r": 0, "c": "Certo. Se o Ministério Público já tiver elementos suficientes, pode oferecer denúncia sem inquérito."}, {"id": "pp2", "m": "Direito Processual Penal", "t": "me", "e": "Pelo art. 10 do CPP, estando o indiciado preso, o inquérito deve terminar em:", "o": ["5 dias", "10 dias", "15 dias", "30 dias", "60 dias"], "r": 1, "c": "Preso: 10 dias. Solto: 30 dias. Esse é o prazo geral do CPP; leis especiais podem prever outros."}, {"id": "pp3", "m": "Direito Processual Penal", "t": "ce", "e": "A autoridade policial pode mandar arquivar os autos de inquérito.", "r": 1, "c": "Errado. O art. 17 do CPP proíbe a autoridade policial de arquivar inquérito."}, {"id": "pp4", "m": "Direito Processual Penal", "t": "me", "e": "Quem é perseguido, logo após a infração, em situação que faça presumir ser o autor, está em flagrante:", "o": ["próprio", "impróprio (quase flagrante)", "presumido", "esperado", "preparado"], "r": 1, "c": "É o flagrante impróprio, do art. 302, III, do CPP. O presumido é quando a pessoa é encontrada logo depois com objetos do crime."}, {"id": "pp5", "m": "Direito Processual Penal", "t": "ce", "e": "Qualquer do povo poderá, e as autoridades policiais e seus agentes deverão, prender quem quer que seja encontrado em flagrante delito.", "r": 0, "c": "Certo. É o art. 301 do CPP: flagrante facultativo para o cidadão e obrigatório para a polícia."}, {"id": "pp6", "m": "Direito Processual Penal", "t": "me", "e": "O titular da ação penal pública é:", "o": ["a vítima", "o delegado de polícia", "o Ministério Público", "o juiz", "a Defensoria Pública"], "r": 2, "c": "A Constituição dá ao Ministério Público a função de promover, privativamente, a ação penal pública (art. 129, I)."}, {"id": "pp7", "m": "Direito Processual Penal", "t": "ce", "e": "Depois do Pacote Anticrime, o juiz pode decretar a prisão preventiva de ofício durante a investigação.", "r": 1, "c": "Errado. O art. 311 do CPP exige requerimento do MP, do querelante ou do assistente, ou representação da autoridade policial."}, {"id": "pp8", "m": "Direito Processual Penal", "t": "me", "e": "Após a prisão em flagrante, o preso deve ser levado à audiência de custódia em até:", "o": ["12 horas", "24 horas", "48 horas", "72 horas", "5 dias"], "r": 1, "c": "O art. 310 do CPP fixa o prazo de 24 horas."}, {"id": "lp1", "m": "Legislação Penal Especial", "t": "ce", "e": "A Lei Maria da Penha (Lei 11.340/2006) cria mecanismos para coibir a violência doméstica e familiar contra a mulher.", "r": 0, "c": "Certo. É o objetivo descrito no art. 1º da lei."}, {"id": "lp2", "m": "Legislação Penal Especial", "t": "me", "e": "A atual Lei de Drogas é a:", "o": ["Lei 6.368/1976", "Lei 8.072/1990", "Lei 11.343/2006", "Lei 10.826/2003", "Lei 13.869/2019"], "r": 2, "c": "Lei 11.343/2006. A 8.072 é a dos crimes hediondos, a 10.826 é o Estatuto do Desarmamento e a 13.869 é a do abuso de autoridade."}, {"id": "lp3", "m": "Legislação Penal Especial", "t": "ce", "e": "Na Lei de Drogas, quem adquire droga para consumo pessoal está sujeito a pena de prisão.", "r": 1, "c": "Errado. O art. 28 prevê advertência, prestação de serviços à comunidade e medida educativa, sem prisão."}, {"id": "lp4", "m": "Legislação Penal Especial", "t": "me", "e": "O Estatuto do Desarmamento é a:", "o": ["Lei 9.455/1997", "Lei 10.826/2003", "Lei 11.340/2006", "Lei 12.850/2013", "Lei 9.099/1995"], "r": 1, "c": "Lei 10.826/2003. A 9.455 trata da tortura, e a 12.850, das organizações criminosas."}, {"id": "lp5", "m": "Legislação Penal Especial", "t": "ce", "e": "Os crimes hediondos são insuscetíveis de anistia, graça, indulto e fiança.", "r": 0, "c": "Certo. É o art. 2º da Lei 8.072/1990."}, {"id": "lp6", "m": "Legislação Penal Especial", "t": "me", "e": "A lei que define os crimes de abuso de autoridade é a:", "o": ["Lei 4.898/1965", "Lei 13.869/2019", "Lei 8.429/1992", "Lei 9.784/1999", "Lei 12.527/2011"], "r": 1, "c": "Lei 13.869/2019, que substituiu a antiga Lei 4.898/1965."}]</script>
+<script id="aulas" type="application/json">[{"m": "Língua Portuguesa", "topicos": [{"t": "Crase", "u": "https://www.youtube.com/results?search_query=Crase+para+concursos+aula"}, {"t": "Concordância verbal", "u": "https://www.youtube.com/results?search_query=Concord%C3%A2ncia+verbal+para+concursos+aula"}, {"t": "Regência verbal e nominal", "u": "https://www.youtube.com/results?search_query=Reg%C3%AAncia+verbal+e+nominal+para+concursos+aula"}, {"t": "Colocação pronominal", "u": "https://www.youtube.com/results?search_query=Coloca%C3%A7%C3%A3o+pronominal+para+concursos+aula"}, {"t": "Pontuação e uso da vírgula", "u": "https://www.youtube.com/results?search_query=Pontua%C3%A7%C3%A3o+e+uso+da+v%C3%ADrgula+para+concursos+aula"}, {"t": "Interpretação de texto", "u": "https://www.youtube.com/results?search_query=Interpreta%C3%A7%C3%A3o+de+texto+para+concursos+aula"}, {"t": "Acentuação gráfica", "u": "https://www.youtube.com/results?search_query=Acentua%C3%A7%C3%A3o+gr%C3%A1fica+para+concursos+aula"}]}, {"m": "Raciocínio Lógico", "topicos": [{"t": "Proposições e conectivos", "u": "https://www.youtube.com/results?search_query=Proposi%C3%A7%C3%B5es+e+conectivos+para+concursos+aula"}, {"t": "Negação de proposições", "u": "https://www.youtube.com/results?search_query=Nega%C3%A7%C3%A3o+de+proposi%C3%A7%C3%B5es+para+concursos+aula"}, {"t": "Equivalências lógicas", "u": "https://www.youtube.com/results?search_query=Equival%C3%AAncias+l%C3%B3gicas+para+concursos+aula"}, {"t": "Porcentagem", "u": "https://www.youtube.com/results?search_query=Porcentagem+para+concursos+aula"}, {"t": "Regra de três", "u": "https://www.youtube.com/results?search_query=Regra+de+tr%C3%AAs+para+concursos+aula"}, {"t": "Análise combinatória", "u": "https://www.youtube.com/results?search_query=An%C3%A1lise+combinat%C3%B3ria+para+concursos+aula"}, {"t": "Probabilidade", "u": "https://www.youtube.com/results?search_query=Probabilidade+para+concursos+aula"}]}, {"m": "Informática", "topicos": [{"t": "Atalhos do Windows", "u": "https://www.youtube.com/results?search_query=Atalhos+do+Windows+para+concursos+aula"}, {"t": "Excel: fórmulas básicas", "u": "https://www.youtube.com/results?search_query=Excel%3A+f%C3%B3rmulas+b%C3%A1sicas+para+concursos+aula"}, {"t": "Word para concursos", "u": "https://www.youtube.com/results?search_query=Word+para+concursos+para+concursos+aula"}, {"t": "Segurança da informação: malwares", "u": "https://www.youtube.com/results?search_query=Seguran%C3%A7a+da+informa%C3%A7%C3%A3o%3A+malwares+para+concursos+aula"}, {"t": "Internet, navegadores e e-mail", "u": "https://www.youtube.com/results?search_query=Internet%2C+navegadores+e+e-mail+para+concursos+aula"}, {"t": "Computação em nuvem", "u": "https://www.youtube.com/results?search_query=Computa%C3%A7%C3%A3o+em+nuvem+para+concursos+aula"}]}, {"m": "Direito Constitucional", "topicos": [{"t": "Princípios fundamentais (arts. 1º a 4º)", "u": "https://www.youtube.com/results?search_query=Princ%C3%ADpios+fundamentais+%28arts.+1%C2%BA+a+4%C2%BA%29+para+concursos+aula"}, {"t": "Direitos e garantias fundamentais (art. 5º)", "u": "https://www.youtube.com/results?search_query=Direitos+e+garantias+fundamentais+%28art.+5%C2%BA%29+para+concursos+aula"}, {"t": "Remédios constitucionais", "u": "https://www.youtube.com/results?search_query=Rem%C3%A9dios+constitucionais+para+concursos+aula"}, {"t": "Nacionalidade", "u": "https://www.youtube.com/results?search_query=Nacionalidade+para+concursos+aula"}, {"t": "Direitos políticos", "u": "https://www.youtube.com/results?search_query=Direitos+pol%C3%ADticos+para+concursos+aula"}, {"t": "Segurança pública (art. 144)", "u": "https://www.youtube.com/results?search_query=Seguran%C3%A7a+p%C3%BAblica+%28art.+144%29+para+concursos+aula"}]}, {"m": "Direito Administrativo", "topicos": [{"t": "Princípios da Administração (LIMPE)", "u": "https://www.youtube.com/results?search_query=Princ%C3%ADpios+da+Administra%C3%A7%C3%A3o+%28LIMPE%29+para+concursos+aula"}, {"t": "Atos administrativos", "u": "https://www.youtube.com/results?search_query=Atos+administrativos+para+concursos+aula"}, {"t": "Poderes administrativos", "u": "https://www.youtube.com/results?search_query=Poderes+administrativos+para+concursos+aula"}, {"t": "Organização da Administração Pública", "u": "https://www.youtube.com/results?search_query=Organiza%C3%A7%C3%A3o+da+Administra%C3%A7%C3%A3o+P%C3%BAblica+para+concursos+aula"}, {"t": "Lei 8.112: provimento e vacância", "u": "https://www.youtube.com/results?search_query=Lei+8.112%3A+provimento+e+vac%C3%A2ncia+para+concursos+aula"}, {"t": "Licitações: Lei 14.133", "u": "https://www.youtube.com/results?search_query=Licita%C3%A7%C3%B5es%3A+Lei+14.133+para+concursos+aula"}, {"t": "Responsabilidade civil do Estado", "u": "https://www.youtube.com/results?search_query=Responsabilidade+civil+do+Estado+para+concursos+aula"}]}, {"m": "Direito Penal", "topicos": [{"t": "Princípios do Direito Penal", "u": "https://www.youtube.com/results?search_query=Princ%C3%ADpios+do+Direito+Penal+para+concursos+aula"}, {"t": "Teoria do crime", "u": "https://www.youtube.com/results?search_query=Teoria+do+crime+para+concursos+aula"}, {"t": "Excludentes de ilicitude", "u": "https://www.youtube.com/results?search_query=Excludentes+de+ilicitude+para+concursos+aula"}, {"t": "Crimes contra a pessoa", "u": "https://www.youtube.com/results?search_query=Crimes+contra+a+pessoa+para+concursos+aula"}, {"t": "Crimes contra o patrimônio", "u": "https://www.youtube.com/results?search_query=Crimes+contra+o+patrim%C3%B4nio+para+concursos+aula"}, {"t": "Crimes contra a Administração Pública", "u": "https://www.youtube.com/results?search_query=Crimes+contra+a+Administra%C3%A7%C3%A3o+P%C3%BAblica+para+concursos+aula"}]}, {"m": "Direito Processual Penal", "topicos": [{"t": "Inquérito policial", "u": "https://www.youtube.com/results?search_query=Inqu%C3%A9rito+policial+para+concursos+aula"}, {"t": "Prisão em flagrante", "u": "https://www.youtube.com/results?search_query=Pris%C3%A3o+em+flagrante+para+concursos+aula"}, {"t": "Prisão preventiva e temporária", "u": "https://www.youtube.com/results?search_query=Pris%C3%A3o+preventiva+e+tempor%C3%A1ria+para+concursos+aula"}, {"t": "Ação penal", "u": "https://www.youtube.com/results?search_query=A%C3%A7%C3%A3o+penal+para+concursos+aula"}, {"t": "Audiência de custódia", "u": "https://www.youtube.com/results?search_query=Audi%C3%AAncia+de+cust%C3%B3dia+para+concursos+aula"}]}, {"m": "Legislação Penal Especial", "topicos": [{"t": "Lei de Drogas (11.343)", "u": "https://www.youtube.com/results?search_query=Lei+de+Drogas+%2811.343%29+para+concursos+aula"}, {"t": "Lei Maria da Penha (11.340)", "u": "https://www.youtube.com/results?search_query=Lei+Maria+da+Penha+%2811.340%29+para+concursos+aula"}, {"t": "Estatuto do Desarmamento (10.826)", "u": "https://www.youtube.com/results?search_query=Estatuto+do+Desarmamento+%2810.826%29+para+concursos+aula"}, {"t": "Crimes hediondos (8.072)", "u": "https://www.youtube.com/results?search_query=Crimes+hediondos+%288.072%29+para+concursos+aula"}, {"t": "Abuso de autoridade (13.869)", "u": "https://www.youtube.com/results?search_query=Abuso+de+autoridade+%2813.869%29+para+concursos+aula"}]}]</script>
+<script>
+{
+// ===== Configuração (edite aqui) =====
+const CONFIG = {
+  whatsapp: "5584994173183",            // só números com DDD e 55, ex.: "5584999999999"
+  instagram: "",           // sem @
+  email: "",
+  diasGratis: 7,
+  segredo: "2800d70205b0eaf9"  // usado para validar os códigos do mês
+};
+const VERSAO = "1.0";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const UFS = ["Todos","BR","NE","AL","BA","CE","MA","PB","PE","PI","RN","SE"];
+const nomeUf = u => u==="BR" ? "Federal" : u==="NE" ? "Nordeste" : u;
+const ST = [["todos","Todos"],["aberto","Abertos"],["previsto","Previstos"],["andamento","Em andamento"]];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("an_"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("an_"+k, JSON.stringify(v)); }catch(e){} }
+};
+const hoje = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const parseData = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d||1); };
+const fmt = d => d.toLocaleDateString("pt-BR");
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const diasAte = s => Math.round((parseData(s) - hoje())/86400000);
+const mesAno = s => { const [y,m] = s.split("-"); return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][m-1]+"/"+y; };
+
+let DADOS = JSON.parse($("dados").textContent);
+let fUf = "Todos", fSt = "todos";
+
+// ===== Assinatura =====
+function hash(s){ let h = 2166136261; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h>>>0).toString(36).toUpperCase(); }
+function mesCodigo(d){ return String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,"0"); }
+function codigoValido(c){
+  const m = /^AN(\d{4})-([A-Z0-9]{4})-([A-Z0-9]{2})$/.exec(c.trim().toUpperCase());
+  if (!m) return false;
+  if (hash(CONFIG.segredo + m[1] + m[2]).slice(-2).padStart(2,"0") !== m[3]) return false;
+  const h = hoje(), atual = mesCodigo(h), ant = mesCodigo(new Date(h.getFullYear(), h.getMonth()-1, 1));
+  return m[1] === atual || (m[1] === ant && h.getDate() <= 5);
+}
+function acesso(){
+  const cod = store.get("codigo", "");
+  if (cod && codigoValido(cod)) return {ok:true, tipo:"assinante"};
+  let ini = store.get("inicio", null);
+  if (!ini){ ini = iso(hoje()); store.set("inicio", ini); }
+  const resta = CONFIG.diasGratis - Math.round((hoje() - parseData(ini))/86400000);
+  return resta > 0 ? {ok:true, tipo:"teste", resta} : {ok:false};
+}
+function renderPlano(){
+  const a = acesso();
+  $("plano").innerHTML = a.tipo === "assinante" ? `<span>Assinatura ativa neste mês</span>`
+    : a.ok ? `<span>Teste grátis: ${a.resta} dia${a.resta>1?"s":""} restante${a.resta>1?"s":""}</span><button data-go="suporte">Assinar</button>`
+    : `<span>Teste encerrado</span><button data-go="suporte">Assinar por R$ 9,90</button>`;
+  $("assinStatus").innerHTML = a.tipo === "assinante" ? `<span class="ok">Ativa.</span> O código vale até o fim do mês.`
+    : a.ok ? `Você está no teste grátis. Faltam ${a.resta} dia(s).` : `<span class="erro">Seu teste acabou.</span> O Radar e 5 questões por dia continuam liberados; o resto pede assinatura.`;
+}
+const trava = () => `<div class="card trava"><h3>Recurso de assinante</h3><p class="sub">Assine por R$ 9,90 por mês para liberar notícias, simulados e o cronograma de estudo.</p><button class="btn" data-go="suporte">Ver assinatura</button></div>`;
+
+// ===== Concursos =====
+function renderConcursos(){
+  $("atual").textContent = "Atualizado em " + fmt(parseData(DADOS.atualizado));
+  const cs = DADOS.concursos;
+  const n = s => cs.filter(c => c.status === s).length;
+  $("stat").innerHTML = [["aberto","abertos"],["previsto","previstos"],["andamento","em andamento"]].map(([s,l]) => `<div><b>${n(s)}</b><small>${l}</small></div>`).join("");
+  $("fUf").innerHTML = UFS.map(u => `<button class="chip${u===fUf?" on":""}" data-uf="${u}">${nomeUf(u)}</button>`).join("");
+  $("fSt").innerHTML = ST.map(([v,l]) => `<button class="chip${v===fSt?" on":""}" data-st="${v}">${l}</button>`).join("");
+  const lista = cs.filter(c => (fUf==="Todos"||c.uf===fUf) && (fSt==="todos"||c.status===fSt))
+    .sort((a,b) => ({aberto:0,andamento:1,previsto:2}[a.status] - {aberto:0,andamento:1,previsto:2}[b.status]) || (a.fimInscricao||"9").localeCompare(b.fimInscricao||"9"));
+  $("lista").innerHTML = lista.length ? lista.map(c => {
+    const st = {aberto:"Inscrições abertas", previsto:"Previsto", andamento:"Em andamento"}[c.status];
+    let prazo = "";
+    if (c.status === "aberto" && c.fimInscricao){ const d = diasAte(c.fimInscricao); prazo = d < 0 ? "Inscrições encerradas" : d === 0 ? "Inscrições terminam hoje" : d === 1 ? "Inscrições terminam amanhã" : `Faltam ${d} dias para fechar as inscrições`; }
+    const linhas = [["Cargos",c.cargo],["Vagas",c.vagas],["Salário",c.salario],["Banca",c.banca],["Inscrições",c.inscricoes],["Taxa",c.taxa],["Prova",c.prova?fmt(parseData(c.prova)):""]].filter(l => l[1]);
+    return `<article class="card conc"><span class="tag t-${c.status}">${st}</span><span class="tag uf">${esc(nomeUf(c.uf))}</span>
+      <h3>${esc(c.orgao)}</h3>${prazo?`<div class="prazo">${prazo}</div>`:""}
+      <dl>${linhas.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <div class="acoes"><a href="${esc(c.fonte)}" target="_blank" rel="noopener">Ver fonte</a><button class="btn alt" data-estudar="${esc(c.id)}">Estudar para este</button></div></article>`;
+  }).join("") : `<div class="card">Nenhum concurso com esse filtro ainda. Mande uma sugestão no Suporte.</div>`;
+}
+
+// ===== Notícias =====
+function renderNoticias(){
+  if (!acesso().ok){ $("noticias").innerHTML = trava(); return; }
+  $("noticias").innerHTML = DADOS.noticias.slice().sort((a,b) => b.data.localeCompare(a.data)).map(n => `
+    <article class="card noti"><time>${n.data.length>7?fmt(parseData(n.data)):mesAno(n.data)} · ${esc(nomeUf(n.uf))}</time>
+    <h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><a href="${esc(n.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(n.fonteNome)}</a></article>`).join("");
+}
+
+// ===== Estudo =====
+const PADRAO = ["Língua Portuguesa","Raciocínio Lógico","Informática","Direito Constitucional","Direito Administrativo","Direito Penal","Legislação específica"];
+const SEMANA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+function plano(){ return store.get("plano", {conc:"", prova:"", horas:"2", materias:PADRAO}); }
+function renderEstudo(){
+  const ok = acesso().ok;
+  $("estudoTrava").innerHTML = ok ? "" : trava();
+  $("estudoApp").style.display = ok ? "" : "none";
+  if (!ok) return;
+  const p = plano();
+  $("plConc").innerHTML = `<option value="">Escolha um concurso</option>` + DADOS.concursos.map(c => `<option value="${esc(c.id)}"${c.id===p.conc?" selected":""}>${esc(c.orgao)}</option>`).join("") + `<option value="outro"${p.conc==="outro"?" selected":""}>Outro concurso</option>`;
+  $("plProva").value = p.prova || "";
+  $("plHoras").value = p.horas || "2";
+  $("plMat").value = (p.materias || PADRAO).join("\n");
+  renderPlanoOut();
+  renderRevisoes();
+}
+function renderPlanoOut(){
+  const p = plano(), mats = (p.materias || []).filter(Boolean);
+  if (!p.prova || !mats.length){ $("plOut").innerHTML = `<h3>Seu cronograma</h3><p class="sub">Escolha o concurso, a data da prova e as matérias para montar o plano.</p>`; return; }
+  const falta = diasAte(p.prova), h = Number(p.horas) || 2;
+  let idx = store.get("giro", 0), dias = "";
+  for (let i = 0; i < 7; i++){
+    const d = new Date(hoje()); d.setDate(d.getDate()+i);
+    const doDia = Array.from({length:h}, (_, k) => mats[(idx + i*h + k) % mats.length]);
+    dias += `<div class="dia${i===0?" hoje":""}"><b>${i===0?"Hoje":SEMANA[d.getDay()]}<br><small>${fmt(d).slice(0,5)}</small></b><div>${doDia.map(m => `<span class="mat">${esc(m)}</span>`).join("")}<br><small class="sub">${h} hora${h>1?"s":""}, 1 hora por matéria</small></div></div>`;
+  }
+  $("plOut").innerHTML = `<h3>Seu cronograma</h3><div class="dias"><b>${Math.max(falta,0)}</b><span>dias até a prova (${fmt(parseData(p.prova))})</span></div><div class="sem">${dias}</div>`;
+}
+function renderRevisoes(){
+  const p = plano(), rev = store.get("revisoes", []), h = iso(hoje());
+  const pend = rev.filter(r => !r.feita && r.data <= h);
+  $("revHoje").innerHTML = pend.length ? pend.map((r,i) => `<div class="rev"><div>${esc(r.materia)}<small>Revisão de ${r.etapa}</small></div><button class="btn alt" data-revfeita="${rev.indexOf(r)}">Feita</button></div>`).join("") : `<p class="sub">Nenhuma revisão para hoje.</p>`;
+  $("matList").innerHTML = `<h3 style="margin-top:14px">Marcar estudo</h3>` + (p.materias||[]).filter(Boolean).map(m => `<div class="rev"><div>${esc(m)}</div><button class="btn" data-estudei="${esc(m)}">Estudei hoje</button></div>`).join("");
+}
+
+// ===== Suporte =====
+const FAQ = [
+  ["Como instalo o app no celular?","No Android, abra o link no Chrome e toque em \"Adicionar à tela inicial\" ou \"Instalar app\". No iPhone, abra no Safari, toque em Compartilhar e depois em \"Adicionar à Tela de Início\"."],
+  ["Funciona sem internet?","Sim. Depois de abrir uma vez com internet, o app guarda tudo no celular. Concursos e notícias novos chegam quando você estiver conectado."],
+  ["Como funciona a assinatura?","São R$ 9,90 por mês. Você paga por Pix pelo WhatsApp do suporte e recebe o código do mês. Os primeiros 7 dias são grátis."],
+  ["O que é liberado sem assinar?","O Radar de concursos (Nordeste e federais) fica sempre liberado, e você pode responder 5 questões por dia. Notícias, cronograma, simulados e questões sem limite são para assinantes depois do teste grátis."],
+  ["As questões são de provas antigas?","Não. São questões inéditas, escritas no estilo de cada banca, com comentário. As provas anteriores oficiais ficam nos links da aba Questões."],
+  ["De onde vêm as informações?","De editais, diários oficiais e sites de bancas e de notícias. Cada concurso e notícia mostra a fonte. Confira sempre o edital oficial antes de se inscrever."],
+  ["Como cancelo?","É só não renovar. O código vale até o fim do mês e não há cobrança automática."]
+];
+function renderSuporte(){
+  const c = [];
+  if (CONFIG.whatsapp) c.push(`<a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp <span>+${CONFIG.whatsapp}</span></a>`);
+  if (CONFIG.instagram) c.push(`<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">Instagram <span>@${CONFIG.instagram}</span></a>`);
+  if (CONFIG.email) c.push(`<a href="mailto:${CONFIG.email}">E-mail <span>${CONFIG.email}</span></a>`);
+  $("contato").innerHTML = c.length ? c.join("") : `<p class="sub">Contatos em breve.</p>`;
+  $("faq").innerHTML = FAQ.map(([q,r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("");
+  $("versao").textContent = "Aprova Nordeste · versão " + VERSAO + " · dados de " + fmt(parseData(DADOS.atualizado));
+}
+
+
+// ===== Questões =====
+const QS = JSON.parse($("questoes").textContent);
+const MATS = ["Todas", ...new Set(QS.map(q => q.m))];
+const TIPOS = [["todos","Todos os tipos"],["ce","Certo ou Errado"],["me","Múltipla escolha"]];
+const LETRAS = "ABCDE";
+const PROVAS = [["Cebraspe","https://www.cebraspe.org.br/concursos"],["FGV","https://conhecimento.fgv.br/concursos"],["FCC","https://www.concursosfcc.com.br"],["Vunesp","https://www.vunesp.com.br"],["Comperve (UFRN)","https://www.comperve.ufrn.br"]];
+let qM = "Todas", qT = "todos", sessao = null;
+const LIMITE_GRATIS = 5;
+function respostas(){ return store.get("resp", []); }
+function hojeContagem(){ const h = iso(hoje()); return respostas().filter(r => r.d === h).length; }
+function podeResponder(){ return acesso().ok || hojeContagem() < LIMITE_GRATIS; }
+function filtradas(){ return QS.filter(q => (qM==="Todas"||q.m===qM) && (qT==="todos"||q.t===qT)); }
+function embaralha(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function renderQuestoes(){
+  const rs = respostas(), ok = rs.filter(r => r.ok).length;
+  $("qStat").innerHTML = `<div><b>${rs.length}</b><small>respondidas</small></div><div><b>${rs.length?Math.round(ok/rs.length*100):0}%</b><small>de acerto</small></div><div><b>${QS.length}</b><small>no banco</small></div>`;
+  $("qMat").innerHTML = MATS.map(m => `<button class="chip${m===qM?" on":""}" data-qm="${esc(m)}">${esc(m)}</button>`).join("");
+  $("qTipo").innerHTML = TIPOS.map(([v,l]) => `<button class="chip${v===qT?" on":""}" data-qt="${v}">${l}</button>`).join("");
+  const por = {}; rs.forEach(r => { const q = QS.find(x => x.id === r.id); if (!q) return; (por[q.m] ||= [0,0]); por[q.m][1]++; if (r.ok) por[q.m][0]++; });
+  const ms = Object.keys(por);
+  $("qDesemp").innerHTML = ms.length ? ms.map(m => { const p = Math.round(por[m][0]/por[m][1]*100); return `<div class="barra"><span>${esc(m)}</span><span class="trilho"><i style="width:${p}%"></i></span><span>${p}%</span></div>`; }).join("") : `<p class="sub">Responda algumas questões para ver onde você vai bem e onde precisa reforçar.</p>`;
+  $("qProvas").innerHTML = PROVAS.map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}<span>Abrir</span></a>`).join("");
+  if (!sessao) $("qArea").innerHTML = `<div class="card"><p class="sub" style="margin:0">Escolha a matéria e o tipo, depois toque em Treinar ou em Simulado.${acesso().ok?"":` Sem assinatura, são ${LIMITE_GRATIS} questões grátis por dia.`}</p></div>`;
+}
+function iniciar(simulado){
+  let lista = embaralha(filtradas());
+  if (!lista.length){ $("qArea").innerHTML = `<div class="card">Nenhuma questão com esse filtro.</div>`; return; }
+  if (simulado){
+    if (!acesso().ok){ $("qArea").innerHTML = trava(); return; }
+    lista = lista.slice(0, 10);
+  }
+  sessao = {lista, i:0, sim:simulado, marc:{}, resp:false, ini:Date.now()};
+  clearInterval(window.__tick);
+  if (simulado) window.__tick = setInterval(() => { const el = $("tmr"); if (el){ const s = Math.floor((Date.now()-sessao.ini)/1000); el.textContent = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; } }, 1000);
+  mostrar();
+}
+function opcoes(q){ return q.t === "ce" ? ["Certo","Errado"] : q.o; }
+function mostrar(){
+  const s = sessao, q = s.lista[s.i];
+  if (!s.sim && !s.resp && !podeResponder()){ $("qArea").innerHTML = `<div class="card trava"><h3>Você usou as ${LIMITE_GRATIS} questões grátis de hoje</h3><p class="sub">Assine por R$ 9,90 por mês e responda sem limite, com simulados.</p><button class="btn" data-go="suporte">Ver assinatura</button></div>`; return; }
+  const ops = opcoes(q), m = s.marc[q.id];
+  const cls = k => { if (!s.resp || s.sim) return m===k ? " marc" : ""; if (k===q.r) return " cert"; return m===k ? " err" : ""; };
+  $("qArea").innerHTML = `<div class="card q">
+    <div class="qnav"><span class="meta">${s.i+1} de ${s.lista.length} · ${esc(q.m)} · ${q.t==="ce"?"Certo ou Errado":"Múltipla escolha"}</span>${s.sim?`<span class="timer" id="tmr">00:00</span>`:""}</div>
+    <p class="enun">${esc(q.e)}</p>
+    ${ops.map((o,k) => `<button class="opc${cls(k)}" data-alt="${k}"${s.resp&&!s.sim?" disabled":""}><b>${q.t==="ce"?(k?"E":"C"):LETRAS[k]}</b><span>${esc(o)}</span></button>`).join("")}
+    ${s.resp && !s.sim ? `<div class="coment"><strong>${m===q.r?"Você acertou.":"Não foi dessa vez."}</strong> ${esc(q.c)}</div>` : ""}
+    <div class="qnav">${s.sim && s.i>0 ? `<button class="btn alt" data-qnav="-1">Anterior</button>` : `<button class="btn alt" data-qsair="1">Sair</button>`}
+    ${s.sim ? (s.i < s.lista.length-1 ? `<button class="btn" data-qnav="1">Próxima</button>` : `<button class="btn" data-qfim="1">Terminar simulado</button>`) : (s.resp ? `<button class="btn" data-qnav="1">${s.i < s.lista.length-1 ? "Próxima" : "Recomeçar"}</button>` : "")}</div>
+  </div>`;
+  if (s.sim){ const el = $("tmr"), sec = Math.floor((Date.now()-s.ini)/1000); el.textContent = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }
+}
+function registrar(q, k){ const rs = respostas(); rs.push({id:q.id, ok:k===q.r, d:iso(hoje())}); store.set("resp", rs); }
+function fimSimulado(){
+  clearInterval(window.__tick);
+  const s = sessao, n = s.lista.length; let ac = 0;
+  s.lista.forEach(q => { const k = s.marc[q.id]; if (k !== undefined) registrar(q, k); if (k === q.r) ac++; });
+  const seg = Math.floor((Date.now()-s.ini)/1000);
+  $("qArea").innerHTML = `<div class="card res"><h3>Resultado do simulado</h3><p><b class="grande">${ac}/${n}</b> acertos em ${Math.floor(seg/60)} min ${seg%60} s</p>
+    ${s.lista.map((q,i) => { const k = s.marc[q.id], ops = opcoes(q); return `<details><summary>${i+1}. ${k===q.r?"Acertou":"Errou"} · ${esc(q.m)}</summary><p>${esc(q.e)}</p><p><strong>Gabarito:</strong> ${esc(ops[q.r])}${k!==undefined&&k!==q.r?` · <strong>Sua resposta:</strong> ${esc(ops[k])}`:""}</p><p>${esc(q.c)}</p></details>`; }).join("")}
+    <div class="qnav"><button class="btn alt" data-qsair="1">Fechar</button><button class="btn" id="btSim2">Novo simulado</button></div></div>`;
+  sessao = null; renderQuestoes();
+  const b = $("btSim2"); if (b) b.addEventListener("click", () => iniciar(true));
+}
+$("btTreino").addEventListener("click", () => iniciar(false));
+$("btSim").addEventListener("click", () => iniciar(true));
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.qm){ qM = t.dataset.qm; sessao = null; clearInterval(window.__tick); renderQuestoes(); }
+  else if (t.dataset.qt){ qT = t.dataset.qt; sessao = null; clearInterval(window.__tick); renderQuestoes(); }
+  else if (t.dataset.alt !== undefined && sessao){
+    const q = sessao.lista[sessao.i], k = Number(t.dataset.alt);
+    if (sessao.sim){ sessao.marc[q.id] = k; mostrar(); }
+    else if (!sessao.resp){ sessao.marc[q.id] = k; sessao.resp = true; registrar(q, k); renderQuestoes(); mostrar(); }
+  }
+  else if (t.dataset.qnav && sessao){
+    const d = Number(t.dataset.qnav);
+    if (!sessao.sim && sessao.i === sessao.lista.length-1 && d > 0){ iniciar(false); return; }
+    sessao.i = Math.max(0, Math.min(sessao.lista.length-1, sessao.i + d)); sessao.resp = false; mostrar(); scrollTo(0, $("qArea").offsetTop - 80);
+  }
+  else if (t.dataset.qfim && sessao){ fimSimulado(); }
+  else if (t.dataset.qsair){ clearInterval(window.__tick); sessao = null; renderQuestoes(); }
+});
+
+
+// ===== Videoaulas =====
+const AULAS = JSON.parse($("aulas").textContent);
+let auM = AULAS[0].m;
+function renderAulas(){
+  $("auMat").innerHTML = AULAS.map(a => `<button class="chip${a.m===auM?" on":""}" data-au="${esc(a.m)}">${esc(a.m)}</button>`).join("");
+  const a = AULAS.find(x => x.m === auM);
+  $("auList").innerHTML = a.topicos.map(t => `<a href="${esc(t.u)}" target="_blank" rel="noopener"><span>${esc(t.t)}</span><span>Ver aulas</span></a>`).join("");
+}
+document.addEventListener("click", e => { const t = e.target.closest("button[data-au]"); if (t){ auM = t.dataset.au; renderAulas(); } });
+
+// ===== Navegação e eventos =====
+function ir(tab){
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("on", s.dataset.tab === tab));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
+  store.set("aba", tab);
+  scrollTo(0,0);
+}
+function tudo(){ renderPlano(); renderConcursos(); renderNoticias(); renderEstudo(); renderSuporte(); renderQuestoes(); renderAulas(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.go){ ir(t.dataset.go); }
+  else if (t.dataset.uf){ fUf = t.dataset.uf; renderConcursos(); }
+  else if (t.dataset.st){ fSt = t.dataset.st; renderConcursos(); }
+  else if (t.dataset.estudar){
+    const c = DADOS.concursos.find(x => x.id === t.dataset.estudar), p = plano();
+    p.conc = c.id; if (c.prova) p.prova = c.prova; store.set("plano", p); renderEstudo(); ir("estudo");
+  }
+  else if (t.dataset.estudei){
+    const rev = store.get("revisoes", []), m = t.dataset.estudei;
+    [[1,"1 dia"],[7,"7 dias"],[30,"30 dias"]].forEach(([n,et]) => { const d = hoje(); d.setDate(d.getDate()+n); rev.push({materia:m, data:iso(d), etapa:et, feita:false}); });
+    store.set("revisoes", rev); store.set("giro", store.get("giro",0)+1);
+    t.textContent = "Registrado"; t.disabled = true; renderPlanoOut(); setTimeout(renderRevisoes, 900);
+  }
+  else if (t.dataset.revfeita){
+    const rev = store.get("revisoes", []); rev[Number(t.dataset.revfeita)].feita = true; store.set("revisoes", rev); renderRevisoes();
+  }
+});
+$("plForm").addEventListener("submit", e => {
+  e.preventDefault();
+  store.set("plano", {conc:$("plConc").value, prova:$("plProva").value, horas:$("plHoras").value, materias:$("plMat").value.split("\n").map(s => s.trim()).filter(Boolean)});
+  renderPlanoOut(); renderRevisoes();
+});
+$("plConc").addEventListener("change", () => { const c = DADOS.concursos.find(x => x.id === $("plConc").value); if (c && c.prova) $("plProva").value = c.prova; });
+$("codForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const c = $("codigo").value.trim().toUpperCase();
+  if (codigoValido(c)){ store.set("codigo", c); $("codMsg").innerHTML = `<span class="ok">Assinatura ativada. Bons estudos!</span>`; tudo(); }
+  else $("codMsg").innerHTML = `<span class="erro">Código inválido ou de outro mês. Confira e tente de novo.</span>`;
+});
+$("sugForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const txt = $("sugTexto").value.trim();
+  if (!txt){ $("sugMsg").textContent = "Escreva sua mensagem primeiro."; return; }
+  if (!CONFIG.whatsapp){ $("sugMsg").textContent = "O WhatsApp do suporte ainda não foi configurado."; return; }
+  const a = document.createElement("a"); a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Aprova Nordeste: " + txt)}`; a.target = "_blank"; a.rel = "noopener"; a.click();
+  $("sugMsg").textContent = "Abrindo o WhatsApp com a sua mensagem.";
+});
+
+tudo();
+ir(store.get("aba", "concursos"));
+
+// Atualiza os dados quando houver internet (no GitHub Pages)
+fetch("data.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.atualizado >= DADOS.atualizado){ DADOS = d; tudo(); } }).catch(() => {});
+// Modo offline (funciona quando o app está hospedado)
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e){} }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
