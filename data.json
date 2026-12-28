@@ -19,7 +19,20 @@
     "superior"
    ],
    "nivelTxt": "Superior em Direito",
-   "inscricao": "https://www.cebraspe.org.br/concursos/DPE_RN_26_DEFENSOR"
+   "inscricao": "https://www.cebraspe.org.br/concursos/DPE_RN_26_DEFENSOR",
+   "materias": [
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Princípios Institucionais da Defensoria",
+    "Direito Civil",
+    "Direito Processual Civil",
+    "Direito do Consumidor",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Execução Penal",
+    "Direitos Humanos e ECA"
+   ],
+   "matFonte": "edital"
   },
   {
    "id": "extremoz-2026",
@@ -39,7 +52,14 @@
     "superior"
    ],
    "nivelTxt": "Superior",
-   "inscricao": "https://www.institutoselecao.org.br"
+   "inscricao": "https://www.institutoselecao.org.br",
+   "materias": [
+    "Língua Portuguesa",
+    "Noções de Informática",
+    "Conhecimentos Gerais e de Extremoz",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "edital"
   },
   {
    "id": "sao-raimundo-nonato-2026",
@@ -60,7 +80,14 @@
     "medio",
     "superior"
    ],
-   "inscricao": "https://www.gabrielexcelencia.net.br"
+   "inscricao": "https://www.gabrielexcelencia.net.br",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Conhecimentos Gerais",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
   },
   {
    "id": "pc-pe-2026",
@@ -79,7 +106,18 @@
    "niveis": [
     "superior"
    ],
-   "nivelTxt": "Superior (Delegado: Direito) + CNH B"
+   "nivelTxt": "Superior (Delegado: Direito) + CNH B",
+   "materias": [
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Legislação Especial",
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "pm-pb-cfo-2027",
@@ -97,7 +135,15 @@
    "fonte": "https://folha.qconcursos.com/n/concursos-nordeste",
    "niveis": [
     "superior"
-   ]
+   ],
+   "materias": [
+    "Linguagens (Enem)",
+    "Matemática (Enem)",
+    "Ciências Humanas (Enem)",
+    "Ciências da Natureza (Enem)",
+    "Redação (Enem)"
+   ],
+   "matFonte": "edital"
   },
   {
    "id": "pm-ba-previsto",
@@ -117,7 +163,20 @@
     "medio",
     "superior"
    ],
-   "nivelTxt": "Médio (Soldado) e Superior (Oficial)"
+   "nivelTxt": "Médio (Soldado) e Superior (Oficial)",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Atualidades",
+    "História e Geografia da Bahia",
+    "Informática",
+    "Direito Constitucional",
+    "Direitos Humanos",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Igualdade Racial e de Gênero"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "bnb-previsto",
@@ -136,7 +195,17 @@
    "niveis": [
     "medio",
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Matemática Financeira",
+    "Conhecimentos Bancários",
+    "Atualidades do Mercado Financeiro",
+    "Vendas e Negociação",
+    "Informática"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "ufc-tae-previsto",
@@ -156,7 +225,13 @@
     "medio",
     "superior"
    ],
-   "nivelTxt": "Médio/técnico e Superior"
+   "nivelTxt": "Médio/técnico e Superior",
+   "materias": [
+    "Língua Portuguesa",
+    "Legislação (Lei 8.112 e Lei 9.784)",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "sefaz-ce-previsto",
@@ -174,7 +249,18 @@
    "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/",
    "niveis": [
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Direito Tributário",
+    "Legislação Tributária do Ceará",
+    "Contabilidade",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Auditoria"
+   ],
+   "matFonte": "estimado"
   },
   {
    "id": "pp-pe-2026",
@@ -194,7 +280,21 @@
     "superior"
    ],
    "nivelTxt": "Superior + CNH categoria B",
-   "inscricao": "https://www.cebraspe.org.br/concursos/SEAP_PE_26"
+   "inscricao": "https://www.cebraspe.org.br/concursos/SEAP_PE_26",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Noções de Informática",
+    "Legislação Estadual (PE)",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Execução Penal (LEP)",
+    "Legislação Especial",
+    "Atualidades (discursiva)"
+   ],
+   "matFonte": "edital"
   },
   {
    "id": "pc-rn-previsto",
@@ -212,7 +312,19 @@
    "fonte": "https://tribunadonorte.com.br/?p=288749",
    "niveis": [
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Legislação Especial",
+    "Direitos Humanos"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "gcm-natal-previsto",
@@ -231,7 +343,17 @@
    "niveis": [
     "medio"
    ],
-   "nivelTxt": "Médio (exigência atual do cargo)"
+   "nivelTxt": "Médio (exigência atual do cargo)",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Informática",
+    "Direito Constitucional",
+    "Estatuto das Guardas (Lei 13.022)",
+    "Direitos Humanos",
+    "Legislação Municipal de Natal"
+   ],
+   "matFonte": "estimado"
   },
   {
    "id": "sttu-natal-previsto",
@@ -247,7 +369,15 @@
    "prova": "",
    "taxa": "",
    "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-rn/amp/",
-   "niveis": []
+   "niveis": [],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Código de Trânsito Brasileiro",
+    "Legislação Municipal de Natal"
+   ],
+   "matFonte": "estimado"
   },
   {
    "id": "prf-previsto",
@@ -265,7 +395,23 @@
    "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos",
    "niveis": [
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática e Raciocínio Lógico",
+    "Informática",
+    "Física",
+    "Ética e Cidadania",
+    "Geopolítica",
+    "Legislação de Trânsito (CTB)",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Direitos Humanos",
+    "Legislação Especial"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "ppf-previsto",
@@ -283,7 +429,20 @@
    "fonte": "https://noticias.focusconcursos.com.br/noticias/concursos-2027-ministra-confirma-novidades-para-prf-inss-e-outros-orgaos",
    "niveis": [
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Execução Penal (LEP)",
+    "Direitos Humanos",
+    "Legislação Especial"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "ibge-previsto",
@@ -302,7 +461,14 @@
    "niveis": [
     "medio",
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Ética no Serviço Público",
+    "Conhecimentos Técnicos do IBGE"
+   ],
+   "matFonte": "ultimo"
   },
   {
    "id": "cnu3-previsto",
@@ -321,7 +487,15 @@
    "niveis": [
     "medio",
     "superior"
-   ]
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Realidade Brasileira",
+    "Administração Pública",
+    "Conhecimentos Específicos do bloco"
+   ],
+   "matFonte": "ultimo"
   }
  ],
  "noticias": [
