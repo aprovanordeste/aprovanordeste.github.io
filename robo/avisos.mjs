@@ -48,6 +48,7 @@ let ok = 0, erro = 0, nada = 0, saiu = 0;
 for (const a of alunos) {
   const f = a.fields, uid = a.name.split("/").pop(), agora = Date.now();
   const criado = Date.parse(f.criado?.timestampValue || 0), ate = Date.parse(f.assinanteAte?.timestampValue || 0);
+  if (f.bloqueado?.booleanValue) { nada++; continue; }
   let m = null;
   if (TESTE) { if (!CONTAS_TESTE.includes(createHash("sha256").update((f.email?.stringValue || "").toLowerCase()).digest("hex").slice(0, 20))) continue; m = { title: "Teste do Aprova Nordeste ✅", body: "As notificações estão funcionando." }; }
   else {
