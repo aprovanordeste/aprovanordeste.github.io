@@ -1,0 +1,25 @@
+name: Avisos do dia
+on:
+  schedule:
+    - cron: "7 11 * * *" # 8h07 no horario do Nordeste
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Mandar so um teste para nordesteaprova@gmail.com"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node robo/avisos.mjs
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+          TESTE: ${{ inputs.teste }}
