@@ -85,6 +85,7 @@ body.travado{overflow:hidden}
 .fav{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;float:right;min-width:44px;min-height:36px;color:var(--sun)}
 </style>
 <div class="folha" id="folhaAvisos" role="dialog" aria-label="Avisos"><div class="caixa"><div class="cab"><h2>Avisos</h2><button class="x" data-fechar="folhaAvisos" aria-label="Fechar">✕</button></div><div id="listaAvisos"></div></div></div>
+<div class="folha" id="folhaRev" role="dialog" aria-label="Revisões marcadas"><div class="caixa"><div class="cab"><h2>Estudo registrado ✅</h2><button class="x" data-fechar="folhaRev" aria-label="Fechar">✕</button></div><div id="txtRev"></div></div></div>
 <div class="folha" id="folhaNov" role="dialog" aria-label="Novidades"><div class="caixa"><div class="cab"><h2>Novidades 🎉</h2><button class="x" data-fechar="folhaNov" aria-label="Fechar">✕</button></div><div id="txtNov"></div><button class="btn" data-fechar="folhaNov" style="width:100%;margin-top:10px">Entendi</button></div></div>
 <header class="top">
   <div class="sol"></div>
@@ -149,7 +150,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500}
 </style>
 <section data-tab="estudo">
   <h2>Meu estudo</h2>
-  <p class="sub">Videoaulas, cronograma até a prova e revisões no dia certo.</p>
+  <p class="sub">Videoaulas e resumos por matéria.</p>
 
 <style>
 .aula a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -173,19 +174,44 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500}
 </style>
   <div class="card aula"><h3>Videoaulas por matéria</h3><p class="sub">As melhores aulas grátis de cada assunto, escolhidas pelo Aprova Nordeste. Escolha o professor e assista aqui mesmo.</p><div class="chips" id="auMat"></div><div id="auList"></div></div>
   <div class="card aula"><h3>Resumos em PDF</h3><p class="sub">Materiais próprios do Aprova Nordeste para revisar rápido. Toque para abrir ou baixar.</p><div id="resList"></div></div>
+</section>
+
+<section data-tab="cronograma">
+<style>
+.pl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit}
+.pl.on{border:2px solid var(--clay);padding:11px 13px}
+.pl>span:first-child{flex:1;min-width:0}
+.pl b{display:block;line-height:1.3}.pl small{color:var(--mute)}
+.pl .falta{flex:none;text-align:center;color:var(--clay);font:800 22px/1 Archivo,sans-serif}.pl .falta small{display:block;font:500 12px Inter,sans-serif;margin-top:3px}
+.mat.ok2{opacity:.6;text-decoration:line-through}
+#revHoje,#revProx{margin-top:10px}.rev>div{min-width:0}.rev .btn{flex:none}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;margin-left:6px;background:var(--clay2);color:var(--ink)}
+.tag.fraca{background:#B91C1C;color:#fff}
+.datas{list-style:none;padding:0;margin:10px 0 0}.datas li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+</style>
+  <h2>Cronogramas</h2>
+  <p class="sub">Seus planos de estudo salvos e as revisões no dia certo.</p>
   <div id="estudoTrava"></div>
   <div id="estudoApp">
-    <form class="card" id="plForm">
+    <div class="card"><h3>Revisões de hoje</h3><div id="revHoje"></div></div>
+    <h3 style="margin:18px 0 8px">Meus cronogramas</h3>
+    <div id="plLista"></div>
+    <button class="btn alt" type="button" data-plnovo="1" style="width:100%;margin-bottom:12px">＋ Novo cronograma</button>
+    <form class="card" id="plForm" hidden>
+      <h3 id="plTit">Novo cronograma</h3>
       <label class="field"><span>Concurso</span><select id="plConc"></select></label>
+      <label class="field" id="plNomeBox" hidden><span>Nome do concurso</span><input id="plNome" maxlength="60" placeholder="Ex.: Prefeitura de Mossoró"></label>
       <div class="grid2">
         <label class="field"><span>Data da prova</span><input type="date" id="plProva"></label>
         <label class="field"><span>Horas por dia</span><select id="plHoras"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
       </div>
       <label class="field"><span>Matérias (uma por linha)</span><textarea id="plMat" rows="6"></textarea></label>
-      <button class="btn" type="submit">Montar cronograma</button>
+      <p class="erro" id="plErro" hidden></p>
+      <div class="qnav"><button class="btn alt" type="button" data-plcancela="1">Cancelar</button><button class="btn" type="submit">Salvar cronograma</button></div>
     </form>
     <div class="card" id="plOut"></div>
-    <div class="card"><h3>Revisões de hoje</h3><p class="sub">Toque em "Estudei hoje" e o app marca revisões depois de 1, 7 e 30 dias.</p><div id="revHoje"></div><div id="matList"></div></div>
+    <div class="card" id="matCard"><h3>Marcar estudo</h3><p class="sub">Estudou uma matéria? Toque em "Estudei" e o app marca as revisões para você.</p><div id="matList"></div></div>
+    <div class="card"><h3>Próximas revisões</h3><div id="revProx"></div></div>
   </div>
 </section>
 
@@ -274,8 +300,8 @@ details p{margin:8px 0 0;color:var(--mute)}
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;font-size:12px;font-weight:600;color:var(--mute);border-radius:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,auto);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:56px;font-size:11.5px;font-weight:600;color:var(--mute);border-radius:12px}
 nav button.on{color:var(--clay);background:var(--clay2)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
@@ -284,6 +310,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
   <button data-go="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>Notícias</button>
   <button data-go="questoes"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8h3M14 14h3"/></svg>Questões</button>
   <button data-go="estudo"><svg viewBox="0 0 24 24"><path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v5c0 1.5 2.2 3 5 3s5-1.5 5-3V8"/></svg>Estudo</button>
+  <button data-go="cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Cronograma</button>
   <button data-go="suporte"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>Suporte</button>
 </nav>
 
@@ -301,7 +328,7 @@ const CONFIG = {
   pagCartao: "https://mpago.la/1Myadf3",   // assinatura mensal no cartão (renova sozinha)
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
-const VERSAO = "1.9";
+const VERSAO = "2.0";
 // Navegador embutido de outro app (Instagram, Facebook, TikTok...): o Google bloqueia o login dentro deles.
 const UA = navigator.userAgent, ANDROID = /android/i.test(UA);
 const EMBUTIDO = /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(UA) ? "Facebook" : /musical_ly|TikTok|BytedanceWebview/i.test(UA) ? "TikTok" : /WhatsApp/i.test(UA) ? "WhatsApp" : (ANDROID && /; wv\)/.test(UA)) ? "aplicativo" : "";
@@ -431,39 +458,133 @@ function renderNoticias(){
 // ===== Estudo =====
 const PADRAO = ["Língua Portuguesa","Raciocínio Lógico","Informática","Direito Constitucional","Direito Administrativo","Direito Penal","Legislação específica"];
 const SEMANA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-function plano(){ return store.get("plano", {conc:"", prova:"", horas:"2", materias:PADRAO}); }
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const ETAPAS = [[1,"1 dia"],[7,"7 dias"],[30,"30 dias"]];
+const somaDias = (s, n) => { const d = parseData(s); d.setDate(d.getDate()+n); return iso(d); };
+const diaTxt = s => { const n = diasAte(s), d = parseData(s); return (n === 0 ? "hoje" : n === 1 ? "amanhã" : SEMANA[d.getDay()].toLowerCase()) + ", " + fmt(d).slice(0,5); };
+// Cronogramas salvos (vários). O plano único das versões antigas vira o primeiro da lista.
+function planos(){
+  let L = store.get("planos", null);
+  if (L === null){
+    const v = store.get("plano", null); L = [];
+    if (v && (v.conc || v.prova) && (v.materias||[]).length) L.push({id:novoId(), nome:"", ini:iso(hoje()), ...v});
+    store.set("planos", L); store.set("planoAtivo", L[0] ? L[0].id : "");
+  }
+  return L;
+}
+function plano(){ const L = planos(), a = store.get("planoAtivo", ""); return L.find(p => p.id === a) || L[0] || null; }
+function nomePlano(p){ const c = DADOS.concursos.find(x => x.id === p.conc); return c ? c.orgao : p.nome || "Meu cronograma"; }
+function criarPlano(d){ const L = planos(), p = {id:novoId(), nome:"", ini:iso(hoje()), horas:"2", prova:"", ...d}; L.push(p); store.set("planos", L); store.set("planoAtivo", p.id); return p; }
+// Questões do banco que servem para cada matéria do cronograma
+const EQUIV = [[/portugu/i,"Língua Portuguesa"],[/racioc[ií]nio l[oó]gico/i,"Raciocínio Lógico"],[/financeir[ao] e or[cç]ament|mercado financeiro/i,""],[/matem[aá]tica/i,"Matemática"],[/inform[aá]tica/i,"Informática"],[/processual penal/i,"Direito Processual Penal"],[/processual civil/i,""],[/constitucional/i,"Direito Constitucional"],[/8\.112/,"Lei 8.112/90"],[/direito administrativo/i,"Direito Administrativo"],[/execu[cç][aã]o penal/i,""],[/penal especial|^legisla[cç][aã]o especial$/i,"Legislação Penal Especial"],[/direito penal/i,"Direito Penal"],[/tr[aâ]nsito|ctb/i,"Legislação de Trânsito (CTB)"],[/direito civil/i,"Direito Civil"],[/direito tribut/i,"Direito Tributário"],[/previdenci/i,"Direito Previdenciário"],[/guarda|13\.022/i,"Estatuto das Guardas e Segurança Pública"],[/direitos humanos/i,"Direitos Humanos"],[/[eé]tica/i,"Ética no Serviço Público"],[/contabil/i,"Contabilidade"],[/administra[cç][aã]o p[uú]blica/i,"Administração Pública"],[/hist[oó]ria e geografia|sobre o maranh/i,"História e Geografia do Nordeste"]];
+function matQ(m){ if (QS.some(q => q.m === m)) return m; const e = EQUIV.find(([r]) => r.test(m)); return e ? e[1] : ""; }
+// Acerto na matéria: últimas 20 respostas
+function acerto(m){
+  const q = matQ(m); if (!q) return null;
+  const mapa = new Map(QS.map(x => [x.id, x.m])), rs = respostas().filter(r => mapa.get(r.id) === q).slice(-20);
+  return rs.length ? {p:Math.round(rs.filter(r => r.ok).length/rs.length*100), n:rs.length} : null;
+}
 function renderEstudo(){
   const ok = acesso().ok;
   $("estudoTrava").innerHTML = ok ? "" : trava();
   $("estudoApp").style.display = ok ? "" : "none";
   if (!ok) return;
-  const p = plano();
-  $("plConc").innerHTML = `<option value="">Escolha um concurso</option>` + DADOS.concursos.map(c => `<option value="${esc(c.id)}"${c.id===p.conc?" selected":""}>${esc(c.orgao)}</option>`).join("") + `<option value="outro"${p.conc==="outro"?" selected":""}>Outro concurso</option>`;
-  $("plProva").value = p.prova || "";
-  $("plHoras").value = p.horas || "2";
-  $("plMat").value = (p.materias || PADRAO).join("\n");
-  renderPlanoOut();
-  renderRevisoes();
+  renderPlanos(); renderPlanoOut(); renderRevisoes();
+}
+let excluindo = "", editando = "";
+function renderPlanos(){
+  const L = planos(), at = plano();
+  $("plLista").innerHTML = L.length ? L.map(p => { const n = p.prova ? diasAte(p.prova) : null;
+    return `<button type="button" class="pl${at && p.id === at.id ? " on" : ""}" data-plabre="${p.id}"${at && p.id === at.id ? ' aria-current="true"' : ""}><span><b>${esc(nomePlano(p))}</b><small>${p.materias.length} matéria${p.materias.length>1?"s":""} · ${p.horas}h por dia${at && p.id === at.id ? " · aberto" : ""}</small></span><span class="falta">${n === null ? "<small>prova sem<br>data</small>" : n < 0 ? "<small>prova já<br>passou</small>" : `${n}<small>dia${n===1?"":"s"}</small>`}</span></button>`; }).join("")
+    : `<p class="sub">Você ainda não tem cronograma. No Radar, toque em "Estudar para este" e o app monta tudo sozinho, ou crie o seu aqui.</p>`;
+}
+function abrirForm(p){
+  editando = p ? p.id : ""; const d = p || {conc:"", prova:"", horas:"2", nome:"", materias:PADRAO};
+  $("plTit").textContent = p ? "Editar cronograma" : "Novo cronograma";
+  $("plConc").innerHTML = `<option value="">Escolha um concurso</option>` + DADOS.concursos.map(c => `<option value="${esc(c.id)}">${esc(c.orgao)}</option>`).join("") + `<option value="outro">Outro concurso</option>`;
+  $("plConc").value = d.conc || (p ? "outro" : ""); $("plProva").value = d.prova || ""; $("plHoras").value = d.horas || "2"; $("plNome").value = d.nome || "";
+  $("plMat").value = d.materias.join("\n"); $("plNomeBox").hidden = $("plConc").value !== "outro"; $("plErro").hidden = true;
+  $("plForm").hidden = false; $("plForm").scrollIntoView({behavior:"smooth", block:"start"});
 }
 function renderPlanoOut(){
-  const p = plano(), mats = (p.materias || []).filter(Boolean);
-  if (!mats.length || (!p.conc && !p.prova)){ $("plOut").innerHTML = `<h3>Seu cronograma</h3><p class="sub">Escolha o concurso, a data da prova e as matérias para montar o plano. Dica: no Radar, toque em "Estudar para este" e o app monta tudo sozinho.</p>`; return; }
-  const h = Number(p.horas) || 2, cc = DADOS.concursos.find(x => x.id === p.conc);
-  let idx = store.get("giro", 0), dias = "";
+  const p = plano(); $("plOut").hidden = !p; $("matCard").hidden = !p; if (!p) return;
+  const mats = p.materias, h = Math.min(Number(p.horas) || 2, mats.length), cc = DADOS.concursos.find(x => x.id === p.conc);
+  const passou = Math.max(0, -diasAte(p.ini || iso(hoje()))), est = new Set(store.get("estudos", []).filter(x => x.d === iso(hoje())).map(x => x.m));
+  let dias = "";
   for (let i = 0; i < 7; i++){
     const d = new Date(hoje()); d.setDate(d.getDate()+i);
-    const doDia = Array.from({length:h}, (_, k) => mats[(idx + i*h + k) % mats.length]);
-    dias += `<div class="dia${i===0?" hoje":""}"><b>${i===0?"Hoje":SEMANA[d.getDay()]}<br><small>${fmt(d).slice(0,5)}</small></b><div>${doDia.map(m => `<span class="mat">${esc(m)}</span>`).join("")}<br><small class="sub">${h} hora${h>1?"s":""}, 1 hora por matéria</small></div></div>`;
+    const doDia = Array.from({length:h}, (_, k) => mats[((passou+i)*h + k) % mats.length]);
+    dias += `<div class="dia${i===0?" hoje":""}"><b>${i===0?"Hoje":SEMANA[d.getDay()]}<br><small>${fmt(d).slice(0,5)}</small></b><div>${doDia.map(m => `<span class="mat${i===0&&est.has(m)?" ok2":""}">${i===0&&est.has(m)?"✓ ":""}${esc(m)}</span>`).join("")}<br><small class="sub">${p.horas} hora${p.horas>1?"s":""} de estudo</small></div></div>`;
   }
-  const topo = p.prova ? `<div class="dias"><b>${Math.max(diasAte(p.prova),0)}</b><span>dias até a prova (${fmt(parseData(p.prova))})</span></div>` : `<p class="sub" style="margin:4px 0 0"><b>Data da prova ainda não definida.</b> Comece já: quem estuda antes do edital sai na frente.</p>`;
+  const falta = p.prova ? diasAte(p.prova) : 0;
+  const topo = !p.prova ? `<p class="sub" style="margin:4px 0 0"><b>Data da prova ainda não definida.</b> Comece já: quem estuda antes do edital sai na frente.</p>`
+    : falta < 0 ? `<p class="sub" style="margin:4px 0 0">A prova foi em ${fmt(parseData(p.prova))}.</p>` : `<div class="dias"><b>${falta}</b><span>dia${falta===1?"":"s"} até a prova (${fmt(parseData(p.prova))})</span></div>`;
   const fonte = cc && cc.materias && JSON.stringify(cc.materias) === JSON.stringify(mats) ? ({edital:"Matérias do edital deste concurso.", ultimo:"Matérias com base no último edital. Podem mudar quando o novo sair.", estimado:"Matérias mais comuns nesse tipo de concurso. Confira quando o edital sair."}[cc.matFonte] || "") : "";
-  $("plOut").innerHTML = `<h3>Seu cronograma${cc ? " · " + esc(cc.orgao) : ""}</h3>${topo}${fonte ? `<p class="sub" style="font-size:13px;margin:6px 0 0">${fonte} Você pode editar as matérias acima.</p>` : ""}<div class="sem">${dias}</div>`;
+  $("plOut").innerHTML = `<h3>${esc(nomePlano(p))}</h3>${topo}${fonte ? `<p class="sub" style="font-size:13px;margin:6px 0 0">${fonte}</p>` : ""}<div class="sem">${dias}</div>
+    ${excluindo === p.id ? `<p style="margin:12px 0 0"><b>Excluir este cronograma?</b> As revisões já marcadas continuam.</p><div class="qnav"><button class="btn alt" type="button" data-plexclui="nao">Cancelar</button><button class="btn" type="button" data-plexclui="sim">Sim, excluir</button></div>`
+    : `<div class="qnav"><button class="btn alt" type="button" data-pledita="1">✏️ Editar</button><button class="btn alt" type="button" data-plexclui="pergunta">🗑 Excluir</button></div>`}`;
 }
+// Revisões pendentes agrupadas por matéria (uma matéria atrasada duas vezes vira uma revisão só)
+function revDeHoje(){ const h = iso(hoje()), G = new Map(); store.get("revisoes", []).forEach(r => { if (!r.feita && r.data <= h) G.set(r.materia, r); }); return [...G.values()]; }
+function pendentes(m){ return store.get("revisoes", []).filter(r => !r.feita && r.materia === m).map(r => r.data).sort(); }
 function renderRevisoes(){
-  const p = plano(), rev = store.get("revisoes", []), h = iso(hoje());
-  const pend = rev.filter(r => !r.feita && r.data <= h);
-  $("revHoje").innerHTML = pend.length ? pend.map((r,i) => `<div class="rev"><div>${esc(r.materia)}<small>Revisão de ${r.etapa}</small></div><button class="btn alt" data-revfeita="${rev.indexOf(r)}">Feita</button></div>`).join("") : `<p class="sub">Nenhuma revisão para hoje.</p>`;
-  $("matList").innerHTML = `<h3 style="margin-top:14px">Marcar estudo</h3>` + (p.materias||[]).filter(Boolean).map(m => `<div class="rev"><div>${esc(m)}</div><button class="btn" data-estudei="${esc(m)}">Estudei hoje</button></div>`).join("");
+  const p = plano(), h = iso(hoje()), hj = revDeHoje();
+  $("revHoje").innerHTML = hj.length ? hj.map(r => `<div class="rev"><div>${esc(r.materia)}<small>${r.em ? `Estudada em ${fmt(parseData(r.em)).slice(0,5)}` : `Revisão de ${esc(r.etapa)}`}${matQ(r.materia) ? " · teste de 5 questões" : ""}</small></div>${matQ(r.materia) ? `<button class="btn" type="button" data-revisar="${esc(r.materia)}">Revisar</button>` : `<button class="btn alt" type="button" data-revfeita="${esc(r.materia)}">Feita</button>`}</div>`).join("") : `<p class="sub" style="margin:0">Nenhuma revisão para hoje.</p>`;
+  const prox = store.get("revisoes", []).filter(r => !r.feita && r.data > h).sort((a,b) => a.data < b.data ? -1 : 1);
+  $("revProx").innerHTML = prox.length ? prox.slice(0,8).map(r => `<div class="rev"><div>${esc(r.materia)}</div><small style="flex:none">${diaTxt(r.data)}</small></div>`).join("") + (prox.length > 8 ? `<p class="sub" style="margin:8px 0 0">E mais ${prox.length-8} depois.</p>` : "") : `<p class="sub" style="margin:0">Quando você marcar um estudo, as datas aparecem aqui.</p>`;
+  if (!p) return;
+  const est = new Set(store.get("estudos", []).filter(x => x.d === h).map(x => x.m));
+  $("matList").innerHTML = p.materias.map(m => { const a = acerto(m), prx = pendentes(m).find(d => d > h);
+    return `<div class="rev"><div>${esc(m)}${a ? `<span class="tag${a.n >= 5 && a.p < 60 ? " fraca" : ""}">${a.p}%${a.n >= 5 && a.p < 60 ? " · reforçar" : ""}</span>` : ""}${prx ? `<small>Próxima revisão: ${diaTxt(prx)}</small>` : ""}</div>${est.has(m) ? `<button class="btn alt" type="button" data-verrev="${esc(m)}">✓ Hoje</button>` : `<button class="btn" type="button" data-estudei="${esc(m)}">Estudei</button>`}</div>`; }).join("");
+}
+function estudei(m){
+  const h = iso(hoje()), rev = store.get("revisoes", []), est = store.get("estudos", []);
+  ETAPAS.forEach(([n, et]) => { const d = somaDias(h, n);
+    // Não repete se já existe revisão desta matéria no mesmo período (até 2 dias de diferença)
+    if (!rev.some(r => !r.feita && r.materia === m && r.data > h && Math.abs(diasAte(r.data) - n) <= (n === 1 ? 0 : 2))) rev.push({materia:m, data:d, etapa:et, feita:false, em:h}); });
+  est.push({m, d:h}); store.set("revisoes", rev); store.set("estudos", est.slice(-400));
+  renderPlanoOut(); renderRevisoes(); renderSino(); mostrarRevs(m, true);
+}
+function mostrarRevs(m, novo){
+  const h = iso(hoje()), D = pendentes(m).filter(d => d > h);
+  $("txtRev").innerHTML = `<p style="margin:0">${novo ? "Você estudou" : "Hoje você já estudou"} <b>${esc(m)}</b>. ${D.length ? "O app marcou estas revisões:" : ""}</p>
+    ${D.length ? `<ul class="datas">${D.map(d => `<li><span>🔁 ${fmt(parseData(d))}</span><b>${diaTxt(d).split(",")[0]}</b></li>`).join("")}</ul>` : ""}
+    <p class="sub">No dia, o app avisa no sininho 🔔${matQ(m) ? " e você faz um teste rápido de 5 questões para ver se aprendeu" : ""}.</p>
+    <div class="qnav"><button class="btn alt" type="button" data-desfaz="${esc(m)}">Desfazer</button><button class="btn" type="button" data-fechar="folhaRev">Entendi</button></div>`;
+  $("folhaRev").classList.add("on");
+}
+function desfazer(m){
+  const h = iso(hoje());
+  store.set("revisoes", store.get("revisoes", []).filter(r => !(r.materia === m && r.em === h && !r.feita)));
+  store.set("estudos", store.get("estudos", []).filter(x => !(x.m === m && x.d === h)));
+  $("folhaRev").classList.remove("on"); renderPlanoOut(); renderRevisoes(); renderSino();
+}
+// Revisão com questões
+function comecarRevisao(m){
+  const q = matQ(m), ult = new Map(respostas().map(r => [r.id, r.ok])), peso = x => !ult.has(x.id) ? 1 : ult.get(x.id) ? 2 : 0; // primeiro as que errou, depois as novas
+  const lista = embaralha(QS.filter(x => x.m === q)).sort((a,b) => peso(a)-peso(b)).slice(0,5);
+  clearInterval(window.__tick); ir("questoes");
+  sessao = {lista, i:0, sim:false, marc:{}, resp:false, ini:Date.now(), rev:m}; mostrar(); scrollTo(0, $("qArea").offsetTop - 80);
+}
+function concluirRevisao(m, pct){
+  const h = iso(hoje()), rev = store.get("revisoes", []); let extra = "";
+  rev.forEach(r => { if (r.materia === m && !r.feita && r.data <= h) r.feita = true; });
+  const prox = rev.filter(r => r.materia === m && !r.feita).sort((a,b) => a.data < b.data ? -1 : 1)[0];
+  if (pct !== null && pct < 60){
+    const d = somaDias(h, 2); if (!prox || prox.data > d) rev.push({materia:m, data:d, etapa:"reforço", feita:false, em:h});
+    extra = "Vamos reforçar: marcamos mais uma revisão para daqui a 2 dias.";
+  } else if (pct === 100 && prox){ prox.data = somaDias(prox.data, Math.max(1, Math.round(diasAte(prox.data)/2))); extra = "Você foi tão bem que a próxima revisão ficou mais para a frente."; }
+  store.set("revisoes", rev); renderEstudo(); renderSino();
+  const D = pendentes(m)[0];
+  return {extra, prox: D ? `Próxima revisão: ${diaTxt(D)}.` : "Você concluiu o ciclo de revisões desta matéria."};
+}
+function fimRevisao(){
+  const s = sessao, n = s.lista.length, ac = s.lista.filter(q => s.marc[q.id] === q.r).length, pct = Math.round(ac/n*100), r = concluirRevisao(s.rev, pct);
+  sessao = null; renderQuestoes();
+  $("qArea").innerHTML = `<div class="card res"><h3>Revisão de ${esc(s.rev)}</h3><p><b class="grande">${ac} de ${n}</b> · ${pct}%</p><p><b>${pct < 60 ? "Ainda não fixou, e tudo bem." : pct === 100 ? "Perfeito, você aprendeu!" : "Muito bem, está fixando."}</b> ${r.extra}</p><p>🔁 ${r.prox}</p>
+    ${s.lista.map((q,i) => { const k = s.marc[q.id], o = opcoes(q); return `<details><summary>${i+1}. ${k===q.r?"✅ Acertou":"❌ Errou"}</summary><p>${esc(q.e)}</p><p><strong>Gabarito:</strong> ${esc(o[q.r])}</p><p>${esc(q.c)}</p></details>`; }).join("")}
+    <div class="qnav"><button class="btn alt" type="button" data-qsair="1">Fechar</button><button class="btn" type="button" data-go="cronograma">Ver cronograma</button></div></div>`;
+  scrollTo(0, $("qArea").offsetTop - 80);
 }
 
 // ===== Suporte =====
@@ -533,12 +654,12 @@ function mostrar(){
   const ops = opcoes(q), m = s.marc[q.id];
   const cls = k => { if (!s.resp || s.sim) return m===k ? " marc" : ""; if (k===q.r) return " cert"; return m===k ? " err" : ""; };
   $("qArea").innerHTML = `<div class="card q">
-    <div class="qnav"><span class="meta">${s.i+1} de ${s.lista.length} · ${esc(q.m)} · ${q.t==="ce"?"Certo ou Errado":"Múltipla escolha"}</span>${s.sim?`<span class="timer" id="tmr">00:00</span>`:""}</div>
+    <div class="qnav"><span class="meta">${s.rev ? "🔁 Revisão · " : ""}${s.i+1} de ${s.lista.length} · ${esc(q.m)} · ${q.t==="ce"?"Certo ou Errado":"Múltipla escolha"}</span>${s.sim?`<span class="timer" id="tmr">00:00</span>`:""}</div>
     <p class="enun">${esc(q.e)}</p>
     ${ops.map((o,k) => `<button class="opc${cls(k)}" data-alt="${k}"${s.resp&&!s.sim?" disabled":""}><b>${q.t==="ce"?(k?"E":"C"):LETRAS[k]}</b><span>${esc(o)}</span></button>`).join("")}
     ${s.resp && !s.sim ? `<div class="coment"><strong>${m===q.r?"Você acertou.":"Não foi dessa vez."}</strong> ${esc(q.c)}</div>` : ""}
     <div class="qnav">${s.sim && s.i>0 ? `<button class="btn alt" data-qnav="-1">Anterior</button>` : `<button class="btn alt" data-qsair="1">Sair</button>`}
-    ${s.sim ? (s.i < s.lista.length-1 ? `<button class="btn" data-qnav="1">Próxima</button>` : `<button class="btn" data-qfim="1">Terminar simulado</button>`) : (s.resp ? `<button class="btn" data-qnav="1">${s.i < s.lista.length-1 ? "Próxima" : "Recomeçar"}</button>` : "")}</div>
+    ${s.sim ? (s.i < s.lista.length-1 ? `<button class="btn" data-qnav="1">Próxima</button>` : `<button class="btn" data-qfim="1">Terminar simulado</button>`) : (s.resp ? `<button class="btn" data-qnav="1">${s.i < s.lista.length-1 ? "Próxima" : s.rev ? "Ver resultado" : "Recomeçar"}</button>` : "")}</div>
   </div>`;
   if (s.sim){ const el = $("tmr"), sec = Math.floor((Date.now()-s.ini)/1000); el.textContent = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }
 }
@@ -567,7 +688,7 @@ document.addEventListener("click", e => {
   }
   else if (t.dataset.qnav && sessao){
     const d = Number(t.dataset.qnav);
-    if (!sessao.sim && sessao.i === sessao.lista.length-1 && d > 0){ iniciar(false); return; }
+    if (!sessao.sim && sessao.i === sessao.lista.length-1 && d > 0){ if (sessao.rev) fimRevisao(); else iniciar(false); return; }
     sessao.i = Math.max(0, Math.min(sessao.lista.length-1, sessao.i + d)); sessao.resp = false; mostrar(); scrollTo(0, $("qArea").offsetTop - 80);
   }
   else if (t.dataset.qfim && sessao){ fimSimulado(); }
@@ -612,6 +733,7 @@ document.addEventListener("click", e => {
 
 // ===== Avisos e novidades =====
 const NOVIDADES = [
+  {v:"2.0", d:"29/12/2026", itens:["🗓 Nova aba Cronograma: salve vários cronogramas, um para cada concurso, sem perder o anterior.","✅ Ao tocar em \"Estudei\", o app mostra na hora os dias das suas revisões e avisa quando o dia chegar.","🔁 Revisão com questões: um teste de 5 questões mostra se você aprendeu, e a nota ajusta a próxima revisão.","📊 Cada matéria mostra sua porcentagem de acerto e o que precisa reforçar."]},
   {v:"1.9", d:"28/12/2026", itens:["📲 Notificações no celular: ative no sininho e receba avisos mesmo com o app fechado.","❓ O banco de questões passou de 98 para 302, com 12 matérias novas: Direito Civil, Tributário, Previdenciário, Contabilidade, Lei 8.112, Trânsito, Guardas, Direitos Humanos, Ética, Matemática, Administração e História e Geografia do Nordeste.","📡 9 concursos novos no Radar, como o Concurso Unificado do Maranhão (inscrições abertas), PMPE, PMAL, guardas de Recife, Fortaleza e Campina Grande, PRF Administrativo, TCE-SE e PC-SE.","📜 Termos de Uso, com o direito de desistir em 7 dias e receber o dinheiro de volta."]},
   {v:"1.8", d:"28/12/2026", itens:["🔔 Novo sininho de avisos: revisões do dia, inscrições terminando, prova chegando e mais.","⭐ Marque concursos com a estrela no Radar para receber avisos sobre eles.","❓ Questão do dia: uma questão nova todo dia nos avisos."]},
   {v:"1.7", d:"28/12/2026", itens:["▶ As videoaulas agora tocam dentro do app, com 3 professores para escolher em cada assunto."]},
@@ -621,7 +743,7 @@ const NOVIDADES = [
 const favs = () => store.get("favs", []);
 function avisos(){
   const L = [], h = iso(hoje()), a = acesso();
-  const meus = new Set(favs()); const pc = plano().conc; if (pc) meus.add(pc);
+  const meus = new Set(favs()); planos().forEach(p => p.conc && meus.add(p.conc));
   // Assinatura
   if (conta){
     const ateVisto = store.get("ateVisto", null);
@@ -631,12 +753,14 @@ function avisos(){
     if (a.tipo === "vencido") L.push({k:"vencido-"+h, ic:"🔒", t: a.ate ? "Sua assinatura venceu" : "Seu teste grátis acabou", s:"Assine por R$ 9,90 para voltar a ter tudo liberado.", go:"suporte"});
   }
   // Revisões
-  const rev = store.get("revisoes", []).filter(r => !r.feita && r.data <= h);
-  if (rev.length) L.push({k:"rev-"+h+"-"+rev.length, ic:"🔁", t:`Você tem ${rev.length} revis${rev.length>1?"ões":"ão"} para hoje`, s:[...new Set(rev.map(r => r.materia))].slice(0,3).join(", "), go:"estudo"});
+  if (a.ok){
+    revDeHoje().slice(0,5).forEach(r => L.push({k:"rev-"+h+"-"+r.materia, ic:"🔁", t:`Hoje é dia de revisar: ${r.materia}`, s:(r.em ? `Você estudou em ${fmt(parseData(r.em)).slice(0,5)}. ` : "") + "Toque para revisar.", go:"cronograma"}));
+    [...new Set(store.get("estudos", []).filter(x => x.d === h).map(x => x.m))].forEach(m => { const D = pendentes(m).filter(d => d > h); if (D.length) L.push({k:"est-"+h+"-"+m, ic:"🗓", t:`Revisões marcadas: ${m}`, s:"Dias " + D.slice(0,4).map(d => fmt(parseData(d)).slice(0,5)).join(", "), go:"cronograma"}); });
+  }
   // Concursos marcados
   DADOS.concursos.filter(c => meus.has(c.id)).forEach(c => {
     if (c.status === "aberto" && c.fimInscricao){ const d = diasAte(c.fimInscricao); if (d >= 0 && d <= 3) L.push({k:`insc-${c.id}-${h}`, ic:"⏰", t: d === 0 ? `Último dia de inscrição: ${c.orgao}` : `Inscrições de ${c.orgao} terminam em ${d} dia${d>1?"s":""}`, s:"Toque para ver o concurso e se inscrever.", go:"concursos"}); }
-    if (c.prova){ const d = diasAte(c.prova); if (d >= 0 && d <= 30) L.push({k:`prova-${c.id}-${d<=1?"1":d<=7?"7":"30"}`, ic:"📅", t: d === 0 ? `Hoje é a prova: ${c.orgao}` : `Faltam ${d} dia${d>1?"s":""} para a prova`, s:c.orgao, go:"estudo"}); }
+    if (c.prova){ const d = diasAte(c.prova); if (d >= 0 && d <= 30) L.push({k:`prova-${c.id}-${d<=1?"1":d<=7?"7":"30"}`, ic:"📅", t: d === 0 ? `Hoje é a prova: ${c.orgao}` : `Faltam ${d} dia${d>1?"s":""} para a prova`, s:c.orgao, go:"cronograma"}); }
   });
   // Concursos e notícias novos
   const idsVistos = store.get("concVistos", null), idsAgora = DADOS.concursos.map(c => c.id);
@@ -695,8 +819,14 @@ function abrirNovidades(){
   $("txtNov").innerHTML = NOVIDADES.slice(0,3).map((n,i) => `<div class="card" style="margin:8px 0"><b>Versão ${esc(n.v)}</b> <small class="sub">· ${esc(n.d)}${i===0?" · atual":""}</small><ul class="nov" style="padding-left:18px;margin:6px 0 0">${n.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
   $("folhaNov").classList.add("on"); store.set("versaoVista", VERSAO);
 }
+function avisarRevisoes(){
+  const h = iso(hoje()); if (!conta || !acesso().ok || store.get("revAviso","") === h) return;
+  const R = revDeHoje(); if (!R.length) return;
+  store.set("revAviso", h); setTimeout(() => AN_PUSH.aviso("🔁 Hoje é dia de revisão", R.map(r => r.materia).slice(0,3).join(", ") + ". Abra a aba Cronograma."), 1200);
+}
 function checarNovidades(){
   if (!conta) return;
+  avisarRevisoes();
   const vista = store.get("versaoVista", null);
   if (vista === null){ store.set("versaoVista", VERSAO); return; } // quem acabou de chegar não precisa da lista
   if (vista !== VERSAO) abrirNovidades();
@@ -731,26 +861,37 @@ document.addEventListener("click", e => {
   else if (t.dataset.st){ fSt = t.dataset.st; renderConcursos(); }
   else if (t.dataset.nv){ fNv = t.dataset.nv; renderConcursos(); }
   else if (t.dataset.estudar){
-    const c = DADOS.concursos.find(x => x.id === t.dataset.estudar), p = plano();
-    p.conc = c.id; p.prova = c.prova || ""; if (c.materias) p.materias = c.materias.slice(); store.set("plano", p); renderEstudo(); ir("estudo");
+    const c = DADOS.concursos.find(x => x.id === t.dataset.estudar), ja = planos().find(p => p.conc === c.id);
+    if (ja) store.set("planoAtivo", ja.id); else criarPlano({conc:c.id, prova:c.prova || "", materias:(c.materias || PADRAO).slice()});
+    $("plForm").hidden = true; excluindo = ""; renderEstudo(); renderSino(); ir("cronograma");
+    if (acesso().ok) AN_PUSH.aviso(ja ? "Cronograma aberto" : "Cronograma salvo ✅", ja ? `Você já tinha o cronograma de ${c.orgao}.` : `${c.orgao} está em Meus cronogramas.`);
     setTimeout(() => { const o = $("plOut"); if (o && acesso().ok) o.scrollIntoView({behavior:"smooth", block:"start"}); }, 150);
   }
-  else if (t.dataset.estudei){
-    const rev = store.get("revisoes", []), m = t.dataset.estudei;
-    [[1,"1 dia"],[7,"7 dias"],[30,"30 dias"]].forEach(([n,et]) => { const d = hoje(); d.setDate(d.getDate()+n); rev.push({materia:m, data:iso(d), etapa:et, feita:false}); });
-    store.set("revisoes", rev); store.set("giro", store.get("giro",0)+1);
-    t.textContent = "Registrado"; t.disabled = true; renderPlanoOut(); setTimeout(renderRevisoes, 900);
+  else if (t.dataset.plabre){ store.set("planoAtivo", t.dataset.plabre); excluindo = ""; $("plForm").hidden = true; renderEstudo(); $("plOut").scrollIntoView({behavior:"smooth", block:"start"}); }
+  else if (t.dataset.plnovo) abrirForm(null);
+  else if (t.dataset.pledita) abrirForm(plano());
+  else if (t.dataset.plcancela) $("plForm").hidden = true;
+  else if (t.dataset.plexclui){
+    const p = plano(), a = t.dataset.plexclui; excluindo = a === "pergunta" ? p.id : "";
+    if (a === "sim"){ const L = planos().filter(x => x.id !== p.id); store.set("planos", L); store.set("planoAtivo", L[0] ? L[0].id : ""); $("plForm").hidden = true; }
+    renderEstudo(); renderSino();
   }
-  else if (t.dataset.revfeita){
-    const rev = store.get("revisoes", []); rev[Number(t.dataset.revfeita)].feita = true; store.set("revisoes", rev); renderRevisoes();
-  }
+  else if (t.dataset.estudei) estudei(t.dataset.estudei);
+  else if (t.dataset.verrev) mostrarRevs(t.dataset.verrev, false);
+  else if (t.dataset.desfaz) desfazer(t.dataset.desfaz);
+  else if (t.dataset.revisar) comecarRevisao(t.dataset.revisar);
+  else if (t.dataset.revfeita){ const m = t.dataset.revfeita, r = concluirRevisao(m, null); AN_PUSH.aviso(`Revisão feita: ${m} ✅`, r.prox); }
 });
 $("plForm").addEventListener("submit", e => {
   e.preventDefault();
-  store.set("plano", {conc:$("plConc").value, prova:$("plProva").value, horas:$("plHoras").value, materias:$("plMat").value.split("\n").map(s => s.trim()).filter(Boolean)});
-  renderPlanoOut(); renderRevisoes();
+  const conc = $("plConc").value, d = {conc, nome:$("plNome").value.trim(), prova:$("plProva").value, horas:$("plHoras").value, materias:[...new Set($("plMat").value.split("\n").map(s => s.trim()).filter(Boolean))]};
+  const falta = !conc ? "Escolha o concurso." : conc === "outro" && !d.nome ? "Escreva o nome do concurso." : !d.materias.length ? "Escreva pelo menos uma matéria." : "";
+  $("plErro").textContent = falta; $("plErro").hidden = !falta; if (falta) return;
+  if (editando){ const L = planos(), p = L.find(x => x.id === editando); if (p) Object.assign(p, d); store.set("planos", L); } else criarPlano(d);
+  $("plForm").hidden = true; renderEstudo(); renderSino(); AN_PUSH.aviso("Cronograma salvo ✅", "Ele fica guardado em Meus cronogramas.");
+  $("plOut").scrollIntoView({behavior:"smooth", block:"start"});
 });
-$("plConc").addEventListener("change", () => { const c = DADOS.concursos.find(x => x.id === $("plConc").value); if (c){ $("plProva").value = c.prova || ""; if (c.materias) $("plMat").value = c.materias.join("\n"); } });
+$("plConc").addEventListener("change", () => { $("plNomeBox").hidden = $("plConc").value !== "outro"; const c = DADOS.concursos.find(x => x.id === $("plConc").value); if (c){ $("plProva").value = c.prova || ""; if (c.materias) $("plMat").value = c.materias.join("\n"); } });
 // Conta: eventos (as ações vêm do módulo do Firebase em window.AN_FB)
 document.addEventListener("click", e => {
   const m = e.target.closest("button[data-modo]"); if (m){ modoForm = m.dataset.modo; contaMsg = ""; renderConta(); return; }
