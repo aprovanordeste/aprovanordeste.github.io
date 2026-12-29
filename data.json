@@ -502,6 +502,274 @@
     "Conhecimentos Específicos do bloco"
    ],
    "matFonte": "ultimo"
+  },
+  {
+   "id": "unificado-ma-2026",
+   "uf": "MA",
+   "orgao": "Governo do Maranhão — Concurso Unificado (Seduc, Sead, Imesc, Seplan e STC)",
+   "cargo": "Professor, cargos administrativos e técnicos e analistas (vários cargos)",
+   "status": "aberto",
+   "vagas": "2.317 + cadastro reserva",
+   "salario": "R$ 1.631,76 a R$ 14.950,78",
+   "banca": "FCC",
+   "inscricoes": "14/12/2026 a 29/01/2027",
+   "fimInscricao": "2027-01-29",
+   "prova": "2027-04-04",
+   "taxa": "R$ 60,00 a R$ 250,00",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/?p=169002",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio, Técnico e Superior",
+   "inscricao": "https://www.concursosfcc.com.br/",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Noções de Informática",
+    "Conhecimentos sobre o Maranhão",
+    "Direito Constitucional",
+    "Direito Administrativo"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "pm-pe-2026",
+   "uf": "PE",
+   "orgao": "Polícia Militar de Pernambuco (PMPE)",
+   "cargo": "Soldado (1.250) e 2º Tenente (70)",
+   "status": "andamento",
+   "vagas": "1.320",
+   "salario": "R$ 5.617,92 a R$ 12.937,33",
+   "banca": "Instituto AOCP",
+   "inscricoes": "Encerradas em 23/11/2026",
+   "fimInscricao": "2026-11-23",
+   "prova": "2027-02-21",
+   "taxa": "R$ 180,00 a R$ 220,00",
+   "fonte": "https://www.novaconcursos.com.br/portal/concursos/concurso-pm-pe/",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio (Soldado) e Superior (Oficial)",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Informática",
+    "História e Geografia de Pernambuco",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal e Penal Militar",
+    "Direitos Humanos",
+    "Legislação da PMPE"
+   ],
+   "matFonte": "ultimo"
+  },
+  {
+   "id": "pm-al-2026",
+   "uf": "AL",
+   "orgao": "Polícia Militar de Alagoas (PMAL)",
+   "cargo": "Soldado (500) e Oficial de Estado-Maior (30)",
+   "status": "andamento",
+   "vagas": "530 + 530 cadastro reserva",
+   "salario": "R$ 6.067,51 a R$ 11.563,77",
+   "banca": "Cebraspe",
+   "inscricoes": "Encerradas em 16/10/2026",
+   "fimInscricao": "2026-10-16",
+   "prova": "2027-01-17",
+   "taxa": "",
+   "fonte": "https://folha.qconcursos.com/n/policia-militar-de-alagoas-retifica-concurso-e-reabre-inscricoes-para-soldado-e-oficial",
+   "niveis": [
+    "medio"
+   ],
+   "nivelTxt": "Médio (idade máxima de 30 anos)",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "História e Geografia de Alagoas",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Direitos Humanos",
+    "Legislação da PMAL"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "gcm-campina-grande-2026",
+   "uf": "PB",
+   "orgao": "Guarda Civil Municipal de Campina Grande",
+   "cargo": "Guarda Civil Municipal",
+   "status": "andamento",
+   "vagas": "30",
+   "salario": "R$ 1.535,84 (até R$ 3.071,68 com gratificações)",
+   "banca": "Idecan",
+   "inscricoes": "Encerradas. Prova objetiva aplicada em 19/12/2026",
+   "fimInscricao": "2026-07-13",
+   "prova": "",
+   "taxa": "",
+   "fonte": "https://www.estrategiaconcursos.com.br/blog/gabarito-concurso-guarda-campina-grande/amp/",
+   "niveis": [
+    "medio"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Informática",
+    "Estatuto das Guardas (Lei 13.022)",
+    "Direito Constitucional",
+    "Direitos Humanos",
+    "Legislação Municipal"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "gcm-recife-previsto",
+   "uf": "PE",
+   "orgao": "Guarda Civil Municipal do Recife",
+   "cargo": "Agente de Segurança Municipal",
+   "status": "previsto",
+   "vagas": "400",
+   "salario": "R$ 3.240,00 (estimado)",
+   "banca": "Instituto AOCP",
+   "inscricoes": "Banca definida. Edital previsto para o início de 2027",
+   "fonte": "https://jcconcursos.com.br/noticia/concursos/concurso-prefeitura-de-recife-pe-edital-para-400-vagas-de-guardas-no-inicio-de-2027-147002",
+   "niveis": [
+    "medio"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Informática",
+    "Estatuto das Guardas (Lei 13.022)",
+    "Direito Constitucional",
+    "Direitos Humanos",
+    "Legislação Municipal do Recife"
+   ],
+   "matFonte": "estimado",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": ""
+  },
+  {
+   "id": "gcm-fortaleza-previsto",
+   "uf": "CE",
+   "orgao": "Guarda Municipal de Fortaleza",
+   "cargo": "Guarda Civil Municipal",
+   "status": "previsto",
+   "vagas": "A definir (último: 1.000)",
+   "salario": "R$ 3.152,78 (último edital)",
+   "banca": "A definir (último: Idecan)",
+   "inscricoes": "Comissão formada. Edital previsto para 2027",
+   "fonte": "https://www.estrategiaconcursos.com.br/blog/concurso-guarda-de-fortaleza/amp/",
+   "niveis": [
+    "medio"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Informática",
+    "Estatuto das Guardas (Lei 13.022)",
+    "Direito Constitucional",
+    "Direitos Humanos",
+    "Conhecimentos sobre Fortaleza"
+   ],
+   "matFonte": "ultimo",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": ""
+  },
+  {
+   "id": "prf-adm-previsto",
+   "uf": "BR",
+   "orgao": "PRF — Área Administrativa",
+   "cargo": "Agente Administrativo",
+   "status": "previsto",
+   "vagas": "264 (pedido)",
+   "salario": "R$ 6.655,87",
+   "banca": "A definir",
+   "inscricoes": "Pedido aguardando autorização do Ministério da Gestão (MGI)",
+   "fonte": "https://folha.qconcursos.com/n/concurso-prf-administrativo-ministra-fala-sobre-edital-em-2027",
+   "niveis": [
+    "medio"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Lei 8.112/90",
+    "Ética no Serviço Público",
+    "Arquivologia",
+    "Administração Pública"
+   ],
+   "matFonte": "estimado",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": ""
+  },
+  {
+   "id": "tce-se-previsto",
+   "uf": "SE",
+   "orgao": "Tribunal de Contas de Sergipe (TCE-SE)",
+   "cargo": "Analista de Controle Externo e outros",
+   "status": "previsto",
+   "vagas": "A definir",
+   "salario": "A definir",
+   "banca": "A definir (último: FGV)",
+   "inscricoes": "Previsto no orçamento de 2027, aprovado em dezembro de 2026",
+   "fonte": "https://ceisc.com.br/blog/post/concurso-tce-se-assembleia-legislativa-aprova-orcamento-para-novo-edital-de-servidores",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Controle Externo",
+    "Contabilidade Pública",
+    "Administração Financeira e Orçamentária",
+    "Auditoria Governamental"
+   ],
+   "matFonte": "estimado",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": ""
+  },
+  {
+   "id": "pc-se-previsto",
+   "uf": "SE",
+   "orgao": "Polícia Civil de Sergipe (PC-SE)",
+   "cargo": "Delegado e Oficial Investigador",
+   "status": "previsto",
+   "vagas": "A definir",
+   "salario": "R$ 4.500,00 (Oficial, último edital)",
+   "banca": "A definir (último: Cebraspe)",
+   "inscricoes": "Novo concurso em análise pelo governo",
+   "fonte": "https://www.estrategiaconcursos.com.br/blog/concurso-policia-civil-sergipe/amp/",
+   "niveis": [
+    "superior"
+   ],
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Penal",
+    "Direito Processual Penal",
+    "Legislação Penal Especial",
+    "Direitos Humanos"
+   ],
+   "matFonte": "ultimo",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": ""
   }
  ],
  "noticias": [
@@ -514,12 +782,20 @@
    "fonteNome": "O Povo"
   },
   {
-   "data": "2026-12",
-   "uf": "RN",
-   "titulo": "Extremoz abre 552 vagas na educação",
-   "texto": "A Prefeitura de Extremoz publicou edital para a Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
-   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
-   "fonteNome": "Ache Concursos"
+   "data": "2026-12-23",
+   "uf": "SE",
+   "titulo": "Orçamento de 2027 abre caminho para concurso do TCE-SE",
+   "texto": "A Assembleia Legislativa de Sergipe aprovou as diretrizes do orçamento com previsão de novo concurso no Tribunal de Contas, que não tem edital desde 2015.",
+   "fonte": "https://ceisc.com.br/blog/post/concurso-tce-se-assembleia-legislativa-aprova-orcamento-para-novo-edital-de-servidores",
+   "fonteNome": "Ceisc"
+  },
+  {
+   "data": "2026-12-14",
+   "uf": "MA",
+   "titulo": "Concurso Unificado do Maranhão abre inscrições com 2.317 vagas",
+   "texto": "A FCC recebe inscrições até 29 de janeiro de 2027 para cargos de nível médio, técnico e superior em cinco órgãos do estado. As provas estão marcadas para 4 de abril.",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/?p=169002",
+   "fonteNome": "Aprova Concursos"
   },
   {
    "data": "2026-12-02",
@@ -528,6 +804,14 @@
    "texto": "São 10 vagas mais cadastro reserva, com o Cebraspe como banca. Inscrições de 15 de dezembro a 13 de janeiro e prova objetiva em 4 de abril de 2027, em Natal.",
    "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/",
    "fonteNome": "Estratégia Carreira Jurídica"
+  },
+  {
+   "data": "2026-12",
+   "uf": "RN",
+   "titulo": "Extremoz abre 552 vagas na educação",
+   "texto": "A Prefeitura de Extremoz publicou edital para a Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
+   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
+   "fonteNome": "Ache Concursos"
   },
   {
    "data": "2026-12",
@@ -546,12 +830,12 @@
    "fonteNome": "Gran Cursos"
   },
   {
-   "data": "2026-11-04",
-   "uf": "PE",
-   "titulo": "Polícia Penal de PE abre 700 vagas com salário de R$ 5,6 mil",
-   "texto": "Edital do Cebraspe para nível superior em qualquer área, com CNH B. Inscrições até 4 de janeiro de 2027, taxa de R$ 250 e provas em 21 de março.",
-   "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/",
-   "fonteNome": "Decorando a Lei Seca"
+   "data": "2026-11-18",
+   "uf": "BR",
+   "titulo": "PRF deve ter concurso autorizado em 2027",
+   "texto": "A ministra Esther Dweck indicou a autorização para 2027. A PRF pediu 533 vagas: 269 para policial e 264 para agente administrativo, de nível médio.",
+   "fonte": "https://folha.qconcursos.com/n/concurso-prf-administrativo-ministra-fala-sobre-edital-em-2027",
+   "fonteNome": "Qconcursos Folha Dirigida"
   },
   {
    "data": "2026-11-12",
@@ -560,6 +844,14 @@
    "texto": "A ministra da Gestão citou novos concursos para PRF, Polícia Penal Federal e INSS, e estuda um CNU 3 no 2º semestre com 2 mil a 3 mil vagas, se o Orçamento for aprovado.",
    "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/",
    "fonteNome": "Nova Concursos"
+  },
+  {
+   "data": "2026-11-04",
+   "uf": "PE",
+   "titulo": "Polícia Penal de PE abre 700 vagas com salário de R$ 5,6 mil",
+   "texto": "Edital do Cebraspe para nível superior em qualquer área, com CNH B. Inscrições até 4 de janeiro de 2027, taxa de R$ 250 e provas em 21 de março.",
+   "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/",
+   "fonteNome": "Decorando a Lei Seca"
   }
  ]
 }
