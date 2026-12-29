@@ -1,12 +1,13 @@
 // Robô de avisos do Aprova Nordeste. Roda uma vez por dia no GitHub Actions.
 // Lê as revisões e os concursos de cada aluno e manda a notificação para o celular.
 // Os registros do GitHub são públicos: aqui só saem números, nunca nome, e-mail ou código de aluno.
-import { createSign } from "node:crypto";
+import { createHash, createSign } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 const chave = JSON.parse(process.env.FIREBASE_KEY || "{}");
 if (!chave.private_key) { console.error("Falta o segredo FIREBASE_KEY."); process.exit(1); }
 const TESTE = process.env.TESTE === "true";
+const CONTAS_TESTE = ["362aba6275bd92192347", "a25f2b33d76fab928af8"]; // e-mails do responsável, embaralhados
 const PROJ = chave.project_id, APP = "https://aprovanordeste.github.io/";
 const BASE = `projects/${PROJ}/databases/(default)/documents`, FS = `https://firestore.googleapis.com/v1/${BASE}`;
 const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza" }).format(new Date());
@@ -48,7 +49,7 @@ for (const a of alunos) {
   const f = a.fields, uid = a.name.split("/").pop(), agora = Date.now();
   const criado = Date.parse(f.criado?.timestampValue || 0), ate = Date.parse(f.assinanteAte?.timestampValue || 0);
   let m = null;
-  if (TESTE) { if (f.email?.stringValue !== "nordesteaprova@gmail.com") continue; m = { title: "Teste do Aprova Nordeste ✅", body: "As notificações estão funcionando." }; }
+  if (TESTE) { if (!CONTAS_TESTE.includes(createHash("sha256").update((f.email?.stringValue || "").toLowerCase()).digest("hex").slice(0, 20))) continue; m = { title: "Teste do Aprova Nordeste ✅", body: "As notificações estão funcionando." }; }
   else {
     const d = await api(`${FS}/usuarios/${uid}/dados/estudo`, null, "GET");
     if (!d.ok) { if (d.status === 404) nada++; else erro++; continue; }
