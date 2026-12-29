@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28",
+ "atualizado": "2026-12-29",
  "concursos": [
   {
    "id": "dpe-rn-2026",
@@ -508,21 +508,20 @@
    "uf": "MA",
    "orgao": "Governo do Maranhão — Concurso Unificado (Seduc, Sead, Imesc, Seplan e STC)",
    "cargo": "Professor, cargos administrativos e técnicos e analistas (vários cargos)",
-   "status": "aberto",
+   "status": "andamento",
    "vagas": "2.317 + cadastro reserva",
    "salario": "R$ 1.631,76 a R$ 14.950,78",
    "banca": "FCC",
-   "inscricoes": "14/12/2026 a 29/01/2027",
-   "fimInscricao": "2027-01-29",
-   "prova": "2027-04-04",
+   "inscricoes": "SUSPENSO pelo Tribunal de Contas (TCE-MA) desde 11/12/2026. Inscrições paradas, sem nova data",
+   "fimInscricao": "",
+   "prova": "",
    "taxa": "R$ 60,00 a R$ 250,00",
-   "fonte": "https://www.aprovaconcursos.com.br/noticias/?p=169002",
+   "fonte": "https://concursos.estrategia.com/portal/concurso-unificado-ma/",
    "niveis": [
     "medio",
     "superior"
    ],
    "nivelTxt": "Médio, Técnico e Superior",
-   "inscricao": "https://www.concursosfcc.com.br/",
    "materias": [
     "Língua Portuguesa",
     "Raciocínio Lógico",
@@ -602,15 +601,15 @@
    "uf": "PB",
    "orgao": "Guarda Civil Municipal de Campina Grande",
    "cargo": "Guarda Civil Municipal",
-   "status": "andamento",
+   "status": "aberto",
    "vagas": "30",
    "salario": "R$ 1.535,84 (até R$ 3.071,68 com gratificações)",
    "banca": "Idecan",
-   "inscricoes": "Encerradas. Prova objetiva aplicada em 19/12/2026",
-   "fimInscricao": "2026-07-13",
-   "prova": "",
+   "inscricoes": "Reabertas: 22/12/2026 a 20/01/2027",
+   "fimInscricao": "2027-01-20",
+   "prova": "2027-02-28",
    "taxa": "",
-   "fonte": "https://www.estrategiaconcursos.com.br/blog/gabarito-concurso-guarda-campina-grande/amp/",
+   "fonte": "https://tvsimbrasil.com.br/pb/campina-grande/concursos/noticia/2026/12/22/concurso-campina-grande-reabre-inscricoes-calendario",
    "niveis": [
     "medio"
    ],
@@ -623,7 +622,8 @@
     "Direitos Humanos",
     "Legislação Municipal"
    ],
-   "matFonte": "estimado"
+   "matFonte": "estimado",
+   "inscricao": "https://www.idecan.org.br/"
   },
   {
    "id": "gcm-recife-previsto",
@@ -770,6 +770,120 @@
    "fimInscricao": "",
    "prova": "",
    "taxa": ""
+  },
+  {
+   "id": "pref-campina-grande-2026",
+   "uf": "PB",
+   "orgao": "Prefeitura de Campina Grande",
+   "cargo": "Professor, saúde, administração, engenharia e outros (vários cargos)",
+   "status": "aberto",
+   "vagas": "935",
+   "salario": "R$ 1.621,00 a R$ 8.816,66",
+   "banca": "Idecan",
+   "inscricoes": "Reabertas: 22/12/2026 a 20/01/2027",
+   "fimInscricao": "2027-01-20",
+   "prova": "2027-02-20",
+   "taxa": "R$ 95,00 a R$ 150,00",
+   "fonte": "https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-para-concurso-publico",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "inscricao": "https://www.idecan.org.br/",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Legislação Municipal",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "pge-ba-2027",
+   "uf": "BA",
+   "orgao": "Procuradoria-Geral do Estado da Bahia (PGE-BA)",
+   "cargo": "Assistente (50) e Analista de Procuradoria (65)",
+   "status": "previsto",
+   "vagas": "115",
+   "salario": "R$ 1.950,40 a R$ 5.534,14",
+   "banca": "FCC",
+   "inscricoes": "Edital publicado. Inscrições de 11/01 a 19/02/2027",
+   "fimInscricao": "2027-02-19",
+   "prova": "2027-04-25",
+   "taxa": "R$ 120,00 (médio) e R$ 190,00 (superior)",
+   "fonte": "https://blog.grancursosonline.com.br/concurso-pge-ba/",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio (Assistente) e Superior (Analista)",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "pge-ba-procurador-2027",
+   "uf": "BA",
+   "orgao": "PGE-BA — Procurador do Estado",
+   "cargo": "Procurador do Estado",
+   "status": "previsto",
+   "vagas": "20",
+   "salario": "R$ 11.256,87",
+   "banca": "FCC",
+   "inscricoes": "Edital publicado. Inscrições de 11/01 a 19/02/2027",
+   "fimInscricao": "2027-02-19",
+   "prova": "2027-04-24",
+   "taxa": "R$ 240,00",
+   "fonte": "https://cj.estrategia.com/portal/concurso-pge-ba-procurador/",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior em Direito + OAB",
+   "materias": [
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Civil",
+    "Direito Processual Civil",
+    "Direito Tributário"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "simpiaui-2027",
+   "uf": "PI",
+   "orgao": "SimPIAUÍ — concurso unificado de 30 prefeituras do Piauí",
+   "cargo": "Saúde, educação, administração e outros (vários cargos)",
+   "status": "previsto",
+   "vagas": "Cerca de 2.000 + cadastro reserva",
+   "salario": "Até R$ 12.750,00",
+   "banca": "Copese/UFPI",
+   "inscricoes": "Editais publicados. Inscrições de 06/01 a 30/01/2027",
+   "fimInscricao": "2027-01-30",
+   "prova": "2027-04-18",
+   "taxa": "R$ 80,00 a R$ 160,00",
+   "fonte": "https://www.pciconcursos.com.br/noticias/simpiaui-pi-divulga-concursos-publicos-com-1883-vagas-em-29-municipios",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
@@ -790,12 +904,28 @@
    "fonteNome": "Ceisc"
   },
   {
+   "data": "2026-12-22",
+   "uf": "PB",
+   "titulo": "Campina Grande reabre inscrições para 1.005 vagas",
+   "texto": "O prazo vai até 20 de janeiro para a prefeitura, a Guarda Municipal e agente de trânsito. As provas passaram para fevereiro.",
+   "fonte": "https://tvsimbrasil.com.br/pb/campina-grande/concursos/noticia/2026/12/22/concurso-campina-grande-reabre-inscricoes-calendario",
+   "fonteNome": "TV Sim Brasil"
+  },
+  {
+   "data": "2026-12-19",
+   "uf": "BA",
+   "titulo": "PGE da Bahia publica editais com 135 vagas",
+   "texto": "São 115 vagas para assistente e analista e 20 para procurador, com banca FCC. As inscrições abrem em 11 de janeiro.",
+   "fonte": "https://tvsimbrasil.com.br/ba/bahia/concursos/noticia/2026/12/19/pge-ba-abre-concurso-135-vagas-11-2-mil",
+   "fonteNome": "TV Sim Brasil"
+  },
+  {
    "data": "2026-12-14",
    "uf": "MA",
-   "titulo": "Concurso Unificado do Maranhão abre inscrições com 2.317 vagas",
-   "texto": "A FCC recebe inscrições até 29 de janeiro de 2027 para cargos de nível médio, técnico e superior em cinco órgãos do estado. As provas estão marcadas para 4 de abril.",
-   "fonte": "https://www.aprovaconcursos.com.br/noticias/?p=169002",
-   "fonteNome": "Aprova Concursos"
+   "titulo": "Concurso Unificado do Maranhão está suspenso",
+   "texto": "O Tribunal de Contas do Estado parou os dois editais, e as inscrições não abriram. A FCC confirmou a suspensão, que vale até nova decisão.",
+   "fonte": "https://oimparcial.com.br/politica/2026/12/concurso-unificado-do-maranhao-e-suspenso-apos-decisao-do-tce-ma-governo-recorre/",
+   "fonteNome": "O Imparcial"
   },
   {
    "data": "2026-12-02",
