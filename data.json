@@ -41,19 +41,19 @@
    "orgao": "Prefeitura de Extremoz",
    "cargo": "16 cargos da Educação (professores, pedagogo, psicólogo e outros)",
    "status": "aberto",
-   "vagas": "552",
+   "vagas": "474 + 78 cadastro reserva",
    "salario": "R$ 1.836,78 a R$ 5.130,63",
    "banca": "Instituto Seleção",
    "inscricoes": "10/12/2026 a 08/01/2027",
    "fimInscricao": "2027-01-08",
    "prova": "2027-02-28",
    "taxa": "R$ 172,40",
-   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
+   "fonte": "https://folha.qconcursos.com/n/prefeitura-de-extremoz-rn-retifica-concurso-da-educacao-com-474-vagas",
    "niveis": [
     "superior"
    ],
    "nivelTxt": "Superior",
-   "inscricao": "https://www.institutoselecao.org.br",
+   "inscricao": "https://institutoselecao.selecao.net.br/informacoes/39/",
    "materias": [
     "Língua Portuguesa",
     "Noções de Informática",
@@ -62,6 +62,41 @@
    ],
    "matFonte": "edital",
    "edital": "https://dhg1h5j42swfq.cloudfront.net/2026/12/09112214/edital-concurso-prefeitura-extremoz-2026-estrategia-concursos.pdf"
+  },
+  {
+   "id": "receita-federal-2026",
+   "uf": "BR",
+   "orgao": "Receita Federal",
+   "cargo": "Auditor-Fiscal (30) e Analista-Tributário (116)",
+   "status": "aberto",
+   "vagas": "146",
+   "salario": "R$ 12.735,99 a R$ 22.921,71",
+   "banca": "FGV",
+   "inscricoes": "21/12/2026 a 04/02/2027 (até as 16h)",
+   "fimInscricao": "2027-02-04",
+   "prova": "2027-03-21",
+   "taxa": "R$ 130,00 (Analista) e R$ 230,00 (Auditor)",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/concurso-receita-federal-inscricoes-abertas/",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior em qualquer área",
+   "inscricao": "https://conhecimento.fgv.br/concursos/rfb26",
+   "materias": [
+    "Língua Portuguesa",
+    "Língua Inglesa",
+    "Raciocínio Lógico e Estatística",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Administração Geral e Pública",
+    "Fluência em Dados",
+    "Contabilidade",
+    "Direito Tributário",
+    "Direito Previdenciário",
+    "Legislação Tributária",
+    "Legislação Aduaneira"
+   ],
+   "matFonte": "estimado"
   },
   {
    "id": "sao-raimundo-nonato-2026",
@@ -76,7 +111,7 @@
    "fimInscricao": "2026-12-29",
    "prova": "2027-01-17",
    "taxa": "R$ 50,00 a R$ 80,00",
-   "fonte": "https://www.acheconcursos.com.br/concursos-regiao-nordeste",
+   "fonte": "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-raimundo-nonato-pi-abre-selecao-com-199-vagas-e-cadastro-reserva",
    "niveis": [
     "fundamental",
     "medio",
@@ -99,13 +134,13 @@
    "cargo": "Agente (1.200), Escrivão (70) e Delegado (45)",
    "status": "andamento",
    "vagas": "1.315",
-   "salario": "Ver edital",
+   "salario": "Até R$ 13.560,00 (Delegado)",
    "banca": "Cebraspe",
-   "inscricoes": "Encerradas em 16/12/2026",
+   "inscricoes": "Encerradas em 16/12/2026. Provas em 07/03/2027 (Agente e Escrivão) e 14/03/2027 (Delegado)",
    "fimInscricao": "2026-12-16",
-   "prova": "",
+   "prova": "2027-03-07",
    "taxa": "",
-   "fonte": "https://folha.qconcursos.com/n/concursos-nordeste",
+   "fonte": "https://mapadanomeacao.com.br/blog/concursos-2/pc-pe-2027-provas-em-7-3-e-14-3-inscricoes-ate-16-12-o-que-cai-para-agente-escrivao-e-delegado-cebraspe-180",
    "niveis": [
     "superior"
    ],
@@ -237,35 +272,6 @@
     "Conhecimentos Específicos do cargo"
    ],
    "matFonte": "ultimo"
-  },
-  {
-   "id": "sefaz-ce-previsto",
-   "uf": "CE",
-   "orgao": "Secretaria da Fazenda do Ceará (Sefaz-CE)",
-   "cargo": "Auditor Fiscal (Gestão Fazendária e TI)",
-   "status": "previsto",
-   "vagas": "300 (100 imediatas + 200 cadastro reserva)",
-   "salario": "Ver edital",
-   "banca": "FCC",
-   "inscricoes": "Banca definida, edital a publicar",
-   "fimInscricao": "",
-   "prova": "",
-   "taxa": "",
-   "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/",
-   "niveis": [
-    "superior"
-   ],
-   "materias": [
-    "Língua Portuguesa",
-    "Raciocínio Lógico",
-    "Direito Tributário",
-    "Legislação Tributária do Ceará",
-    "Contabilidade",
-    "Direito Constitucional",
-    "Direito Administrativo",
-    "Auditoria"
-   ],
-   "matFonte": "estimado"
   },
   {
    "id": "pp-pe-2026",
@@ -512,11 +518,11 @@
    "vagas": "2.317 + cadastro reserva",
    "salario": "R$ 1.631,76 a R$ 14.950,78",
    "banca": "FCC",
-   "inscricoes": "SUSPENSO pelo Tribunal de Contas (TCE-MA) desde 11/12/2026. Inscrições paradas, sem nova data",
+   "inscricoes": "SUSPENSO pelo Tribunal de Contas (TCE-MA) desde 11/12/2026. A Justiça liberou só editais novos, em 18/12. Inscrições paradas, sem nova data",
    "fimInscricao": "",
    "prova": "",
    "taxa": "R$ 60,00 a R$ 250,00",
-   "fonte": "https://concursos.estrategia.com/portal/concurso-unificado-ma/",
+   "fonte": "https://www.acheconcursos.com.br/noticias/concurso-unificado-do-maranhao-tem-decisao-favoravel-para-3o-edital-mas-segue-com-inscricoes-suspensas-95561",
    "niveis": [
     "medio",
     "superior"
@@ -912,12 +918,28 @@
    "fonteNome": "TV Sim Brasil"
   },
   {
+   "data": "2026-12-21",
+   "uf": "BR",
+   "titulo": "Receita Federal abre inscrições para 146 vagas",
+   "texto": "São 30 vagas para Auditor-Fiscal e 116 para Analista-Tributário, com banca FGV e nível superior em qualquer área. Inscrições até 4 de fevereiro e provas em 21 de março de 2027.",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/concurso-receita-federal-inscricoes-abertas/",
+   "fonteNome": "Aprova Concursos"
+  },
+  {
    "data": "2026-12-19",
    "uf": "BA",
    "titulo": "PGE da Bahia publica editais com 135 vagas",
    "texto": "São 115 vagas para assistente e analista e 20 para procurador, com banca FCC. As inscrições abrem em 11 de janeiro.",
    "fonte": "https://tvsimbrasil.com.br/ba/bahia/concursos/noticia/2026/12/19/pge-ba-abre-concurso-135-vagas-11-2-mil",
    "fonteNome": "TV Sim Brasil"
+  },
+  {
+   "data": "2026-12-18",
+   "uf": "MA",
+   "titulo": "Justiça libera novos editais do Unificado do Maranhão",
+   "texto": "A decisão vale só para um terceiro edital, que ainda não saiu. Os dois já publicados, com inscrições paradas, continuam suspensos pelo Tribunal de Contas.",
+   "fonte": "https://www.acheconcursos.com.br/noticias/concurso-unificado-do-maranhao-tem-decisao-favoravel-para-3o-edital-mas-segue-com-inscricoes-suspensas-95561",
+   "fonteNome": "Ache Concursos"
   },
   {
    "data": "2026-12-14",
@@ -938,10 +960,10 @@
   {
    "data": "2026-12",
    "uf": "RN",
-   "titulo": "Extremoz abre 552 vagas na educação",
-   "texto": "A Prefeitura de Extremoz publicou edital para a Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
-   "fonte": "https://www.acheconcursos.com.br/concursos-rio-grande-do-norte/concurso-prefeitura-extremoz-rn-sai-edital-com-552-vagas-95249",
-   "fonteNome": "Ache Concursos"
+   "titulo": "Extremoz abre 474 vagas na educação",
+   "texto": "São 474 vagas imediatas e 78 de cadastro reserva na Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
+   "fonte": "https://folha.qconcursos.com/n/prefeitura-de-extremoz-rn-retifica-concurso-da-educacao-com-474-vagas",
+   "fonteNome": "Qconcursos Folha Dirigida"
   },
   {
    "data": "2026-12",
@@ -950,14 +972,6 @@
    "texto": "O concurso da PM-BA aparece entre os mais esperados de 2027: são 2.500 vagas para Soldado e 200 para Oficial. O edital ainda não saiu.",
    "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220",
    "fonteNome": "Diário do Nordeste"
-  },
-  {
-   "data": "2026-12",
-   "uf": "CE",
-   "titulo": "Sefaz-CE confirma FCC como banca do concurso de Auditor",
-   "texto": "O concurso terá 300 vagas para Auditor Fiscal, sendo 100 imediatas e 200 de cadastro reserva, nas áreas de Gestão Fazendária e Tecnologia da Informação.",
-   "fonte": "https://blog.grancursosonline.com.br/concursos-nordeste/amp/",
-   "fonteNome": "Gran Cursos"
   },
   {
    "data": "2026-11-18",
