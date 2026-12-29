@@ -328,7 +328,7 @@ const CONFIG = {
   pagCartao: "https://mpago.la/1Myadf3",   // assinatura mensal no cartão (renova sozinha)
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
-const VERSAO = "2.0";
+const VERSAO = "2.1";
 // Navegador embutido de outro app (Instagram, Facebook, TikTok...): o Google bloqueia o login dentro deles.
 const UA = navigator.userAgent, ANDROID = /android/i.test(UA);
 const EMBUTIDO = /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(UA) ? "Facebook" : /musical_ly|TikTok|BytedanceWebview/i.test(UA) ? "TikTok" : /WhatsApp/i.test(UA) ? "WhatsApp" : (ANDROID && /; wv\)/.test(UA)) ? "aplicativo" : "";
@@ -340,8 +340,46 @@ const nomeUf = u => u==="BR" ? "Federal" : u==="NE" ? "Nordeste" : u;
 const ST = [["todos","Todos"],["aberto","Abertos"],["previsto","Previstos"],["andamento","Em andamento"]];
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("an_"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem("an_"+k, JSON.stringify(v)); }catch(e){} }
+  set(k, v){ try{ localStorage.setItem("an_"+k, JSON.stringify(v)); }catch(e){} if (SINC.includes(k) && !aplicando) marcarMudanca(); }
 };
+// ===== Estudo salvo na conta =====
+// Estes dados ficam no aparelho e também na conta, para não se perderem ao trocar de celular.
+const SINC = ["planos","planoAtivo","revisoes","estudos","favs","resp"];
+let aplicando = false, tempoSinc = 0;
+const juntar = () => Object.fromEntries(SINC.map(k => [k, store.get(k, null)]).filter(([k, v]) => v !== null).map(([k, v]) => [k, k === "resp" ? v.slice(-2000) : v]));
+function marcarMudanca(){ store.set("sujo", true); clearTimeout(tempoSinc); tempoSinc = setTimeout(enviarEstudo, 2500); }
+async function enviarEstudo(){
+  const fb = window.AN_FB, uid = conta && conta.uid;
+  if (!fb || !fb.salvarEstudo || !uid || store.get("dadosUid", "") !== uid || !store.get("sujo", false)) return;
+  const em = Date.now(); store.set("sujo", false);
+  if (await fb.salvarEstudo(uid, JSON.stringify(juntar()), em)) store.set("sincEm", em); else store.set("sujo", true);
+}
+function aplicarEstudo(d){ aplicando = true; SINC.forEach(k => { if (d[k] !== undefined) store.set(k, d[k]); }); aplicando = false; }
+// Mudou nos dois lugares (dois aparelhos): junta tudo, sem apagar nada.
+function mesclar(a, b){
+  const une = (x, y, ch, j) => { const M = new Map(); [...(x||[]), ...(y||[])].forEach(o => { const c = ch(o); M.set(c, M.has(c) && j ? j(M.get(c), o) : o); }); return [...M.values()]; };
+  const cr = r => [r.id, r.ok, r.d].join("|"), conta2 = L => (L||[]).length;
+  return {planos: une(a.planos, b.planos, p => p.id), planoAtivo: b.planoAtivo || a.planoAtivo || "", favs: [...new Set([...(a.favs||[]), ...(b.favs||[])])],
+    revisoes: une(a.revisoes, b.revisoes, r => [r.materia, r.data, r.etapa, r.em].join("|"), (x, y) => ({...x, feita: x.feita || y.feita})),
+    estudos: une(a.estudos, b.estudos, e => e.m + "|" + e.d), resp: une(conta2(a.resp) > conta2(b.resp) ? b.resp : a.resp, conta2(a.resp) > conta2(b.resp) ? a.resp : b.resp, cr).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0)};
+}
+async function sincronizarEstudo(uid){
+  const fb = window.AN_FB; if (!fb || !fb.lerEstudo) return;
+  const r = await fb.lerEstudo(uid); if (!r) return; // sem internet: tenta na próxima vez
+  const dono = store.get("dadosUid", "");
+  if (dono && dono !== uid){ // outra pessoa entrou neste aparelho: começa com os dados dela
+    SINC.forEach(k => { try{ localStorage.removeItem("an_"+k); }catch(e){} }); store.set("sujo", false); store.set("sincEm", 0);
+  }
+  store.set("dadosUid", uid);
+  let nuvem = null; try{ nuvem = r.json ? JSON.parse(r.json) : null; }catch(e){}
+  const primeira = !store.get("sincEm", 0), temLocal = (store.get("planos", null) || []).length || store.get("revisoes", []).length || store.get("resp", []).length || store.get("favs", []).length;
+  const sujo = store.get("sujo", false) || (primeira && temLocal);
+  if (!nuvem){ if (sujo){ store.set("sujo", true); await enviarEstudo(); } return; }
+  if (r.em !== store.get("sincEm", 0)){ aplicarEstudo(sujo ? mesclar(nuvem, juntar()) : nuvem); store.set("sincEm", r.em); tudo(); avisarRevisoes(); }
+  if (sujo){ store.set("sujo", true); await enviarEstudo(); }
+}
+addEventListener("online", () => enviarEstudo());
+document.addEventListener("visibilitychange", () => { if (document.hidden) enviarEstudo(); });
 const hoje = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
 const parseData = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d||1); };
 const fmt = d => d.toLocaleDateString("pt-BR");
@@ -598,7 +636,7 @@ const FAQ = [
   ["De onde vêm as informações?","De editais, diários oficiais e sites de bancas e de notícias. Cada concurso e notícia mostra a fonte. Confira sempre o edital oficial antes de se inscrever."],
   ["Como cancelo?","No cartão, cancele quando quiser no app ou site do Mercado Pago, em Assinaturas. No Pix não há renovação: é só não pagar o próximo mês."],
   ["Posso desistir e pedir o dinheiro de volta?","Sim. Em até 7 dias depois do pagamento você recebe todo o valor de volta, sem precisar explicar o motivo (art. 49 do Código de Defesa do Consumidor). É só mandar mensagem no WhatsApp com o e-mail da sua conta."],
-  ["Meu progresso fica salvo na conta?","Por enquanto, as questões respondidas, o cronograma e as revisões ficam guardados neste aparelho. A assinatura fica na sua conta e vale em qualquer aparelho."]
+  ["Meu progresso fica salvo na conta?","Sim. Seus cronogramas, revisões, questões respondidas e concursos marcados ficam salvos na sua conta. Se trocar de celular, é só entrar com o mesmo e-mail."]
 ];
 function renderSuporte(){
   const c = [];
@@ -733,6 +771,7 @@ document.addEventListener("click", e => {
 
 // ===== Avisos e novidades =====
 const NOVIDADES = [
+  {v:"2.1", d:"29/12/2026", itens:["☁️ Seu estudo agora fica salvo na sua conta: cronogramas, revisões, questões e concursos marcados aparecem em qualquer celular."]},
   {v:"2.0", d:"29/12/2026", itens:["🗓 Nova aba Cronograma: salve vários cronogramas, um para cada concurso, sem perder o anterior.","✅ Ao tocar em \"Estudei\", o app mostra na hora os dias das suas revisões e avisa quando o dia chegar.","🔁 Revisão com questões: um teste de 5 questões mostra se você aprendeu, e a nota ajusta a próxima revisão.","📊 Cada matéria mostra sua porcentagem de acerto e o que precisa reforçar."]},
   {v:"1.9", d:"28/12/2026", itens:["📲 Notificações no celular: ative no sininho e receba avisos mesmo com o app fechado.","❓ O banco de questões passou de 98 para 302, com 12 matérias novas: Direito Civil, Tributário, Previdenciário, Contabilidade, Lei 8.112, Trânsito, Guardas, Direitos Humanos, Ética, Matemática, Administração e História e Geografia do Nordeste.","📡 9 concursos novos no Radar, como o Concurso Unificado do Maranhão (inscrições abertas), PMPE, PMAL, guardas de Recife, Fortaleza e Campina Grande, PRF Administrativo, TCE-SE e PC-SE.","📜 Termos de Uso, com o direito de desistir em 7 dias e receber o dinheiro de volta."]},
   {v:"1.8", d:"28/12/2026", itens:["🔔 Novo sininho de avisos: revisões do dia, inscrições terminando, prova chegando e mais.","⭐ Marque concursos com a estrela no Radar para receber avisos sobre eles.","❓ Questão do dia: uma questão nova todo dia nos avisos."]},
@@ -802,7 +841,7 @@ function pushCard(){
   if (ehIOS && !instalado) corpo = `<small>No iPhone, primeiro adicione o app à tela de início: toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois abra o app por lá e volte aqui.</small>`;
   else if (!temSuporte) corpo = `<small>Este navegador não aceita notificações. No Android, use o Chrome.</small>`;
   else if (Notification.permission === "denied") corpo = `<small>As notificações estão bloqueadas. Libere nas configurações do navegador, em Notificações, e toque em Ativar de novo.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar</button>`;
-  else corpo = `<small>Receba avisos de concursos, provas e novidades mesmo com o app fechado.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar notificações</button>`;
+  else corpo = `<small>Receba o aviso das suas revisões e dos seus concursos mesmo com o app fechado.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar notificações</button>`;
   return `<div class="card" style="margin:0 0 10px"><b>📲 Avisos no celular</b><br>${corpo}${pushMsg ? `<p class="sub" style="margin:6px 0 0">${pushMsg}</p>` : ""}</div>`;
 }
 async function ativarPush(){
@@ -814,6 +853,7 @@ async function ativarPush(){
   else pushMsg = `<span class="erro">${{negado:"Você não permitiu as notificações. Para ativar, libere nas configurações do navegador.", suporte:"Este navegador não aceita notificações.", erro:"Não deu certo agora. Tente de novo em instantes."}[r] || "Não deu certo agora."}</span>`;
   abrirAvisos();
 }
+window.AN_SINC = sincronizarEstudo;
 window.AN_PUSH = {aviso(t, c){ const el = document.createElement("div"); el.className = "toast"; el.innerHTML = `<b>${esc(t||"Aprova Nordeste")}</b><br>${esc(c||"")}`; document.body.appendChild(el); setTimeout(() => el.remove(), 7000); }};
 function abrirNovidades(){
   $("txtNov").innerHTML = NOVIDADES.slice(0,3).map((n,i) => `<div class="card" style="margin:8px 0"><b>Versão ${esc(n.v)}</b> <small class="sub">· ${esc(n.d)}${i===0?" · atual":""}</small><ul class="nov" style="padding-left:18px;margin:6px 0 0">${n.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
@@ -960,9 +1000,21 @@ try {
   }
   Au.onAuthStateChanged(auth, u => {
     if (!u){ app()?.setConta(null, "anon"); return; }
-    carregar(u).catch(() => app()?.msg(`<span class="erro">Não foi possível carregar sua conta agora.</span>`));
+    carregar(u).then(() => { window.AN_SINC?.(u.uid); renovarPush(u.uid); }).catch(() => app()?.msg(`<span class="erro">Não foi possível carregar sua conta agora.</span>`));
   });
+  // O código de notificação muda de tempos em tempos: guarda sempre o atual.
+  async function renovarPush(uid){
+    try{
+      if (localStorage.getItem("an_pushOk") !== "true" || !("Notification" in window) || Notification.permission !== "granted") return;
+      const M = await import(V+"firebase-messaging.js"), reg = await navigator.serviceWorker.ready;
+      const token = await M.getToken(msgs = msgs || M.getMessaging(fbApp), {vapidKey: VAPID, serviceWorkerRegistration: reg});
+      if (token && localStorage.getItem("an_pushTk") !== uid+token){ await F.updateDoc(F.doc(db, "usuarios", uid), {push: token, pushEm: F.serverTimestamp()}); localStorage.setItem("an_pushTk", uid+token); }
+    }catch(e){ console.warn(e); }
+  }
+  const docEstudo = uid => F.doc(db, "usuarios", uid, "dados", "estudo");
   window.AN_FB = {
+    async lerEstudo(uid){ try{ const s = await F.getDoc(docEstudo(uid)); return s.exists() ? s.data() : {}; }catch(e){ console.warn(e); return null; } },
+    async salvarEstudo(uid, json, em){ if (!navigator.onLine) return false; try{ await F.setDoc(docEstudo(uid), {json, em}); return true; }catch(e){ console.warn(e); return false; } },
     async criar(nome, email, senha){ try{ nomeNovo = nome; app()?.msg("Criando sua conta…"); const r = await Au.createUserWithEmailAndPassword(auth, email, senha); if (nome) await Au.updateProfile(r.user, {displayName:nome}); }catch(e){ erro(e); } },
     async entrar(email, senha){ try{ app()?.msg("Entrando…"); await Au.signInWithEmailAndPassword(auth, email, senha); }catch(e){ erro(e); } },
     async google(){ const p = new Au.GoogleAuthProvider(); try{ await Au.signInWithPopup(auth, p); }catch(e){ if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { try{ await Au.signInWithRedirect(auth, p); }catch(e2){ erro(e2); } } else erro(e); } },
