@@ -890,9 +890,53 @@
     "Conhecimentos Específicos do cargo"
    ],
    "matFonte": "estimado"
+  },
+  {
+   "id": "bacen-2027",
+   "uf": "BR",
+   "orgao": "Banco Central do Brasil (Bacen)",
+   "cargo": "Técnico (50) e Auditor (100)",
+   "status": "previsto",
+   "vagas": "150 + cadastro reserva",
+   "salario": "R$ 8.300,00 a R$ 20.000,00",
+   "banca": "FGV",
+   "inscricoes": "Edital publicado. Inscrições de 04/01 (a partir das 16h) a 04/02/2027 (até as 18h)",
+   "fimInscricao": "2027-02-04",
+   "prova": "2027-04-11",
+   "taxa": "R$ 70,00 (Técnico) e R$ 100,00 (Auditor)",
+   "fonte": "https://folha.qconcursos.com/n/concurso-bacen-2026-edital",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio (Técnico) e Superior em qualquer área (Auditor)",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico-Matemático",
+    "Letramento em Tecnologia",
+    "Cidadania",
+    "Língua Inglesa",
+    "Legislação e Ética",
+    "Direito Constitucional e Administrativo",
+    "Gestão Pública",
+    "Gestão de Pessoas",
+    "Gestão Logística e Patrimonial",
+    "Gestão Orçamentária e Financeira",
+    "Segurança Institucional",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
+  {
+   "data": "2026-12-28",
+   "uf": "BR",
+   "titulo": "Banco Central publica editais com 150 vagas",
+   "texto": "São 50 vagas para Técnico, de nível médio, e 100 para Auditor, de nível superior em qualquer área, com banca FGV. Inscrições de 4 de janeiro a 4 de fevereiro e provas em 11 de abril de 2027, em todas as capitais.",
+   "fonte": "https://folha.qconcursos.com/n/concurso-bacen-2026-edital",
+   "fonteNome": "Qconcursos Folha Dirigida"
+  },
   {
    "data": "2026-12-24",
    "uf": "NE",
