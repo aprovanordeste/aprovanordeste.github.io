@@ -36,6 +36,27 @@ input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px
 .acoes{display:flex;gap:6px;flex-wrap:wrap}
 .msg{min-height:22px;font-weight:600}
 .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.stats b{font-variant-numeric:tabular-nums}
+select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);font:16px system-ui,sans-serif}
+textarea{padding:10px 12px;min-height:84px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}
+.u{padding:0;gap:0;overflow:hidden}
+.cab{display:grid;gap:4px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:14px;cursor:pointer}
+.cab .sub{margin:0}
+.ficha{border-top:1px solid var(--line);padding:14px;display:grid;gap:16px}
+.ficha h3{font-size:14px;margin:0 0 8px}
+.ficha p{margin:0}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.hist{list-style:none;margin:0;padding:0;font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:7px 0}
+.hist li:first-child{border-top:0}
+.btn.ruim{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn:disabled{opacity:.55}
+.conf{background:var(--clay2);border-radius:10px;padding:12px;display:grid;gap:10px}
+.msg{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:6px 0}
+.msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -51,61 +72,140 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = ms => new Date(ms).toLocaleDateString("pt-BR");
 const DIA = 86400000;
-let A, Au, F, auth, db, lista = [], filtro = "todos", busca = "", aviso = "";
+let A, Au, F, auth, db, lista = [], filtro = "todos", ordem = "novos", busca = "", aberto = "", conf = "";
+const PRECO = 9.9, real = v => Number(v || 0).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const ha = ms => { if (!ms) return "nunca registrado"; const d = Math.floor((Date.now() - ms)/DIA); return d < 1 ? "hoje" : d === 1 ? "ontem" : `há ${d} dias`; };
+const isoDia = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const avisar = (t, ruim) => { $("msg").innerHTML = t ? `<span style="color:var(${ruim ? "--bad" : "--ok"})">${t}</span>` : ""; };
 
 function status(u){
   const agora = Date.now();
-  if (u.ate && u.ate > agora) return {k:"ok", t:`Assinante até ${fmt(u.ate)}`};
-  if (u.criado + 7*DIA > agora) return {k:"teste", t:`Teste até ${fmt(u.criado + 7*DIA)}`};
-  return {k:"bad", t: u.ate ? `Venceu em ${fmt(u.ate)}` : "Teste acabou"};
+  if (u.bloq) return {k:"bloq", c:"bad", t:"Bloqueado"};
+  if (u.ate && u.ate > agora) return {k:"ok", c:"ok", t:`Assinante até ${fmt(u.ate)}`};
+  if (u.criado + 7*DIA > agora) return {k:"teste", c:"teste", t:`Teste até ${fmt(u.criado + 7*DIA)}`};
+  return {k:"bad", c:"bad", t: u.ate ? `Venceu em ${fmt(u.ate)}` : "Teste acabou"};
+}
+const fim = u => u.ate && u.ate > Date.now() ? u.ate : u.criado + 7*DIA;
+const FILTROS = {
+  todos: ["Todos", () => true],
+  ok: ["Assinantes", u => status(u).k === "ok"],
+  teste: ["Em teste", u => status(u).k === "teste"],
+  breve: ["Acabam em 3 dias", u => ["ok","teste"].includes(status(u).k) && fim(u) - Date.now() < 3*DIA],
+  bad: ["Vencidos", u => status(u).k === "bad"],
+  sumidos: ["Sumidos há 7 dias", u => u.visto && Date.now() - u.visto > 7*DIA],
+  bloq: ["Bloqueados", u => u.bloq]
+};
+const ORDENS = {novos:["Mais novos", (a,b) => b.criado - a.criado], fim:["Acesso acaba antes", (a,b) => fim(a) - fim(b)], visto:["Último acesso", (a,b) => (b.visto||0) - (a.visto||0)], nome:["Nome", (a,b) => (a.nome||a.email).localeCompare(b.nome||b.email)]};
+
+function visiveis(){
+  const q = busca.toLowerCase().trim();
+  return lista.filter(u => FILTROS[filtro][1](u) && (!q || (u.email + " " + u.nome + " " + u.obs).toLowerCase().includes(q))).sort(ORDENS[ordem][1]);
 }
 function tela(){
-  const n = {todos:lista.length, ok:0, teste:0, bad:0};
-  lista.forEach(u => n[status(u).k]++);
-  const q = busca.toLowerCase();
-  const vis = lista.filter(u => (filtro === "todos" || status(u).k === filtro) && (!q || u.email.toLowerCase().includes(q) || (u.nome||"").toLowerCase().includes(q)));
-  $("app").innerHTML = `
-    <div class="stats"><div><b>${n.ok}</b><span>Assinantes</span></div><div><b>${n.teste}</b><span>Em teste</span></div><div><b>${n.todos}</b><span>Contas</span></div></div>
+  $("app").innerHTML = `<div class="stats" id="stats"></div>
     <div class="card">
-      <input id="busca" type="search" placeholder="Buscar por e-mail ou nome" value="${esc(busca)}">
-      <div class="chips">${[["todos","Todos"],["ok","Assinantes"],["teste","Em teste"],["bad","Vencidos"]].map(([k,t]) => `<button data-f="${k}" class="${filtro===k?"on":""}">${t}</button>`).join("")}</div>
-      <p class="msg" aria-live="polite">${aviso}</p>
-      <button class="btn alt min" id="recarregar">Recarregar lista</button>
+      <label for="busca">Buscar por e-mail, nome ou anotação</label><input id="busca" type="search" value="${esc(busca)}">
+      <div class="chips" id="chips"></div>
+      <label for="ordem">Ordenar por</label><select id="ordem">${Object.entries(ORDENS).map(([k,v]) => `<option value="${k}"${k===ordem?" selected":""}>${v[0]}</option>`).join("")}</select>
+      <div class="acoes" style="margin-top:10px"><button class="btn alt min" id="recarregar">Recarregar</button><button class="btn alt min" id="copiar">Copiar e-mails</button><button class="btn alt min" id="csv">Baixar planilha</button></div>
     </div>
-    ${vis.length ? vis.map(u => { const s = status(u); return `<div class="card u">
-      <div class="l1"><b>${esc(u.email)}</b><span class="tag ${s.k}">${s.t}</span></div>
-      <span class="sub" style="margin:0">${esc(u.nome || "Sem nome")} · conta criada em ${fmt(u.criado)}</span>
-      <div class="acoes"><button class="btn min" data-mes="${u.id}">+1 mês</button><button class="btn alt min" data-ano="${u.id}">+12 meses</button>${u.ate ? `<button class="btn alt min" data-tirar="${u.id}">Tirar assinatura</button>` : ""}</div>
-    </div>`; }).join("") : `<div class="card"><p class="sub" style="margin:0">Nenhuma conta encontrada.</p></div>`}`;
-  const b = $("busca"); b.oninput = () => { busca = b.value; const pos = b.selectionStart; tela(); const nb = $("busca"); nb.focus(); nb.setSelectionRange(pos, pos); };
+    <p class="msg" id="msg" aria-live="polite"></p><p class="sub" id="qtd" style="margin:0"></p><div id="contas"></div>`;
+  $("busca").oninput = e => { busca = e.target.value; contas(); };
+  $("ordem").onchange = e => { ordem = e.target.value; contas(); };
+  contas();
+}
+function contas(){
+  const n = k => lista.filter(FILTROS[k][1]).length, mes = isoDia(Date.now()).slice(0,7);
+  const receb = lista.flatMap(u => u.hist).filter(h => h.v > 0 && isoDia(h.d).slice(0,7) === mes).reduce((s,h) => s + h.v, 0);
+  $("stats").innerHTML = [[n("ok"),"Assinantes"],[n("teste"),"Em teste"],[n("bad"),"Vencidos"],[lista.length,"Contas"],[lista.filter(u => Date.now()-u.criado < 7*DIA).length,"Novas em 7 dias"],[real(receb),"Recebido no mês"]].map(([b,s]) => `<div><b${String(b).length > 5 ? ' style="font-size:17px;line-height:36px"' : ""}>${b}</b><span>${s}</span></div>`).join("");
+  $("chips").innerHTML = Object.entries(FILTROS).map(([k,v]) => `<button data-f="${k}" class="${filtro===k?"on":""}">${v[0]} (${n(k)})</button>`).join("");
+  const L = visiveis(); $("qtd").textContent = `${L.length} conta${L.length===1?"":"s"}`;
+  $("contas").innerHTML = L.map(u => { const s = status(u); return `<div class="card u" id="u-${u.id}">
+    <button class="cab" data-abre="${u.id}" aria-expanded="${aberto===u.id}"><span class="l1"><b>${esc(u.nome || u.email)}</b><span class="tag ${s.c}">${s.t}</span></span>
+      <span class="sub">${u.nome ? esc(u.email) + "<br>" : ""}Entrou em ${fmt(u.criado)} · último acesso: ${ha(u.visto)}${u.push ? " · 🔔" : ""}${u.obs ? " · 📝" : ""}</span></button>${aberto===u.id ? ficha(u) : ""}</div>`; }).join("") || `<div class="card"><p class="sub" style="margin:0">Nenhuma conta neste filtro.</p></div>`;
+}
+const MODELOS = {
+  boas: ["Boas-vindas", n => ["Bem-vindo ao Aprova Nordeste!", `Oi${n}! Que bom ter você no Aprova Nordeste.\n\nDica para começar: no Radar, escolha um concurso e toque em "Estudar para este". O app monta o seu cronograma sozinho.\n\nQualquer dúvida, é só responder este e-mail.`]],
+  fim: ["Teste ou assinatura acabando", n => ["Seu acesso está acabando", `Oi${n}! Passando para avisar que o seu acesso ao Aprova Nordeste está acabando.\n\nPara continuar com tudo liberado, a assinatura custa R$ 9,90 por mês, no Pix ou no cartão. É só abrir o app e ir em Suporte.\n\nhttps://aprovanordeste.github.io`]],
+  volta: ["Sentimos sua falta", n => ["Seus estudos estão te esperando", `Oi${n}! Faz um tempinho que você não aparece no Aprova Nordeste.\n\nTem concursos e questões novas por lá. Se algo atrapalhou o uso do app, me conta, que a gente resolve.\n\nhttps://aprovanordeste.github.io`]],
+  pago: ["Pagamento confirmado", n => ["Pagamento confirmado", `Oi${n}! Seu pagamento foi confirmado e o seu acesso ao Aprova Nordeste está liberado.\n\nSe o app já estiver aberto, feche e abra de novo. Bons estudos!`]]
+};
+function mail(u, k){ const [a, c] = MODELOS[k][1](u.nome ? ", " + u.nome.split(" ")[0] : ""); return `https://mail.google.com/mail/?authuser=${ADMIN}&view=cm&fs=1&to=${encodeURIComponent(u.email)}&su=${encodeURIComponent(a)}&body=${encodeURIComponent(c)}`; }
+const CONF = {
+  tirar: ["Tirar a assinatura agora?", "A pessoa perde o acesso de assinante na hora.", "Sim, tirar"],
+  bloq: ["Bloquear esta conta?", "A pessoa vê a tela de conta suspensa e não consegue usar o app. Dá para desbloquear depois.", "Sim, bloquear"],
+  apagar: ["Apagar os dados deste aluno?", "Apaga nome, assinatura, cronogramas, respostas, anotações e pagamentos. Não dá para desfazer. O login continua existindo no Firebase: se a pessoa entrar de novo, começa do zero, com 7 dias grátis.", "Sim, apagar tudo"]
+};
+function ficha(u){
+  const total = u.hist.reduce((s,h) => s + (h.v || 0), 0);
+  if (CONF[conf]) return `<div class="ficha"><div class="conf"><b>${CONF[conf][0]}</b><p>${esc(u.email)}</p><p class="sub" style="margin:0">${CONF[conf][1]}</p><div class="acoes"><button class="btn alt min" data-c="">Cancelar</button><button class="btn min" data-sim="${conf}">${CONF[conf][2]}</button></div></div></div>`;
+  return `<div class="ficha">
+    <div><h3>Liberar acesso</h3>
+      <div class="acoes" style="margin-bottom:10px"><button class="btn min" data-lib="31|9.9">Pagou R$ 9,90: +1 mês</button><button class="btn alt min" data-lib="7|0">+7 dias grátis</button></div>
+      <div class="duas"><div><label for="fDias">Tempo</label><select id="fDias"><option value="31">1 mês</option><option value="92">3 meses</option><option value="183">6 meses</option><option value="366">12 meses</option><option value="3">3 dias</option><option value="15">15 dias</option></select></div>
+      <div><label for="fValor">Valor pago (R$)</label><input id="fValor" inputmode="decimal" value="9,90"></div></div>
+      <button class="btn alt min" data-lib="form">Liberar esse tempo</button>
+      <div class="duas" style="margin:12px 0 0;align-items:end"><div><label for="fData">Ou acesso até o dia</label><input id="fData" type="date" value="${isoDia(fim(u))}"></div><button class="btn alt min" data-data="1">Usar esta data</button></div></div>
+    <div><h3>Recado no app</h3><label for="fRecado">Aparece no sininho deste aluno por 30 dias</label><textarea id="fRecado" maxlength="300">${esc(u.recado)}</textarea>
+      <div class="acoes" style="margin-top:8px"><button class="btn alt min" data-recado="1">Enviar recado</button>${u.recado ? `<button class="btn alt min" data-recado="0">Apagar recado</button>` : ""}</div></div>
+    <div><h3>Mandar e-mail</h3><p class="sub" style="margin:0 0 8px">Abre o Gmail com o texto pronto. Você confere e envia.</p><div class="acoes">${Object.entries(MODELOS).map(([k,v]) => `<a class="btn alt min" target="_blank" rel="noopener" href="${mail(u,k)}">${v[0]}</a>`).join("")}</div></div>
+    <div><h3>Anotação só sua</h3><label for="fObs">O aluno não vê</label><textarea id="fObs" maxlength="1000">${esc(u.obs)}</textarea><button class="btn alt min" data-obs="1" style="margin-top:8px">Salvar anotação</button></div>
+    <div><h3>Histórico · ${real(total)} no total</h3>${u.hist.length ? `<ul class="hist">${u.hist.slice().reverse().slice(0,15).map(h => `<li><span>${fmt(h.d)} · ${esc(h.a)}</span><b>${h.v ? real(h.v) : ""}</b></li>`).join("")}</ul>` : `<p class="sub" style="margin:0">Nada registrado ainda. O que você fizer por aqui a partir de agora aparece nesta lista.</p>`}</div>
+    <div><h3>Conta</h3><div class="duas" style="align-items:end"><div><label for="fNome">Nome</label><input id="fNome" maxlength="80" value="${esc(u.nome)}"></div><button class="btn alt min" data-nome="1">Salvar nome</button></div>
+      <div class="acoes"><button class="btn alt min" data-copia="1">Copiar e-mail</button><button class="btn alt min" data-senha="1">Enviar link de nova senha</button>${u.ate && u.ate > Date.now() ? `<button class="btn ruim min" data-c="tirar">Tirar assinatura</button>` : ""}${u.bloq ? `<button class="btn min" data-desbloq="1">Desbloquear</button>` : `<button class="btn ruim min" data-c="bloq">Bloquear</button>`}<button class="btn ruim min" data-c="apagar">Apagar dados</button></div></div>
+  </div>`;
 }
 async function carregar(){
-  const snap = await F.getDocs(F.query(F.collection(db, "usuarios"), F.orderBy("criado", "desc")));
-  lista = snap.docs.map(d => { const x = d.data(); return {id:d.id, email:x.email || "", nome:x.nome || "", criado: x.criado ? x.criado.toMillis() : Date.now(), ate: x.assinanteAte ? x.assinanteAte.toMillis() : null}; });
+  const [s, ad] = await Promise.all([F.getDocs(F.collection(db, "usuarios")), F.getDocs(F.collection(db, "admin"))]);
+  const extra = new Map(ad.docs.map(d => [d.id, d.data()])), ms = x => x ? x.toMillis() : null;
+  lista = s.docs.map(d => { const x = d.data(), e = extra.get(d.id) || {}; return {id:d.id, email:x.email || "", nome:x.nome || "", criado: ms(x.criado) || Date.now(), ate: ms(x.assinanteAte), visto: ms(x.visto), push: !!x.push, bloq: x.bloqueado === true, recado: x.recado || "", obs: e.obs || "", hist: e.hist || []}; });
   tela();
 }
-async function estender(id, dias){
-  const u = lista.find(x => x.id === id);
-  const base = Math.max(Date.now(), u.ate || 0);
-  const novo = base + dias*DIA;
-  await F.updateDoc(F.doc(db, "usuarios", id), {assinanteAte: F.Timestamp.fromMillis(novo), liberadoEm: F.serverTimestamp()});
-  u.ate = novo; aviso = `✓ ${esc(u.email)} liberado até ${fmt(novo)}.`; tela();
+const ref = u => F.doc(db, "usuarios", u.id), refA = u => F.doc(db, "admin", u.id);
+// Grava a mudança e o registro no histórico juntos: ou vai tudo, ou nada.
+async function mudar(u, campos, a, v = 0){
+  const h = {d: Date.now(), a, v}, b = F.writeBatch(db);
+  b.update(ref(u), campos); b.set(refA(u), {hist: F.arrayUnion(h)}, {merge:true}); await b.commit(); u.hist = [...u.hist, h];
+}
+async function liberarAte(u, novo, a, v){ await mudar(u, {assinanteAte: F.Timestamp.fromMillis(novo), liberadoEm: F.serverTimestamp()}, a, v); u.ate = novo; avisar(`✓ ${esc(u.email)} liberado até ${fmt(novo)}.`); }
+async function acao(t){
+  const D = t.dataset;
+  if (D.f){ filtro = D.f; contas(); return; }
+  if (D.abre){ aberto = aberto === D.abre ? "" : D.abre; conf = ""; avisar(""); contas(); return; }
+  if (t.id === "recarregar"){ await carregar(); avisar("✓ Lista atualizada."); return; }
+  if (t.id === "copiar"){ await navigator.clipboard.writeText(visiveis().map(u => u.email).join(", ")); avisar(`✓ ${visiveis().length} e-mails copiados. Use no campo Cco para um não ver o do outro.`); return; }
+  if (t.id === "csv"){
+    const cel = x => { x = String(x ?? ""); if (/^[=+\-@\t]/.test(x)) x = "'" + x; return `"${x.replace(/"/g,'""')}"`; };
+    const L = [["Nome","E-mail","Situação","Criada em","Acesso até","Último acesso","Total pago","Anotação"], ...visiveis().map(u => [u.nome, u.email, status(u).t, fmt(u.criado), fmt(fim(u)), u.visto ? fmt(u.visto) : "", u.hist.reduce((s,h) => s+(h.v||0),0).toFixed(2).replace(".",","), u.obs])];
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + L.map(l => l.map(cel).join(";")).join("\r\n")], {type:"text/csv"})); a.download = `alunos-${isoDia(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return;
+  }
+  const u = lista.find(x => x.id === aberto); if (!u) return;
+  if (D.c !== undefined){ conf = D.c; contas(); return; }
+  if (D.lib){
+    let dias, v, nomeT;
+    if (D.lib === "form"){ dias = Number($("fDias").value); nomeT = $("fDias").selectedOptions[0].text; v = Number($("fValor").value.replace(/[R$\s]/g,"").replace(/\.(?=\d{3})/g,"").replace(",",".") || 0); if (!(v >= 0)){ avisar("Confira o valor pago.", true); return; } }
+    else { [dias, v] = D.lib.split("|").map(Number); nomeT = dias === 31 ? "1 mês" : "7 dias"; }
+    await liberarAte(u, Math.max(Date.now(), fim(u)) + dias*DIA, `+${nomeT}${v ? "" : " grátis"}`, v);
+  }
+  else if (D.data){ const x = $("fData").value; if (!x){ avisar("Escolha a data.", true); return; } const [y,m,d] = x.split("-").map(Number), ms = new Date(y, m-1, d, 23, 59).getTime(); if (ms < Date.now()){ avisar("Escolha uma data de hoje em diante. Para encerrar o acesso, use Tirar assinatura.", true); return; } await liberarAte(u, ms, `Acesso ajustado para ${fmt(ms)}`, 0); }
+  else if (D.recado){ const r = D.recado === "1" ? $("fRecado").value.trim() : ""; if (D.recado === "1" && !r){ avisar("Escreva o recado.", true); return; }
+    await mudar(u, r ? {recado: r, recadoEm: F.serverTimestamp()} : {recado: F.deleteField(), recadoEm: F.deleteField()}, r ? "Recado enviado" : "Recado apagado"); u.recado = r; avisar(r ? "✓ Recado enviado. Aparece quando o aluno abrir o app." : "✓ Recado apagado."); }
+  else if (D.obs){ const o = $("fObs").value.trim(); await F.setDoc(refA(u), {obs: o}, {merge:true}); u.obs = o; avisar("✓ Anotação salva."); }
+  else if (D.nome){ const n = $("fNome").value.trim(); await F.updateDoc(ref(u), {nome: n}); u.nome = n; avisar("✓ Nome salvo."); }
+  else if (D.copia){ await navigator.clipboard.writeText(u.email); avisar("✓ E-mail copiado."); return; }
+  else if (D.senha){ await Au.sendPasswordResetEmail(auth, u.email); avisar(`✓ Link enviado para ${esc(u.email)}. Quem entra pelo Google não precisa de senha.`); return; }
+  else if (D.desbloq){ await mudar(u, {bloqueado: F.deleteField()}, "Desbloqueado"); u.bloq = false; avisar("✓ Conta desbloqueada."); }
+  else if (D.sim === "tirar"){ await mudar(u, {assinanteAte: F.deleteField()}, "Assinatura retirada"); u.ate = null; conf = ""; avisar("✓ Assinatura retirada."); }
+  else if (D.sim === "bloq"){ await mudar(u, {bloqueado: true}, "Bloqueado"); u.bloq = true; conf = ""; avisar("✓ Conta bloqueada."); }
+  else if (D.sim === "apagar"){ const b = F.writeBatch(db); b.delete(F.doc(db, "usuarios", u.id, "dados", "estudo")); b.delete(refA(u)); b.delete(ref(u)); await b.commit(); lista = lista.filter(x => x !== u); aberto = conf = ""; avisar(`✓ Dados de ${esc(u.email)} apagados.`); }
+  else return;
+  contas();
 }
 document.addEventListener("click", async e => {
-  const t = e.target.closest("button"); if (!t) return;
-  try{
-    if (t.dataset.f){ filtro = t.dataset.f; tela(); }
-    else if (t.id === "recarregar"){ aviso = "Atualizando…"; tela(); await carregar(); aviso = ""; tela(); }
-    else if (t.dataset.mes){ t.disabled = true; await estender(t.dataset.mes, 31); }
-    else if (t.dataset.ano){ t.disabled = true; await estender(t.dataset.ano, 366); }
-    else if (t.dataset.tirar){
-      const u = lista.find(x => x.id === t.dataset.tirar);
-      if (!confirm(`Tirar a assinatura de ${u.email}?`)) return;
-      await F.updateDoc(F.doc(db, "usuarios", u.id), {assinanteAte: F.deleteField()});
-      u.ate = null; aviso = `Assinatura de ${esc(u.email)} removida.`; tela();
-    }
-    else if (t.id === "entrar"){ await Au.signInWithPopup(auth, new Au.GoogleAuthProvider()); }
-  }catch(err){ aviso = `<span style="color:var(--bad)">Não deu certo: ${esc(err.code || err.message)}</span>`; tela(); }
+  const t = e.target.closest("button"); if (!t || t.id === "sair") return;
+  if (t.id === "entrar"){ try{ await Au.signInWithPopup(auth, new Au.GoogleAuthProvider()); }catch(err){ $("quem").textContent = "O login não terminou. Tente de novo."; } return; }
+  if (t.disabled) return; t.disabled = true;
+  try{ await acao(t); }catch(err){ avisar(`Não deu certo: ${esc(err.code || err.message)}`, true); } finally { t.disabled = false; }
 });
 $("sair").onclick = () => Au.signOut(auth);
 try{

@@ -1,5 +1,5 @@
 // Guarda o app no celular para abrir sem internet e recebe as notificações.
-const CACHE = "aprova-ne-v16";
+const CACHE = "aprova-ne-v17";
 const ARQUIVOS = ["./", "index.html", "data.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "privacidade.html", "termos.html"];
 
 // Toque na notificação: abre o app (ou traz para a frente se já estiver aberto).

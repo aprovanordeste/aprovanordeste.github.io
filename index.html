@@ -417,7 +417,12 @@ function renderConta(){
   const box = $("contaBox"); if (!box) return;
   const msg = contaMsg ? `<p aria-live="polite">${contaMsg}</p>` : "";
   const gate = $("gate"), gbox = $("gateBox");
-  gate.classList.toggle("on", !conta); document.body.classList.toggle("travado", !conta);
+  const fechado = !conta || conta.bloq;
+  gate.classList.toggle("on", !!fechado); document.body.classList.toggle("travado", !!fechado);
+  if (conta && conta.bloq){
+    gbox.innerHTML = `<div class="card"><h3>Conta suspensa</h3><p>O acesso da conta <b>${esc(conta.email)}</b> está suspenso. Se você acha que foi engano, fale com a gente.</p><a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Oi! Minha conta do Aprova Nordeste está suspensa: " + conta.email)}" target="_blank" rel="noopener">Falar no WhatsApp</a><p style="margin:12px 0 0"><button type="button" class="linkbtn" data-conta="sair">Sair desta conta</button></p></div>`;
+    return;
+  }
   if (!conta){
     box.innerHTML = `<p class="sub">Entre na sua conta para continuar.</p>`;
     if (estadoConta === "carregando"){ gbox.innerHTML = `<p class="sub">Carregando…</p>`; return; }
@@ -783,6 +788,8 @@ const favs = () => store.get("favs", []);
 function avisos(){
   const L = [], h = iso(hoje()), a = acesso();
   const meus = new Set(favs()); planos().forEach(p => p.conc && meus.add(p.conc));
+  // Recado do Aprova Nordeste para este aluno
+  if (conta && conta.recado && conta.recadoEm && Date.now() - conta.recadoEm < 30*86400000) L.push({k:"recado-"+conta.recadoEm, ic:"💬", t:"Recado do Aprova Nordeste", s:conta.recado, go:"suporte"});
   // Assinatura
   if (conta){
     const ateVisto = store.get("ateVisto", null);
@@ -996,7 +1003,9 @@ try {
       s = await F.getDoc(ref);
     }
     const d = s.data();
-    app()?.setConta({uid:u.uid, email:d.email || u.email, nome:d.nome || "", criado: d.criado ? d.criado.toMillis() : Date.now(), ate: d.assinanteAte ? d.assinanteAte.toMillis() : null});
+    app()?.setConta({uid:u.uid, email:d.email || u.email, nome:d.nome || "", criado: d.criado ? d.criado.toMillis() : Date.now(), ate: d.assinanteAte ? d.assinanteAte.toMillis() : null, bloq: d.bloqueado === true, recado: d.recado || "", recadoEm: d.recadoEm ? d.recadoEm.toMillis() : 0});
+    // Marca o último acesso, uma vez por dia
+    if (!d.visto || new Date(d.visto.toMillis()).toDateString() !== new Date().toDateString()) F.updateDoc(ref, {visto: F.serverTimestamp()}).catch(() => {});
   }
   Au.onAuthStateChanged(auth, u => {
     if (!u){ app()?.setConta(null, "anon"); return; }
