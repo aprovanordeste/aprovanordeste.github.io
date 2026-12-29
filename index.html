@@ -302,6 +302,9 @@ const CONFIG = {
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
 const VERSAO = "1.9";
+// Navegador embutido de outro app (Instagram, Facebook, TikTok...): o Google bloqueia o login dentro deles.
+const UA = navigator.userAgent, ANDROID = /android/i.test(UA);
+const EMBUTIDO = /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(UA) ? "Facebook" : /musical_ly|TikTok|BytedanceWebview/i.test(UA) ? "TikTok" : /WhatsApp/i.test(UA) ? "WhatsApp" : (ANDROID && /; wv\)/.test(UA)) ? "aplicativo" : "";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -357,7 +360,7 @@ function renderConta(){
     const criar = modoForm === "criar";
     gbox.innerHTML = `<p class="sub" style="margin-top:0">${criar ? "Crie sua conta grátis e use tudo por 7 dias, sem cartão." : "Entre na sua conta para continuar de onde parou."}</p>
       <div class="abas"><button type="button" data-modo="criar" class="${criar?"on":""}">Criar conta</button><button type="button" data-modo="entrar" class="${criar?"":"on"}">Entrar</button></div>
-      <button type="button" class="btnG" data-conta="google">${G_ICON} ${criar ? "Criar com Google" : "Entrar com Google"}</button>
+      ${EMBUTIDO ? `<div class="card" style="margin:0 0 10px;background:#FDE7DA;border:0"><b>Você abriu pelo navegador do ${EMBUTIDO}.</b><br><small>O login com Google não funciona aqui dentro. Abra no navegador do celular ou crie a conta com e-mail logo abaixo.</small>${ANDROID ? `<a class="btn" style="display:flex;justify-content:center;text-decoration:none;margin-top:8px" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>` : `<br><small>No iPhone: toque nos 3 pontinhos ⋯ e em "Abrir no navegador".</small>`}</div>` : `<button type="button" class="btnG" data-conta="google">${G_ICON} ${criar ? "Criar com Google" : "Entrar com Google"}</button>`}
       <div class="ou">ou com e-mail</div>
       <form id="contaForm">
         ${criar ? `<label class="field"><span>Seu nome</span><input id="cNome" autocomplete="name" required></label>` : ""}
@@ -793,7 +796,7 @@ if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.j
 const cfg = {apiKey:"AIzaSyBPv-Rnyds6iaizMPkFcrwGO-6dbjEeNdI",authDomain:"aprova-nordeste.firebaseapp.com",projectId:"aprova-nordeste",storageBucket:"aprova-nordeste.firebasestorage.app",messagingSenderId:"868418540408",appId:"1:868418540408:web:8f4caee1bf22d2febc6e8d"};
 const V = "https://www.gstatic.com/firebasejs/10.12.2/";
 const app = () => window.AN_APP;
-const ERROS = {"auth/email-already-in-use":"Este e-mail já tem conta. Toque em Entrar.","auth/invalid-email":"E-mail inválido.","auth/weak-password":"A senha precisa de pelo menos 6 caracteres.","auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"E-mail ou senha incorretos.","auth/user-not-found":"Não achamos conta com este e-mail.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.","auth/network-request-failed":"Sem internet. Confira a conexão.","auth/popup-closed-by-user":"Login cancelado.","auth/cancelled-popup-request":"Login cancelado."};
+const ERROS = {"auth/email-already-in-use":"Este e-mail já tem conta. Toque em Entrar.","auth/invalid-email":"E-mail inválido.","auth/weak-password":"A senha precisa de pelo menos 6 caracteres.","auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"E-mail ou senha incorretos.","auth/user-not-found":"Não achamos conta com este e-mail.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos.","auth/network-request-failed":"Sem internet. Confira a conexão.","auth/popup-closed-by-user":"A janela do Google fechou antes de terminar. Tente de novo com a internet boa ou crie a conta com e-mail logo abaixo.","auth/cancelled-popup-request":"A janela do Google fechou antes de terminar. Toque em Google só uma vez e espere abrir.","auth/popup-blocked":"O navegador bloqueou a janela do Google. Libere pop-ups ou crie a conta com e-mail.","auth/web-storage-unsupported":"Este navegador não permite o login com Google. Abra no Chrome ou crie a conta com e-mail.","auth/internal-error":"O Google não respondeu. Confira a internet e tente de novo, ou crie a conta com e-mail.","auth/timeout":"A conexão demorou demais. Confira a internet e tente de novo."};
 const erro = e => app()?.msg(`<span class="erro">${ERROS[e && e.code] || "Não deu certo. Tente de novo."}</span>`);
 try {
   const [A, Au, F] = await Promise.all([import(V+"firebase-app.js"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
