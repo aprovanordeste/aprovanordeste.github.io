@@ -1,20 +1,28 @@
-name: Avisos do dia
+name: Avisos do app
 on:
   schedule:
-    - cron: "7 11 * * *" # 8h07 no horario do Nordeste
+    - cron: "7 0,11-23 * * *" # de hora em hora, das 8h07 as 21h07 no Nordeste
+  push:
+    branches: [main]
+    paths: [data.json, index.html]
   workflow_dispatch:
     inputs:
       teste:
-        description: "Mandar so um teste para nordesteaprova@gmail.com"
+        description: "Mandar so um teste para as contas do responsavel"
         type: boolean
         default: true
 permissions:
   contents: read
+concurrency:
+  group: avisos
 jobs:
   avisar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Esperar o app novo entrar no ar
+        if: github.event_name == 'push'
+        run: sleep 150
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

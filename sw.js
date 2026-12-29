@@ -1,14 +1,15 @@
 // Guarda o app no celular para abrir sem internet e recebe as notificações.
-const CACHE = "aprova-ne-v17";
+const CACHE = "aprova-ne-v18";
 const ARQUIVOS = ["./", "index.html", "data.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "privacidade.html", "termos.html"];
 
 // Toque na notificação: abre o app (ou traz para a frente se já estiver aberto).
 self.addEventListener("notificationclick", e => {
   e.stopImmediatePropagation();
   e.notification.close();
-  const link = (e.notification.data && e.notification.data.FCM_MSG && e.notification.data.FCM_MSG.fcmOptions && e.notification.data.FCM_MSG.fcmOptions.link) || "./";
+  const m = (e.notification.data && e.notification.data.FCM_MSG) || {}, aba = (m.data && m.data.aba) || "";
+  const link = "./" + (aba ? "?aba=" + encodeURIComponent(aba) : "");
   e.waitUntil(clients.matchAll({type: "window", includeUncontrolled: true}).then(L => {
-    for (const c of L) if (c.url.startsWith(self.registration.scope)) return c.focus();
+    for (const c of L) if (c.url.startsWith(self.registration.scope) && !c.url.includes("painel")) { if (aba) c.postMessage({aba}); return c.focus(); }
     return clients.openWindow(link);
   }));
 });

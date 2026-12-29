@@ -24,6 +24,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>.toast{position:fixed;left:16px;right:16px;top:16px;z-index:99;background:#1C1917;color:#FFF8F1;border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px #0004}</style>
+<style>section.fechada>*:not(h2):not(h2 + *):not(.so-assina){display:none!important}</style>
 </head>
 <body>
 
@@ -328,7 +329,7 @@ const CONFIG = {
   pagCartao: "https://mpago.la/1Myadf3",   // assinatura mensal no cartão (renova sozinha)
   pagPix: "https://mpago.la/1VQW2Mi"       // 1 mês avulso (Pix ou cartão)
 };
-const VERSAO = "2.1";
+const VERSAO = "2.2";
 // Navegador embutido de outro app (Instagram, Facebook, TikTok...): o Google bloqueia o login dentro deles.
 const UA = navigator.userAgent, ANDROID = /android/i.test(UA);
 const EMBUTIDO = /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(UA) ? "Facebook" : /musical_ly|TikTok|BytedanceWebview/i.test(UA) ? "TikTok" : /WhatsApp/i.test(UA) ? "WhatsApp" : (ANDROID && /; wv\)/.test(UA)) ? "aplicativo" : "";
@@ -446,7 +447,7 @@ function renderConta(){
   const a = acesso();
   const status = a.tipo === "assinante" ? `<span class="ok">Assinatura ativa</span> até ${fmt(new Date(a.ate))}.`
     : a.tipo === "teste" ? `Teste grátis: falta${a.resta>1?"m":""} ${a.resta} dia${a.resta>1?"s":""}.`
-    : `<span class="erro">${a.ate ? "Sua assinatura venceu." : "Seu teste grátis acabou."}</span> O Radar, as videoaulas e 5 questões por dia continuam liberados.`;
+    : `<span class="erro">${a.ate ? "Sua assinatura venceu." : "Seu teste grátis acabou."}</span> O Radar, as notícias e o suporte continuam liberados.`;
   const zap = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá! Paguei a assinatura do Aprova Nordeste. Meu e-mail da conta é: " + conta.email)}` : "";
   box.innerHTML = `<div class="quem"><span>Conectado como <b>${esc(conta.email)}</b></span><button type="button" class="linkbtn" data-conta="sair">Sair</button></div>
     <p>${status}</p>
@@ -462,8 +463,8 @@ function renderConta(){
     <p class="sub" style="font-size:13px;margin-bottom:0"><button type="button" class="linkbtn" data-conta="atualizar">Atualizar status</button></p>
     ${msg}`;
 }
-const trava = () => conta ? `<div class="card trava"><h3>Recurso de assinante</h3><p class="sub">Assine por R$ 9,90 por mês para liberar notícias, simulados e o cronograma de estudo.</p><button class="btn" data-go="suporte">Ver assinatura</button></div>`
-  : `<div class="card trava"><h3>Crie sua conta grátis</h3><p class="sub">Com a conta, você usa notícias, simulados, cronograma e questões sem limite por 7 dias, sem cartão.</p><button class="btn" data-go="suporte">Criar conta</button></div>`;
+const trava = () => conta ? `<div class="card trava"><h3>Recurso de assinante</h3><p class="sub">Questões, estudo e cronograma são para assinantes. Assine por R$ 9,90 por mês e continue de onde parou: seu progresso está guardado.</p><button class="btn" data-go="suporte">Ver assinatura</button></div>`
+  : `<div class="card trava"><h3>Crie sua conta grátis</h3><p class="sub">Com a conta, você usa questões, videoaulas, resumos e cronograma por 7 dias, sem cartão.</p><button class="btn" data-go="suporte">Criar conta</button></div>`;
 
 // ===== Concursos =====
 function renderConcursos(){
@@ -491,8 +492,16 @@ function renderConcursos(){
 }
 
 // ===== Notícias =====
+const SO_ASSINANTE = ["questoes","estudo","cronograma"];
+function renderTravas(){
+  const ok = acesso().ok;
+  SO_ASSINANTE.forEach(k => {
+    const s = document.querySelector(`section[data-tab="${k}"]`); let b = s.querySelector(".so-assina");
+    if (!b){ b = document.createElement("div"); b.className = "so-assina"; s.querySelector("h2").nextElementSibling.after(b); }
+    s.classList.toggle("fechada", !ok); b.innerHTML = ok ? "" : trava();
+  });
+}
 function renderNoticias(){
-  if (!acesso().ok){ $("noticias").innerHTML = trava(); return; }
   $("noticias").innerHTML = DADOS.noticias.slice().sort((a,b) => b.data.localeCompare(a.data)).map(n => `
     <article class="card noti"><time>${n.data.length>7?fmt(parseData(n.data)):mesAno(n.data)} · ${esc(nomeUf(n.uf))}</time>
     <h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><a href="${esc(n.fonte)}" target="_blank" rel="noopener">Fonte: ${esc(n.fonteNome)}</a></article>`).join("");
@@ -529,7 +538,6 @@ function acerto(m){
 }
 function renderEstudo(){
   const ok = acesso().ok;
-  $("estudoTrava").innerHTML = ok ? "" : trava();
   $("estudoApp").style.display = ok ? "" : "none";
   if (!ok) return;
   renderPlanos(); renderPlanoOut(); renderRevisoes();
@@ -636,7 +644,7 @@ const FAQ = [
   ["Funciona sem internet?","Sim. Depois de abrir uma vez com internet, o app guarda tudo no celular. Concursos e notícias novos chegam quando você estiver conectado."],
   ["Como funciona a assinatura?","Crie sua conta grátis e use tudo por 7 dias. Depois, assine por R$ 9,90 por mês no cartão (renova sozinho) ou pague 1 mês no Pix. A liberação é feita no e-mail da sua conta."],
   ["Por que o pagamento aparece em nome de Moises Ferreira Ventura?","Ele é o responsável pelo Aprova Nordeste e o titular da conta que recebe os pagamentos no Mercado Pago. Por isso, no Pix e na fatura do cartão aparece o nome dele. O pagamento é seguro e processado pelo Mercado Pago."],
-  ["O que é liberado sem assinar?","O Radar de concursos (Nordeste e federais) fica sempre liberado, e você pode responder 5 questões por dia. Notícias, cronograma, simulados e questões sem limite são para assinantes depois do teste grátis."],
+  ["O que é liberado sem assinar?","O Radar de concursos, as notícias e o suporte ficam sempre liberados. Questões, estudo (videoaulas e resumos) e cronograma são para assinantes, e você testa tudo grátis por 7 dias."],
   ["As questões são de provas antigas?","Não. São questões inéditas, escritas no estilo de cada banca, com comentário. As provas anteriores oficiais ficam nos links da aba Questões."],
   ["De onde vêm as informações?","De editais, diários oficiais e sites de bancas e de notícias. Cada concurso e notícia mostra a fonte. Confira sempre o edital oficial antes de se inscrever."],
   ["Como cancelo?","No cartão, cancele quando quiser no app ou site do Mercado Pago, em Assinaturas. No Pix não há renovação: é só não pagar o próximo mês."],
@@ -661,10 +669,9 @@ const TIPOS = [["todos","Todos os tipos"],["ce","Certo ou Errado"],["me","Múlti
 const LETRAS = "ABCDE";
 const PROVAS = [["Cebraspe","https://www.cebraspe.org.br/concursos"],["FGV","https://conhecimento.fgv.br/concursos"],["FCC","https://www.concursosfcc.com.br"],["Vunesp","https://www.vunesp.com.br"],["Comperve (UFRN)","https://www.comperve.ufrn.br"]];
 let qM = "Todas", qT = "todos", sessao = null;
-const LIMITE_GRATIS = 5;
 function respostas(){ return store.get("resp", []); }
-function hojeContagem(){ const h = iso(hoje()); return respostas().filter(r => r.d === h).length; }
-function podeResponder(){ return acesso().ok || hojeContagem() < LIMITE_GRATIS; }
+
+function podeResponder(){ return acesso().ok; }
 function filtradas(){ return QS.filter(q => (qM==="Todas"||q.m===qM) && (qT==="todos"||q.t===qT)); }
 function embaralha(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function renderQuestoes(){
@@ -676,7 +683,7 @@ function renderQuestoes(){
   const ms = Object.keys(por);
   $("qDesemp").innerHTML = ms.length ? ms.map(m => { const p = Math.round(por[m][0]/por[m][1]*100); return `<div class="barra"><span>${esc(m)}</span><span class="trilho"><i style="width:${p}%"></i></span><span>${p}%</span></div>`; }).join("") : `<p class="sub">Responda algumas questões para ver onde você vai bem e onde precisa reforçar.</p>`;
   $("qProvas").innerHTML = PROVAS.map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}<span>Abrir</span></a>`).join("");
-  if (!sessao) $("qArea").innerHTML = `<div class="card"><p class="sub" style="margin:0">Escolha a matéria e o tipo, depois toque em Treinar ou em Simulado.${acesso().ok?"":` Sem assinatura, são ${LIMITE_GRATIS} questões grátis por dia.`}</p></div>`;
+  if (!sessao) $("qArea").innerHTML = `<div class="card"><p class="sub" style="margin:0">Escolha a matéria e o tipo, depois toque em Treinar ou em Simulado.</p></div>`;
 }
 function iniciar(simulado){
   let lista = embaralha(filtradas());
@@ -693,7 +700,7 @@ function iniciar(simulado){
 function opcoes(q){ return q.t === "ce" ? ["Certo","Errado"] : q.o; }
 function mostrar(){
   const s = sessao, q = s.lista[s.i];
-  if (!s.sim && !s.resp && !podeResponder()){ $("qArea").innerHTML = `<div class="card trava"><h3>Você usou as ${LIMITE_GRATIS} questões grátis de hoje</h3><p class="sub">${conta ? "Assine por R$ 9,90 por mês e responda sem limite, com simulados." : "Crie sua conta grátis e responda sem limite por 7 dias."}</p><button class="btn" data-go="suporte">${conta ? "Ver assinatura" : "Criar conta"}</button></div>`; return; }
+  if (!podeResponder()){ $("qArea").innerHTML = trava(); return; }
   const ops = opcoes(q), m = s.marc[q.id];
   const cls = k => { if (!s.resp || s.sim) return m===k ? " marc" : ""; if (k===q.r) return " cert"; return m===k ? " err" : ""; };
   $("qArea").innerHTML = `<div class="card q">
@@ -776,6 +783,7 @@ document.addEventListener("click", e => {
 
 // ===== Avisos e novidades =====
 const NOVIDADES = [
+  {v:"2.2", d:"29/12/2026", itens:["📲 Todos os avisos do sininho agora chegam no celular, mesmo com o app fechado: concursos novos, notícias, revisões, prazos e questão do dia.","📰 As notícias ficaram liberadas para todo mundo, junto com o Radar."]},
   {v:"2.1", d:"29/12/2026", itens:["☁️ Seu estudo agora fica salvo na sua conta: cronogramas, revisões, questões e concursos marcados aparecem em qualquer celular."]},
   {v:"2.0", d:"29/12/2026", itens:["🗓 Nova aba Cronograma: salve vários cronogramas, um para cada concurso, sem perder o anterior.","✅ Ao tocar em \"Estudei\", o app mostra na hora os dias das suas revisões e avisa quando o dia chegar.","🔁 Revisão com questões: um teste de 5 questões mostra se você aprendeu, e a nota ajusta a próxima revisão.","📊 Cada matéria mostra sua porcentagem de acerto e o que precisa reforçar."]},
   {v:"1.9", d:"28/12/2026", itens:["📲 Notificações no celular: ative no sininho e receba avisos mesmo com o app fechado.","❓ O banco de questões passou de 98 para 302, com 12 matérias novas: Direito Civil, Tributário, Previdenciário, Contabilidade, Lei 8.112, Trânsito, Guardas, Direitos Humanos, Ética, Matemática, Administração e História e Geografia do Nordeste.","📡 9 concursos novos no Radar, como o Concurso Unificado do Maranhão, PMPE, PMAL, guardas de Recife, Fortaleza e Campina Grande, PRF Administrativo, TCE-SE e PC-SE.","📜 Termos de Uso, com o direito de desistir em 7 dias e receber o dinheiro de volta."]},
@@ -817,13 +825,22 @@ function avisos(){
   else if (nAgora > nVistas) L.push({k:"not-"+nAgora, ic:"📰", t:`${nAgora - nVistas} notícia${nAgora-nVistas>1?"s":""} nova${nAgora-nVistas>1?"s":""}`, s:(DADOS.noticias[0]||{}).titulo || "Veja na aba Notícias.", go:"noticias", onread:() => store.set("notVistas", nAgora)});
   // Questão do dia
   const qd = QS[(Math.floor(Date.now()/86400000)) % QS.length];
-  L.push({k:"qdia-"+h, ic:"❓", t:"Questão do dia", s:`${qd.m}: ${qd.e.slice(0,80)}${qd.e.length>80?"…":""}`, acao:"qdia"});
+  if (a.ok) L.push({k:"qdia-"+h, ic:"❓", t:"Questão do dia", s:`${qd.m}: ${qd.e.slice(0,80)}${qd.e.length>80?"…":""}`, acao:"qdia"});
   // Novidades
   L.push({k:"nov-"+VERSAO, ic:"🆕", t:`Novidades da versão ${VERSAO}`, s:NOVIDADES[0].itens[0].replace(/^\S+\s/,""), acao:"nov"});
   if (!favs().length) L.push({k:"dica-fav", ic:"⭐", t:"Receba avisos dos seus concursos", s:"No Radar, toque na estrela ☆ do concurso que você quer acompanhar.", go:"concursos"});
   return L;
 }
 let AV = [];
+// Abre a parte certa do app: usado pelo sininho e pelas notificações do celular
+function abrirAba(aba){
+  if (aba === "qdia"){ ir("questoes"); if (!acesso().ok) return; const qd = QS[(Math.floor(Date.now()/86400000)) % QS.length]; clearInterval(window.__tick); sessao = {lista:[qd], i:0, sim:false, marc:{}, resp:false, ini:Date.now()}; mostrar(); }
+  else if (aba === "novidades") abrirNovidades();
+  else if (document.querySelector(`section[data-tab="${CSS.escape(aba)}"]`)) ir(aba);
+}
+let abaPedida = new URLSearchParams(location.search).get("aba");
+function atenderPedido(){ if (!abaPedida || !conta) return; const a = abaPedida; abaPedida = null; history.replaceState(null, "", location.pathname); abrirAba(a); }
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && typeof e.data.aba === "string"){ abaPedida = e.data.aba; atenderPedido(); } });
 function renderSino(){
   if (!conta){ $("sinoN").hidden = true; return; }
   const lista = avisos(), lidos = store.get("lidos", []);
@@ -848,7 +865,7 @@ function pushCard(){
   if (ehIOS && !instalado) corpo = `<small>No iPhone, primeiro adicione o app à tela de início: toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois abra o app por lá e volte aqui.</small>`;
   else if (!temSuporte) corpo = `<small>Este navegador não aceita notificações. No Android, use o Chrome.</small>`;
   else if (Notification.permission === "denied") corpo = `<small>As notificações estão bloqueadas. Libere nas configurações do navegador, em Notificações, e toque em Ativar de novo.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar</button>`;
-  else corpo = `<small>Receba o aviso das suas revisões e dos seus concursos mesmo com o app fechado.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar notificações</button>`;
+  else corpo = `<small>Receba tudo no celular, mesmo com o app fechado: revisões, prazos, concursos novos, notícias e questão do dia.</small><br><button class="btn" data-push="1" style="margin-top:8px">Ativar notificações</button>`;
   return `<div class="card" style="margin:0 0 10px"><b>📲 Avisos no celular</b><br>${corpo}${pushMsg ? `<p class="sub" style="margin:6px 0 0">${pushMsg}</p>` : ""}</div>`;
 }
 async function ativarPush(){
@@ -888,7 +905,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button[data-av]"); if (!b) return;
   const x = AV[Number(b.dataset.av)]; $("folhaAvisos").classList.remove("on");
   if (x.acao === "nov") abrirNovidades();
-  else if (x.acao === "qdia"){ const qd = QS[(Math.floor(Date.now()/86400000)) % QS.length]; ir("questoes"); sessao = {lista:[qd], i:0, sim:false, marc:{}, resp:false, ini:Date.now()}; clearInterval(window.__tick); mostrar(); }
+  else if (x.acao === "qdia") abrirAba("qdia");
   else if (x.go) ir(x.go);
 });
 
@@ -899,7 +916,7 @@ function ir(tab){
   store.set("aba", tab);
   scrollTo(0,0);
 }
-function tudo(){ renderPlano(); renderConcursos(); renderNoticias(); renderEstudo(); renderSuporte(); renderQuestoes(); renderAulas(); renderResumos(); renderSino(); }
+function tudo(){ renderTravas(); renderPlano(); renderConcursos(); renderNoticias(); renderEstudo(); renderSuporte(); renderQuestoes(); renderAulas(); renderResumos(); renderSino(); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
@@ -958,7 +975,7 @@ document.addEventListener("submit", e => {
   if (modoForm === "criar") fb.criar($("cNome").value.trim(), em, se); else fb.entrar(em, se);
 });
 window.AN_APP = {
-  setConta(c, estado){ conta = c; estadoConta = estado || (c ? "ok" : "anon"); if (c) store.set("conta", c); else { try{ localStorage.removeItem("an_conta"); }catch(e){} } if (c) contaMsg = ""; tudo(); if (c) checarNovidades(); },
+  setConta(c, estado){ conta = c; estadoConta = estado || (c ? "ok" : "anon"); if (c) store.set("conta", c); else { try{ localStorage.removeItem("an_conta"); }catch(e){} } if (c) contaMsg = ""; tudo(); if (c){ checarNovidades(); atenderPedido(); } },
   msg(html){ contaMsg = html; renderConta(); }
 };
 $("sugForm").addEventListener("submit", e => {
