@@ -400,7 +400,7 @@ function acesso(){
   if (!conta) return {ok:false, tipo:"anon"};
   const agora = Date.now();
   if (conta.ate && conta.ate > agora) return {ok:true, tipo:"assinante", ate:conta.ate};
-  const resta = Math.ceil((conta.criado + CONFIG.diasGratis*86400000 - agora)/86400000);
+  const resta = Math.min(CONFIG.diasGratis, Math.ceil((conta.criado + CONFIG.diasGratis*86400000 - agora)/86400000)); // o relógio do celular pode estar atrasado
   if (resta > 0) return {ok:true, tipo:"teste", resta};
   return {ok:false, tipo:"vencido", ate:conta.ate};
 }
