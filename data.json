@@ -1041,9 +1041,49 @@
     "Conhecimentos Específicos do cargo"
    ],
    "matFonte": "estimado"
+  },
+  {
+   "id": "agu-unificado-previsto",
+   "uf": "BR",
+   "orgao": "Advocacia-Geral da União (AGU) — Concurso Unificado",
+   "cargo": "Advogado da União (50), Procurador da Fazenda Nacional (50), Procurador Federal (50) e Procurador do Banco Central (20)",
+   "status": "previsto",
+   "vagas": "170",
+   "salario": "A definir",
+   "banca": "Cebraspe",
+   "inscricoes": "Edital enviado ao Diário Oficial em 30/12. Publicação esperada até 31/12/2026; datas de inscrição ainda não divulgadas",
+   "fimInscricao": "",
+   "prova": "",
+   "taxa": "",
+   "fonte": "https://folha.qconcursos.com/n/concurso-agu-2027-editais",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior em Direito + OAB + 2 anos de prática. Exige aprovação no exame ENAP",
+   "materias": [
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Civil",
+    "Direito Processual Civil",
+    "Direito Digital",
+    "Direitos Humanos",
+    "Teoria Geral do Direito",
+    "Políticas Públicas",
+    "Direito Tributário",
+    "Direito Financeiro e Econômico"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
+  {
+   "data": "2026-12-30",
+   "uf": "BR",
+   "titulo": "AGU envia editais com 170 vagas para publicação",
+   "texto": "Os editais do concurso para advogado e procurador e do ENAP, exame obrigatório para concorrer, devem sair no Diário Oficial até 31 de dezembro. A banca é o Cebraspe, e as datas de inscrição e prova ainda não foram divulgadas.",
+   "fonte": "https://folha.qconcursos.com/n/concurso-agu-2027-editais",
+   "fonteNome": "Qconcursos Folha Dirigida"
+  },
   {
    "data": "2026-12-29",
    "uf": "CE",
