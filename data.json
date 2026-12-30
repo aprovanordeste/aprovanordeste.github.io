@@ -194,11 +194,11 @@
    "vagas": "2.700",
    "salario": "A definir",
    "banca": "A definir",
-   "inscricoes": "Concurso autorizado, edital ainda não publicado",
+   "inscricoes": "Concurso autorizado. Governador prevê edital até fevereiro de 2027",
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220",
+   "fonte": "https://www.direcaoconcursos.com.br/noticias/concurso-pm-ba-edital-ate-fevereiro-2027",
    "niveis": [
     "medio",
     "superior"
@@ -253,14 +253,14 @@
    "orgao": "Universidade Federal do Ceará (UFC)",
    "cargo": "Técnico-Administrativo em Educação (vários cargos)",
    "status": "previsto",
-   "vagas": "132",
+   "vagas": "285 (anunciadas pelo reitor)",
    "salario": "Até R$ 4.967,04 + benefícios",
    "banca": "A definir",
-   "inscricoes": "Edital previsto para dez/2026 ou jan/2027",
+   "inscricoes": "Edital previsto até março de 2027",
    "fimInscricao": "",
    "prova": "",
    "taxa": "",
-   "fonte": "https://www.estrategiaconcursos.com.br/blog/concursos-nordeste/",
+   "fonte": "https://blog.grancursosonline.com.br/concurso-ufc/",
    "niveis": [
     "medio",
     "superior"
@@ -926,9 +926,140 @@
     "Conhecimentos Específicos do cargo"
    ],
    "matFonte": "estimado"
+  },
+  {
+   "id": "anpd-2026",
+   "uf": "BR",
+   "orgao": "Agência Nacional de Proteção de Dados (ANPD)",
+   "cargo": "Especialista em Regulação de Proteção de Dados",
+   "status": "aberto",
+   "vagas": "50 + cadastro reserva",
+   "salario": "R$ 17.726,42",
+   "banca": "Cebraspe",
+   "inscricoes": "28/12/2026 a 25/01/2027",
+   "fimInscricao": "2027-01-25",
+   "prova": "2027-04-18",
+   "taxa": "R$ 160,00",
+   "fonte": "https://www.gov.br/anpd/pt-br/assuntos/noticias/cebraspe-abre-inscricoes-para-o-concurso-da-anpd",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior (vagas para qualquer área, Direito e TI)",
+   "inscricao": "https://www.cebraspe.org.br/concursos/ANPD_26",
+   "materias": [
+    "Língua Portuguesa",
+    "Língua Inglesa",
+    "Proteção de Dados (LGPD)",
+    "Regulação",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado",
+   "edital": "https://cdn.cebraspe.org.br/concursos/ANPD_26/arquivos/377D9A2E4AD60C674546E6DD5AA50A1989AFE4FCADDB7868CEB38F4B39233F02.pdf"
+  },
+  {
+   "id": "dpe-pb-2026",
+   "uf": "PB",
+   "orgao": "Defensoria Pública da Paraíba (DPE-PB)",
+   "cargo": "Técnico (9) e Analista (11)",
+   "status": "aberto",
+   "vagas": "20 + cadastro reserva",
+   "salario": "R$ 4.042,50 a R$ 5.197,50",
+   "banca": "FCC",
+   "inscricoes": "Reabertas: 02/12/2026 a 04/01/2027",
+   "fimInscricao": "2027-01-04",
+   "prova": "2027-02-28",
+   "taxa": "R$ 103,00 (Técnico) e R$ 123,00 (Analista)",
+   "fonte": "https://concursos.estrategia.com/portal/concurso-dpe-pb-servidores/",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio (Técnico) e Superior (Analista)",
+   "inscricao": "https://www.concursosfcc.com.br/concursos/dpepb126/index.html",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Legislação da Defensoria Pública",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "marinha-com3dn-pracas-2027",
+   "uf": "RN",
+   "orgao": "Marinha — 3º Distrito Naval (Natal)",
+   "cargo": "Praças temporários: Cabo e Marinheiro Especializado",
+   "status": "aberto",
+   "vagas": "106 no distrito (RN, CE, PE e AL), 62 delas em Natal",
+   "salario": "Até R$ 3,8 mil após a formação",
+   "banca": "Marinha do Brasil",
+   "inscricoes": "10/12/2026 a 03/02/2027",
+   "fimInscricao": "2027-02-03",
+   "prova": "",
+   "taxa": "",
+   "fonte": "https://portaln10.com.br/concursos/processo-seletivo/marinha-rm2-62-vagas-natal-pracas-temporarios-2027-359655/",
+   "niveis": [
+    "fundamental",
+    "medio"
+   ],
+   "nivelTxt": "Fundamental com curso de qualificação e Médio com curso técnico",
+   "inscricao": "https://areadocandidato.marinha.mil.br/smv/",
+   "materias": [
+    "Língua Portuguesa"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "itaitinga-2026",
+   "uf": "CE",
+   "orgao": "Prefeitura de Itaitinga",
+   "cargo": "Professor, saúde, administração, segurança, trânsito e outros (vários cargos)",
+   "status": "aberto",
+   "vagas": "328 + 278 cadastro reserva",
+   "salario": "Até R$ 8.977,95",
+   "banca": "IDIB",
+   "inscricoes": "24/12/2026 a 25/01/2027",
+   "fimInscricao": "2027-01-25",
+   "prova": "",
+   "taxa": "",
+   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/concursos-em-itaitinga-tem-328-vagas-e-salarios-de-ate-r-89-mil-veja-como-se-inscrever-1.3814257",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio, Técnico e Superior",
+   "inscricao": "https://concurso.idib.org.br/editais/385",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico-Matemático",
+    "Conhecimentos Gerais de Itaitinga",
+    "Conhecimentos Específicos do cargo"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
+  {
+   "data": "2026-12-29",
+   "uf": "CE",
+   "titulo": "UFC deve abrir 285 vagas para técnicos",
+   "texto": "O reitor anunciou 285 vagas, mais que o dobro das 132 previstas antes. O edital ainda não saiu e é esperado até março de 2027.",
+   "fonte": "https://blog.grancursosonline.com.br/concurso-ufc/",
+   "fonteNome": "Gran Cursos"
+  },
+  {
+   "data": "2026-12-28",
+   "uf": "BR",
+   "titulo": "ANPD abre inscrições para 50 vagas de R$ 17,7 mil",
+   "texto": "É o primeiro concurso da agência que cuida da proteção de dados, com banca Cebraspe e nível superior. Inscrições até 25 de janeiro e provas em 18 de abril de 2027, em todas as capitais.",
+   "fonte": "https://www.gov.br/anpd/pt-br/assuntos/noticias/cebraspe-abre-inscricoes-para-o-concurso-da-anpd",
+   "fonteNome": "ANPD"
+  },
   {
    "data": "2026-12-28",
    "uf": "BR",
@@ -936,6 +1067,14 @@
    "texto": "São 50 vagas para Técnico, de nível médio, e 100 para Auditor, de nível superior em qualquer área, com banca FGV. Inscrições de 4 de janeiro a 4 de fevereiro e provas em 11 de abril de 2027, em todas as capitais.",
    "fonte": "https://folha.qconcursos.com/n/concurso-bacen-2026-edital",
    "fonteNome": "Qconcursos Folha Dirigida"
+  },
+  {
+   "data": "2026-12-25",
+   "uf": "CE",
+   "titulo": "Itaitinga abre concursos com 328 vagas",
+   "texto": "Os editais têm vagas para educação, saúde, administração, segurança e trânsito, com salários de até R$ 8.977,95. Inscrições até 25 de janeiro de 2027 pelo IDIB.",
+   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/concursos-em-itaitinga-tem-328-vagas-e-salarios-de-ate-r-89-mil-veja-como-se-inscrever-1.3814257",
+   "fonteNome": "Diário do Nordeste"
   },
   {
    "data": "2026-12-24",
