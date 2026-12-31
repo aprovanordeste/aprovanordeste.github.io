@@ -1102,9 +1102,64 @@
    ],
    "matFonte": "edital",
    "edital": "https://med.estrategia.com/portal/wp-content/uploads/2026/12/agsus_edital2026.pdf"
+  },
+  {
+   "id": "dpu-defensor-2026",
+   "uf": "BR",
+   "orgao": "Defensoria Pública da União (DPU)",
+   "cargo": "Defensor Público Federal",
+   "status": "aberto",
+   "vagas": "14 + cadastro reserva",
+   "salario": "R$ 28.955,25",
+   "banca": "Cebraspe",
+   "inscricoes": "31/12/2026 a 25/01/2027",
+   "fimInscricao": "2027-01-25",
+   "prova": "2027-03-14",
+   "taxa": "R$ 300,00",
+   "fonte": "https://folha.qconcursos.com/n/concurso-dpu-edital-defensor-2026",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior em Direito, com 3 anos de formado e 3 anos de atividade jurídica",
+   "inscricao": "https://www.cebraspe.org.br/concursos/DPU_26_DEFENSOR",
+   "materias": [
+    "Direito Civil",
+    "Direito Processual Civil",
+    "Direito do Consumidor",
+    "Direito do Trabalho",
+    "Direito Processual do Trabalho",
+    "Tutela Processual Coletiva",
+    "Direito Penal e Criminologia",
+    "Direito Processual Penal",
+    "Direito Penal Militar",
+    "Direito Processual Penal Militar",
+    "Direito Eleitoral",
+    "Direito Constitucional",
+    "Direito Administrativo",
+    "Direito Ambiental",
+    "Direito Tributário",
+    "Direito Previdenciário e de Assistência Social",
+    "Princípios Institucionais da Defensoria Pública",
+    "Direitos Humanos",
+    "Direito Internacional",
+    "Filosofia do Direito",
+    "Fundamentos de Sociologia Jurídica",
+    "Fundamentos de Ciência Política",
+    "Direito das Relações Étnico-Raciais e Antidiscriminatório",
+    "Direito das Populações Vulneráveis"
+   ],
+   "matFonte": "edital"
   }
  ],
  "noticias": [
+  {
+   "data": "2026-12-31",
+   "uf": "BR",
+   "titulo": "DPU abre inscrições para defensor com salário de R$ 28,9 mil",
+   "texto": "São 14 vagas mais cadastro reserva, com banca Cebraspe, para formados em Direito com três anos de atividade jurídica. Inscrições até 25 de janeiro, taxa de R$ 300,00 e prova objetiva em 14 de março de 2027, em todas as capitais.",
+   "fonte": "https://folha.qconcursos.com/n/concurso-dpu-edital-defensor-2026",
+   "fonteNome": "Qconcursos Folha Dirigida"
+  },
   {
    "data": "2026-12-30",
    "uf": "BR",
@@ -1256,14 +1311,6 @@
    "texto": "A ministra da Gestão citou novos concursos para PRF, Polícia Penal Federal e INSS, e estuda um CNU 3 no 2º semestre com 2 mil a 3 mil vagas, se o Orçamento for aprovado.",
    "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/",
    "fonteNome": "Nova Concursos"
-  },
-  {
-   "data": "2026-11-04",
-   "uf": "PE",
-   "titulo": "Polícia Penal de PE abre 700 vagas com salário de R$ 5,6 mil",
-   "texto": "Edital do Cebraspe para nível superior em qualquer área, com CNH B. Inscrições até 4 de janeiro de 2027, taxa de R$ 250 e provas em 21 de março.",
-   "fonte": "https://blog.decorandoaleiseca.com.br/concurso-policia-penal-pe-edital/",
-   "fonteNome": "Decorando a Lei Seca"
   }
  ]
 }
