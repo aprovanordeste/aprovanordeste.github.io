@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30",
+ "atualizado": "2026-12-31",
  "concursos": [
   {
    "id": "dpe-rn-2026",
@@ -1049,13 +1049,13 @@
    "cargo": "Advogado da União (50), Procurador da Fazenda Nacional (50), Procurador Federal (50) e Procurador do Banco Central (20)",
    "status": "previsto",
    "vagas": "170",
-   "salario": "A definir",
+   "salario": "R$ 27.264,30",
    "banca": "Cebraspe",
-   "inscricoes": "Edital enviado ao Diário Oficial em 30/12. Publicação esperada até 31/12/2026; datas de inscrição ainda não divulgadas",
-   "fimInscricao": "",
-   "prova": "",
-   "taxa": "",
-   "fonte": "https://folha.qconcursos.com/n/concurso-agu-2027-editais",
+   "inscricoes": "Edital divulgado. Antes, é preciso passar no exame ENAP: inscrições de 06/01 a 28/01/2027, taxa de R$ 96,00 e prova em 21/03/2027. Inscrições do concurso de 11/05 a 03/06/2027. Provas em 25/07 (Advogado da União e Procurador Federal) e 01/08/2027 (Fazenda Nacional e Banco Central)",
+   "fimInscricao": "2027-06-03",
+   "prova": "2027-07-25",
+   "taxa": "R$ 375,00",
+   "fonte": "https://blog.grancursosonline.com.br/concurso-agu-unificado-edital-publicado-2026/",
    "niveis": [
     "superior"
    ],
@@ -1072,17 +1072,54 @@
     "Direito Tributário",
     "Direito Financeiro e Econômico"
    ],
-   "matFonte": "estimado"
+   "matFonte": "estimado",
+   "edital": "https://blog-preparatorio-static.infra.grancursosonline.com.br/wp-content/uploads/2026/12/30183011/concurso-agu-unificado-edital-2026.pdf"
+  },
+  {
+   "id": "agsus-medico-2026",
+   "uf": "BR",
+   "orgao": "Agência Brasileira de Apoio à Gestão do SUS (AgSUS)",
+   "cargo": "Médico de Família e Comunidade",
+   "status": "aberto",
+   "vagas": "500 + cadastro reserva",
+   "salario": "R$ 15.750,00 + benefícios",
+   "banca": "Instituto Avalia",
+   "inscricoes": "15/12/2026 a 04/01/2027",
+   "fimInscricao": "2027-01-04",
+   "prova": "2027-01-24",
+   "taxa": "R$ 350,00",
+   "fonte": "https://med.estrategia.com/portal/concursos/processo-seletivo-agsus-medicos-2026/",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior em Medicina + CRM + título de especialista ou residência em Medicina de Família e Comunidade",
+   "inscricao": "https://www.avalia.org.br/concursos/650",
+   "materias": [
+    "Políticas Públicas, Gestão e Vigilância em Saúde",
+    "Fundamentos da Atenção Primária, Ética e Equidade",
+    "Clínica Médica na Atenção Primária",
+    "Ciclos de Vida e Saúde Mental"
+   ],
+   "matFonte": "edital",
+   "edital": "https://med.estrategia.com/portal/wp-content/uploads/2026/12/agsus_edital2026.pdf"
   }
  ],
  "noticias": [
   {
    "data": "2026-12-30",
    "uf": "BR",
-   "titulo": "AGU envia editais com 170 vagas para publicação",
-   "texto": "Os editais do concurso para advogado e procurador e do ENAP, exame obrigatório para concorrer, devem sair no Diário Oficial até 31 de dezembro. A banca é o Cebraspe, e as datas de inscrição e prova ainda não foram divulgadas.",
-   "fonte": "https://folha.qconcursos.com/n/concurso-agu-2027-editais",
+   "titulo": "AGU divulga editais: exame ENAP abre em 6 de janeiro",
+   "texto": "Quem quer uma das 170 vagas de advogado e procurador precisa antes passar no ENAP, com inscrições de 6 a 28 de janeiro e prova em 21 de março de 2027. As inscrições do concurso vão de 11 de maio a 3 de junho.",
+   "fonte": "https://folha.qconcursos.com/n/concurso-agu-edital-enap",
    "fonteNome": "Qconcursos Folha Dirigida"
+  },
+  {
+   "data": "2026-12-30",
+   "uf": "RN",
+   "titulo": "Ceará-Mirim terá seleção com 282 vagas na educação",
+   "texto": "A seleção é temporária, gratuita e sem prova escrita, com salários de R$ 1.621,00 a R$ 3.206,64. As inscrições são pela internet e duram só dois dias: das 8h de 6 de janeiro às 14h de 7 de janeiro de 2027.",
+   "fonte": "https://portaln10.com.br/concursos/processo-seletivo/ceara-mirim-processo-seletivo-educacao-282-vagas-2027-362406/",
+   "fonteNome": "Portal N10"
   },
   {
    "data": "2026-12-29",
@@ -1115,6 +1152,14 @@
    "texto": "Os editais têm vagas para educação, saúde, administração, segurança e trânsito, com salários de até R$ 8.977,95. Inscrições até 25 de janeiro de 2027 pelo IDIB.",
    "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/concursos-em-itaitinga-tem-328-vagas-e-salarios-de-ate-r-89-mil-veja-como-se-inscrever-1.3814257",
    "fonteNome": "Diário do Nordeste"
+  },
+  {
+   "data": "2026-12-24",
+   "uf": "RN",
+   "titulo": "Caraúbas seleciona 82 professores e supervisores",
+   "texto": "A seleção é temporária e por análise de títulos, sem prova escrita, com salário de R$ 2.565,32 e 181 vagas de reserva. Inscrições até 3 de janeiro de 2027 pela Funvapi, com taxa de R$ 86,00.",
+   "fonte": "https://portaln10.com.br/concursos/processo-seletivo/processo-seletivo-caraubas-educacao-263-vagas-2026-361568/",
+   "fonteNome": "Portal N10"
   },
   {
    "data": "2026-12-24",
