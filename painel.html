@@ -203,7 +203,7 @@ async function acao(t){
 }
 document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t || t.id === "sair") return;
-  if (t.id === "entrar"){ try{ await Au.signInWithPopup(auth, new Au.GoogleAuthProvider()); }catch(err){ $("quem").textContent = "O login não terminou. Tente de novo."; } return; }
+  if (t.id === "entrar"){ try{ await Au.signInWithPopup(auth, new Au.GoogleAuthProvider().setCustomParameters({prompt: "select_account"})); }catch(err){ $("quem").textContent = "O login não terminou. Tente de novo."; } return; }
   if (t.disabled) return; t.disabled = true;
   try{ await acao(t); }catch(err){ avisar(`Não deu certo: ${esc(err.code || err.message)}`, true); } finally { t.disabled = false; }
 });
