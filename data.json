@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31",
+ "atualizado": "2027-01-01",
  "concursos": [
   {
    "id": "dpe-rn-2026",
@@ -579,7 +579,7 @@
    "vagas": "530 + 530 cadastro reserva",
    "salario": "R$ 6.067,51 a R$ 11.563,77",
    "banca": "Cebraspe",
-   "inscricoes": "Encerradas em 16/10/2026",
+   "inscricoes": "Encerradas em 16/10/2026. Locais de prova a partir de 08/01/2027, no site do Cebraspe",
    "fimInscricao": "2026-10-16",
    "prova": "2027-01-17",
    "taxa": "",
@@ -1149,6 +1149,92 @@
     "Direito das Populações Vulneráveis"
    ],
    "matFonte": "edital"
+  },
+  {
+   "id": "custodia-2026",
+   "uf": "PE",
+   "orgao": "Prefeitura de Custódia",
+   "cargo": "Professor, saúde, administração, serviços gerais e outros (55 cargos)",
+   "status": "aberto",
+   "vagas": "384 + 819 cadastro reserva",
+   "salario": "Até R$ 8.000,00",
+   "banca": "Igeduc",
+   "inscricoes": "Prorrogadas: 18/11/2026 a 08/01/2027 (até as 14h)",
+   "fimInscricao": "2027-01-08",
+   "prova": "2027-01-24",
+   "taxa": "R$ 150,00 (superior e magistério). Demais níveis: ver edital",
+   "fonte": "https://www.pciconcursos.com.br/noticias/prefeitura-de-custodia-pe-prorroga-inscricoes-de-concurso-publico",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "inscricao": "https://igeduc.org.br/informacoes/192/",
+   "materias": [
+    "Língua Portuguesa",
+    "Conhecimentos Gerais",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "solonopole-2026",
+   "uf": "CE",
+   "orgao": "Prefeitura de Solonópole",
+   "cargo": "Professor, saúde, assistência social, vigilante e outros (vários cargos)",
+   "status": "aberto",
+   "vagas": "186 + cadastro reserva",
+   "salario": "R$ 1.621,00 a R$ 9.500,37",
+   "banca": "IDIB",
+   "inscricoes": "23/12/2026 a 25/01/2027",
+   "fimInscricao": "2027-01-25",
+   "prova": "2027-04-04",
+   "taxa": "R$ 85,00 (fundamental), R$ 110,00 (médio/técnico) e R$ 145,00 (superior)",
+   "fonte": "https://www.pciconcursos.com.br/noticias/prefeitura-de-solonopole-ce-abre-concurso-com-186-vagas-e-cadastro-reserva",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "inscricao": "https://concurso.idib.org.br/editais/388",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática e Raciocínio Lógico",
+    "História do Município",
+    "Conhecimentos Gerais",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "estimado"
+  },
+  {
+   "id": "serrinha-2027",
+   "uf": "BA",
+   "orgao": "Prefeitura de Serrinha",
+   "cargo": "Guarda municipal (25), agente de trânsito (16), professor, administração e outros (23 cargos)",
+   "status": "previsto",
+   "vagas": "180 + 106 cadastro reserva",
+   "salario": "R$ 1.621,00 a R$ 6.000,00",
+   "banca": "IPGE",
+   "inscricoes": "Edital publicado. Inscrições de 11/01 a 28/02/2027",
+   "fimInscricao": "2027-02-28",
+   "prova": "2027-03-21",
+   "taxa": "R$ 90,00 (fundamental), R$ 100,00 (médio/técnico) e R$ 120,00 (superior)",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/concurso-prefeitura-serrinha-ba/",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Conhecimentos Gerais",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
@@ -1177,6 +1263,14 @@
    "fonteNome": "Portal N10"
   },
   {
+   "data": "2026-12-30",
+   "uf": "AL",
+   "titulo": "PM de Alagoas define consulta dos locais de prova",
+   "texto": "O Cebraspe libera os locais em 8 de janeiro. As provas são em 17 de janeiro: Oficial de manhã, com portões fechando às 8h, e Soldado à tarde, com portões fechando às 15h.",
+   "fonte": "https://www.tribunadosertao.com.br/geral/2026/12/30/1056211-estado-divulga-data-para-consulta-dos-locais-de-prova-do-concurso-da-pm",
+   "fonteNome": "Tribuna do Sertão"
+  },
+  {
    "data": "2026-12-29",
    "uf": "CE",
    "titulo": "UFC deve abrir 285 vagas para técnicos",
@@ -1199,6 +1293,14 @@
    "texto": "São 50 vagas para Técnico, de nível médio, e 100 para Auditor, de nível superior em qualquer área, com banca FGV. Inscrições de 4 de janeiro a 4 de fevereiro e provas em 11 de abril de 2027, em todas as capitais.",
    "fonte": "https://folha.qconcursos.com/n/concurso-bacen-2026-edital",
    "fonteNome": "Qconcursos Folha Dirigida"
+  },
+  {
+   "data": "2026-12-28",
+   "uf": "BA",
+   "titulo": "Serrinha terá concurso com 180 vagas",
+   "texto": "São 23 cargos, com 25 vagas para guarda municipal e 16 para agente de trânsito, e salários de até R$ 6.000,00. Inscrições de 11 de janeiro a 28 de fevereiro e prova em 21 de março de 2027.",
+   "fonte": "https://www.aprovaconcursos.com.br/noticias/concurso-prefeitura-serrinha-ba/",
+   "fonteNome": "Aprova Concursos"
   },
   {
    "data": "2026-12-25",
@@ -1295,22 +1397,6 @@
    "texto": "O concurso da PM-BA aparece entre os mais esperados de 2027: são 2.500 vagas para Soldado e 200 para Oficial. O edital ainda não saiu.",
    "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220",
    "fonteNome": "Diário do Nordeste"
-  },
-  {
-   "data": "2026-11-18",
-   "uf": "BR",
-   "titulo": "PRF deve ter concurso autorizado em 2027",
-   "texto": "A ministra Esther Dweck indicou a autorização para 2027. A PRF pediu 533 vagas: 269 para policial e 264 para agente administrativo, de nível médio.",
-   "fonte": "https://folha.qconcursos.com/n/concurso-prf-administrativo-ministra-fala-sobre-edital-em-2027",
-   "fonteNome": "Qconcursos Folha Dirigida"
-  },
-  {
-   "data": "2026-11-12",
-   "uf": "BR",
-   "titulo": "Governo prevê PRF, Polícia Penal Federal e CNU 3 em 2027",
-   "texto": "A ministra da Gestão citou novos concursos para PRF, Polícia Penal Federal e INSS, e estuda um CNU 3 no 2º semestre com 2 mil a 3 mil vagas, se o Orçamento for aprovado.",
-   "fonte": "https://www.novaconcursos.com.br/portal/noticias/concursos-federais-2027-ministra-preve-prf-inss-cnu-3/",
-   "fonteNome": "Nova Concursos"
   }
  ]
 }
