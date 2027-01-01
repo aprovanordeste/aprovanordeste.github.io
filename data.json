@@ -1235,6 +1235,33 @@
     "Conhecimentos Específicos"
    ],
    "matFonte": "estimado"
+  },
+  {
+   "id": "marinha-aprendizes-2027",
+   "uf": "BR",
+   "orgao": "Marinha — Escolas de Aprendizes-Marinheiros",
+   "cargo": "Aprendiz-Marinheiro",
+   "status": "previsto",
+   "vagas": "1.000 (840 homens e 160 mulheres): 350 no Ceará, 270 em Pernambuco, 207 no Espírito Santo e 173 em Santa Catarina",
+   "salario": "Cerca de R$ 1.424 durante o curso",
+   "banca": "Marinha do Brasil",
+   "inscricoes": "Edital publicado. Inscrições prorrogadas: de 25/01 a 08/03/2027",
+   "fimInscricao": "2027-03-08",
+   "prova": "2027-04-25",
+   "taxa": "R$ 56,00",
+   "fonte": "https://www.acheconcursos.com.br/concursos-marinha/concurso-marinha-2027-edital-publicado-com-1-000-vagas-95460",
+   "niveis": [
+    "medio"
+   ],
+   "nivelTxt": "Médio completo ou em conclusão, de 18 a 21 anos em 30/06/2028",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática",
+    "Física",
+    "Química",
+    "Língua Inglesa"
+   ],
+   "matFonte": "estimado"
   }
  ],
  "noticias": [
@@ -1245,6 +1272,14 @@
    "texto": "São 14 vagas mais cadastro reserva, com banca Cebraspe, para formados em Direito com três anos de atividade jurídica. Inscrições até 25 de janeiro, taxa de R$ 300,00 e prova objetiva em 14 de março de 2027, em todas as capitais.",
    "fonte": "https://folha.qconcursos.com/n/concurso-dpu-edital-defensor-2026",
    "fonteNome": "Qconcursos Folha Dirigida"
+  },
+  {
+   "data": "2026-12-30",
+   "uf": "BR",
+   "titulo": "Marinha amplia prazo para 1.000 vagas de aprendiz",
+   "texto": "As inscrições abrem em 25 de janeiro e agora vão até 8 de março, com taxa de R$ 56,00 e prova mantida em 25 de abril de 2027. É para nível médio, com 350 vagas na escola do Ceará e 270 na de Pernambuco.",
+   "fonte": "https://www.acheconcursos.com.br/concursos-marinha/concurso-marinha-2027-edital-publicado-com-1-000-vagas-95460",
+   "fonteNome": "Ache Concursos"
   },
   {
    "data": "2026-12-30",
@@ -1389,14 +1424,6 @@
    "texto": "São 474 vagas imediatas e 78 de cadastro reserva na Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
    "fonte": "https://folha.qconcursos.com/n/prefeitura-de-extremoz-rn-retifica-concurso-da-educacao-com-474-vagas",
    "fonteNome": "Qconcursos Folha Dirigida"
-  },
-  {
-   "data": "2026-12",
-   "uf": "BA",
-   "titulo": "PM da Bahia está autorizada com 2.700 vagas",
-   "texto": "O concurso da PM-BA aparece entre os mais esperados de 2027: são 2.500 vagas para Soldado e 200 para Oficial. O edital ainda não saiu.",
-   "fonte": "https://diariodonordeste.verdesmares.com.br/papo-carreira/quais-concursos-publicos-sao-mais-esperados-em-2027-veja-lista-e-status-de-cada-um-1.3812220",
-   "fonteNome": "Diário do Nordeste"
   }
  ]
 }
