@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01",
+ "atualizado": "2027-01-02",
  "concursos": [
   {
    "id": "dpe-rn-2026",
@@ -1262,6 +1262,94 @@
     "Língua Inglesa"
    ],
    "matFonte": "estimado"
+  },
+  {
+   "id": "santa-luzia-pb-2026",
+   "uf": "PB",
+   "orgao": "Prefeitura de Santa Luzia",
+   "cargo": "Professor, saúde, motorista e outros (vários cargos)",
+   "status": "aberto",
+   "vagas": "168",
+   "salario": "R$ 1.650,00 a R$ 5.000,00",
+   "banca": "Instituto Educa Assessoria",
+   "inscricoes": "08/12/2026 a 10/01/2027",
+   "fimInscricao": "2027-01-10",
+   "prova": "2027-02-21",
+   "taxa": "R$ 70,00 (fundamental), R$ 90,00 (médio/técnico) e R$ 110,00 (superior)",
+   "fonte": "https://blog.grancursosonline.com.br/concurso-santa-luzia-pb/",
+   "niveis": [
+    "fundamental",
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Fundamental, Médio, Técnico e Superior",
+   "inscricao": "https://ps-adm-871.selecao.net.br/informacoes/9/",
+   "materias": [
+    "Língua Portuguesa",
+    "Matemática (fundamental)",
+    "Informática (médio e superior)",
+    "Conhecimentos Gerais",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "edital"
+  },
+  {
+   "id": "canapi-2026",
+   "uf": "AL",
+   "orgao": "Prefeitura de Canapi",
+   "cargo": "Professor, saúde, secretário escolar e outros (vários cargos)",
+   "status": "aberto",
+   "vagas": "134",
+   "salario": "R$ 2.157,83 a R$ 3.493,71",
+   "banca": "IPGE",
+   "inscricoes": "11/12/2026 a 11/01/2027",
+   "fimInscricao": "2027-01-11",
+   "prova": "2027-03-07",
+   "taxa": "R$ 80,00 (médio/técnico) e R$ 120,00 (superior)",
+   "fonte": "https://www.acheconcursos.com.br/concursos-alagoas/concurso-de-canapi-al-2026-prefeitura-abre-vagas-95300",
+   "niveis": [
+    "medio",
+    "superior"
+   ],
+   "nivelTxt": "Médio, Técnico e Superior",
+   "inscricao": "https://ipge.selecao.net.br/informacoes/27/",
+   "materias": [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Informática",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "edital",
+   "edital": "https://www.agrobase.com.br/concursos/wp-content/uploads/sites/4/2026/12/Canapi-AL-Edital.pdf"
+  },
+  {
+   "id": "guanambi-professores-2026",
+   "uf": "BA",
+   "orgao": "Prefeitura de Guanambi",
+   "cargo": "Professor (seleção temporária, várias áreas)",
+   "status": "aberto",
+   "vagas": "196 + cadastro reserva",
+   "salario": "R$ 2.722,68 (20h) a R$ 5.445,36 (40h)",
+   "banca": "Instituto Consulpam",
+   "inscricoes": "29/12/2026 a 18/01/2027",
+   "fimInscricao": "2027-01-18",
+   "prova": "2027-03-07",
+   "taxa": "Ver edital",
+   "fonte": "https://folha.qconcursos.com/n/prefeitura-de-guanambi-ba-abre-processo-seletivo-com-196-vagas",
+   "niveis": [
+    "superior"
+   ],
+   "nivelTxt": "Superior (licenciatura)",
+   "inscricao": "https://www.consulpam.com.br/index.php?menu=concursos&acao=ver&id=906",
+   "materias": [
+    "Língua Portuguesa",
+    "Informática",
+    "Direito Administrativo e Constitucional",
+    "Didática e Legislação",
+    "Conhecimentos Específicos"
+   ],
+   "matFonte": "estimado",
+   "edital": "https://www.acheconcursos.com.br/imagens/anexo/65873/edital-concurso-prefeitura-de-guanambi-ba-01-2026.pdf"
   }
  ],
  "noticias": [
@@ -1272,6 +1360,14 @@
    "texto": "São 14 vagas mais cadastro reserva, com banca Cebraspe, para formados em Direito com três anos de atividade jurídica. Inscrições até 25 de janeiro, taxa de R$ 300,00 e prova objetiva em 14 de março de 2027, em todas as capitais.",
    "fonte": "https://folha.qconcursos.com/n/concurso-dpu-edital-defensor-2026",
    "fonteNome": "Qconcursos Folha Dirigida"
+  },
+  {
+   "data": "2026-12-31",
+   "uf": "PE",
+   "titulo": "Recife abre 300 vagas temporárias para creches",
+   "texto": "A seleção é para Auxiliar de Desenvolvimento Infantil, com salário de R$ 2.180,56 e análise de títulos e experiência, sem prova escrita. Inscrições de 4 a 19 de janeiro de 2027 pelo Instituto AOCP, com taxa de R$ 45,00.",
+   "fonte": "https://concursosnobrasil.com/concursos/pe/2026/12/31/prefeitura-de-recife-pe-oferece-300-vagas-em-processo-seletivo",
+   "fonteNome": "Concursos no Brasil"
   },
   {
    "data": "2026-12-30",
@@ -1312,6 +1408,14 @@
    "texto": "O reitor anunciou 285 vagas, mais que o dobro das 132 previstas antes. O edital ainda não saiu e é esperado até março de 2027.",
    "fonte": "https://blog.grancursosonline.com.br/concurso-ufc/",
    "fonteNome": "Gran Cursos"
+  },
+  {
+   "data": "2026-12-29",
+   "uf": "BA",
+   "titulo": "Guanambi seleciona 196 professores temporários",
+   "texto": "Os salários vão de R$ 2.722,68 a R$ 5.445,36, e é preciso ter licenciatura. Inscrições até 18 de janeiro e prova em 7 de março de 2027.",
+   "fonte": "https://folha.qconcursos.com/n/prefeitura-de-guanambi-ba-abre-processo-seletivo-com-196-vagas",
+   "fonteNome": "Qconcursos Folha Dirigida"
   },
   {
    "data": "2026-12-28",
@@ -1408,22 +1512,6 @@
    "texto": "O Tribunal de Contas do Estado parou os dois editais, e as inscrições não abriram. A FCC confirmou a suspensão, que vale até nova decisão.",
    "fonte": "https://oimparcial.com.br/politica/2026/12/concurso-unificado-do-maranhao-e-suspenso-apos-decisao-do-tce-ma-governo-recorre/",
    "fonteNome": "O Imparcial"
-  },
-  {
-   "data": "2026-12-02",
-   "uf": "RN",
-   "titulo": "DPE-RN publica edital para Defensor com salário de R$ 32 mil",
-   "texto": "São 10 vagas mais cadastro reserva, com o Cebraspe como banca. Inscrições de 15 de dezembro a 13 de janeiro e prova objetiva em 4 de abril de 2027, em Natal.",
-   "fonte": "https://cj.estrategia.com/portal/concurso-dpe-rn-defensor-2026-edital-publicado/",
-   "fonteNome": "Estratégia Carreira Jurídica"
-  },
-  {
-   "data": "2026-12",
-   "uf": "RN",
-   "titulo": "Extremoz abre 474 vagas na educação",
-   "texto": "São 474 vagas imediatas e 78 de cadastro reserva na Secretaria de Educação. Inscrições até 8 de janeiro de 2027 pelo Instituto Seleção, com taxa de R$ 172,40.",
-   "fonte": "https://folha.qconcursos.com/n/prefeitura-de-extremoz-rn-retifica-concurso-da-educacao-com-474-vagas",
-   "fonteNome": "Qconcursos Folha Dirigida"
   }
  ]
 }
